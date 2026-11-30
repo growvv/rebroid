@@ -25,6 +25,9 @@ ENV PATH=/opt/ocr/bin:$PATH
 COPY requirements.txt requirements-runtime.txt install_runtime.py /app/
 RUN --mount=type=cache,target=/root/.cache/pip \
   export PIP_CACHE_DIR=/root/.cache/pip \
+  && export PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple \
+  && export PIP_TRUSTED_HOST=pypi.tuna.tsinghua.edu.cn \
+  && unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY \
   && pip install --no-compile --target /tmp/wheel-tools wheel==0.46.3 \
   && PYTHONPATH=/tmp/wheel-tools python install_runtime.py \
   && rm -rf /tmp/wheel-tools

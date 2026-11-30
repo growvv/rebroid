@@ -167,7 +167,10 @@ fi
 read_or_create_secret NEXTAUTH_SECRET "${NEXTAUTH_SECRET_FILE:-/app/data/nextauth-secret}"
 read_or_create_secret MFA_ENCRYPTION_KEY "${MFA_ENCRYPTION_KEY_FILE:-/app/data/mfa-encryption-key}"
 
-if [ -z "${INITIAL_ADMIN_PASSWORD:-}" ] && [ ! -s "$WEB_DATABASE_PATH" ]; then
+# local patch: 原条件 `[ ! -s "$WEB_DATABASE_PATH" ]` 在 DB 文件已存在（哪怕只有表结构、
+# 没有 users 行）时不导出密码，导致首个管理员永远创建不出来、登录必失败。
+# 改为无条件读取/生成密码文件并导出——app 只在 users 表为空时用它，幂等。
+if [ -z "${INITIAL_ADMIN_PASSWORD:-}" ]; then
   initial_password_file="${INITIAL_ADMIN_PASSWORD_FILE:-/app/data/initial-admin-password}"
   ensure_secret_file "$initial_password_file"
   export INITIAL_ADMIN_PASSWORD="$(cat "$initial_password_file")"

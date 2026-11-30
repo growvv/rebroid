@@ -1,0 +1,14 @@
+# local override: 不部署 OCR 侧车（不需要 AI agent 的识屏功能）。
+# 用法：docker compose -f deploy/compose.yaml -f deploy/compose.no-ocr.yaml up -d --build
+#
+# 说明：feature.ocr 默认开启但 baseUrl 为空时 OCR 服务会返回 disabled，
+# 不影响 workflows / 画面 / 反控 / 自动化步骤（那些走 a11y + input，不依赖 OCR）。
+services:
+  # 把 ocr-sidecar 彻底移除，避免构建最重的 PaddleOCR 依赖
+  ocr-sidecar: !reset null
+
+  orchestrator:
+    environment:
+      # 注意：不能置空字符串（zod .url().optional() 会把 "" 判为 Invalid URL）。
+      # 用 null 把它从环境里移除，orchestrator 就会把 OCR 视为未配置。
+      OCR_SIDECAR_BASE_URL: !reset null

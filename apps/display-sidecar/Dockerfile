@@ -23,6 +23,8 @@ FROM golang:1.24-bookworm AS webrtc-bridge
 
 WORKDIR /src
 COPY apps/display-sidecar/webrtc-bridge/go.mod apps/display-sidecar/webrtc-bridge/go.sum ./
+# local patch: 国内网络访问 proxy.golang.org 超时，改用镜像源
+ENV GOPROXY=https://goproxy.cn,direct
 RUN --mount=type=cache,target=/go/pkg/mod go mod download
 COPY apps/display-sidecar/webrtc-bridge ./
 RUN --mount=type=cache,target=/go/pkg/mod \
@@ -54,10 +56,10 @@ RUN apt-get -o Acquire::Check-Date=false update \
   tar \
   && rm -rf /var/lib/apt/lists/*
 
-RUN curl -fL --retry 3 --max-time 60 \
-  -o /tmp/scrcpy.tar.gz \
-  "https://github.com/Genymobile/scrcpy/releases/download/v${SCRCPY_VERSION}/scrcpy-linux-x86_64-v${SCRCPY_VERSION}.tar.gz" \
-  && echo "${SCRCPY_LINUX_X86_64_SHA256}  /tmp/scrcpy.tar.gz" | sha256sum -c - \
+# local patch: 容器内无法直连 github（被墙），代理证书又不被信任。
+# 改为使用构建上下文里的预下载包（由 compose 的 build.context 提供）。
+COPY apps/display-sidecar/scrcpy-linux-x86_64-v${SCRCPY_VERSION}.tar.gz /tmp/scrcpy.tar.gz
+RUN echo "${SCRCPY_LINUX_X86_64_SHA256}  /tmp/scrcpy.tar.gz" | sha256sum -c - \
   && mkdir -p /tmp/scrcpy \
   && tar -xzf /tmp/scrcpy.tar.gz -C /tmp/scrcpy --strip-components=1 \
   && test -f /tmp/scrcpy/scrcpy-server
