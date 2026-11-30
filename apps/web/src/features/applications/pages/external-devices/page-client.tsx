@@ -8,6 +8,7 @@ import { Notice } from '@/components/ui/notice'
 import { Section } from '@/components/ui/section'
 import { Skeleton } from '@/components/ui/skeleton'
 import { externalDeviceHref } from '@/shared/model/applications/external-device-links'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { PageHeader } from '@/shared/ui/page/page-header'
 import { PageContent, StandardPage } from '@/shared/ui/page/page-layout'
 import { StateView } from '@/shared/ui/state-view'
@@ -35,6 +36,7 @@ export function ExternalDevicesPage({
   openRegistration?: boolean
   loading?: boolean
 }) {
+  const t = useT()
   const router = useRouter()
   const [devices, setDevices] = useState(initialDevices)
   const [registrationOpen, setRegistrationOpen] = useState(openRegistration)
@@ -60,7 +62,7 @@ export function ExternalDevicesPage({
   return (
     <StandardPage>
       <PageHeader
-        title='Devices'
+        title={t('Devices')}
         section={{ label: 'Devices' }}
         breadcrumbLabel='All devices'
         description={loading ? 'Connect an Android device over ADB.' : description}
@@ -71,7 +73,7 @@ export function ExternalDevicesPage({
                 aria-hidden
                 className='size-4'
               />{' '}
-              Register device
+              {t('Register device')}
             </Button>
           ) : undefined
         }
@@ -97,7 +99,7 @@ export function ExternalDevicesPage({
             scope='grid'
             artwork='external-devices'
             artworkSize='page'
-            title='No external devices yet'
+            title={t('No external devices yet')}
             description={
               canEnroll
                 ? 'Register a device, then verify its ADB connection to open the viewer.'
@@ -111,7 +113,7 @@ export function ExternalDevicesPage({
         {devices.length > 0 ? (
           <Section
             surface='plain'
-            title='Registered devices'
+            title={t('Registered devices')}
           >
             <div className='grid items-start gap-4 lg:grid-cols-2 2xl:grid-cols-3'>
               {devices.map(device => (

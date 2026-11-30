@@ -5,6 +5,7 @@ import { IconArrowsExchange, IconDotsVertical } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { AutomationActionPicker } from './automation-action-picker'
 import type { AutomationCommand } from '@/shared/contracts/automation'
 
@@ -17,6 +18,7 @@ export function AutomationReplaceBlockMenu({
   value: string
   onReplace: (uses: string) => void
 }) {
+  const t = useT()
   const [dialogOpen, setDialogOpen] = useState(false)
   const searchId = useId()
   const menuTriggerRef = useRef<HTMLButtonElement>(null)
@@ -37,7 +39,7 @@ export function AutomationReplaceBlockMenu({
             type='button'
             variant='ghost'
             size='icon-md'
-            aria-label='More step actions'
+            aria-label={t('More step actions')}
           >
             <IconDotsVertical
               aria-hidden
@@ -56,7 +58,7 @@ export function AutomationReplaceBlockMenu({
               aria-hidden
               className='size-4'
             />
-            Replace block
+            {t('Replace block')}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -69,13 +71,13 @@ export function AutomationReplaceBlockMenu({
           initialFocus={() => document.getElementById(searchId)}
           finalFocus={menuTriggerRef}
         >
-          <DialogTitle>Replace block</DialogTitle>
-          <DialogDescription>The replacement starts with its default settings.</DialogDescription>
+          <DialogTitle>{t('Replace block')}</DialogTitle>
+          <DialogDescription>{t('The replacement starts with its default settings.')}</DialogDescription>
           <div className='grid min-w-0 gap-2'>
             <AutomationActionPicker
               inline
               id={searchId}
-              aria-label='Search actions'
+              aria-label={t('Search actions')}
               commands={commands}
               value={value}
               onChange={uses => {

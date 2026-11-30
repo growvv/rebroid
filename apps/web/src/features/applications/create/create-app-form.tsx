@@ -23,6 +23,7 @@ import { isActionResult } from '@/shared/actions/action-result'
 import { unconfirmedAppCreationMessage } from '@/shared/contracts/application'
 import { isApplicationId } from '@/shared/model/application-id'
 import { useFeatureFlags } from '@/shared/model/features/feature-flags-context'
+import { useT } from '@/shared/model/i18n/locale-context'
 import {
   findPlatformImageByReference,
   resolvePlatformImageRuntimeMetadata,
@@ -67,6 +68,7 @@ export const CreateAppForm = ({
   initialUploadedApk?: UploadedApk | null
   canBuildImages: boolean
 }) => {
+  const t = useT()
   const topLoader = useTopLoader()
   const createFormId = useId()
   const settings = useOrchestratorUiSettings(initialSettings)
@@ -290,8 +292,8 @@ export const CreateAppForm = ({
     <>
       <CompactPageHeader
         section={{ label: 'Apps', href: '/apps' }}
-        title='Create app'
-        description='Set up an Android app and its runtime.'
+        title={t('Create app')}
+        description={t('Set up an Android app and its runtime.')}
         actions={
           <MutationButton
             form={createFormId}
@@ -307,7 +309,7 @@ export const CreateAppForm = ({
                 className='size-4'
               />
             </span>
-            Create app
+            {t('Create app')}
           </MutationButton>
         }
       />
@@ -328,7 +330,7 @@ export const CreateAppForm = ({
               >
                 <Notice
                   tone='danger'
-                  title='Could not create app'
+                  title={t('Could not create app')}
                   description={
                     failure.hasFieldErrors && !hasFieldErrors
                       ? 'Try creating the app again with your updated settings.'
@@ -348,13 +350,15 @@ export const CreateAppForm = ({
                           first?.focus()
                         }}
                       >
-                        Go to first error
+                        {t('Go to first error')}
                       </Button>
                     ) : null
                   }
                 >
                   {failure.requestId ? (
-                    <p className='text-xs text-foreground-muted'>Request ID {failure.requestId}</p>
+                    <p className='text-xs text-foreground-muted'>
+                      {t('Request ID')} {failure.requestId}
+                    </p>
                   ) : null}
                 </Notice>
               </div>
@@ -431,7 +435,7 @@ export const CreateAppForm = ({
               <Section surface='plain'>
                 <Section
                   surface='plain'
-                  title='Lifecycle and resources'
+                  title={t('Lifecycle and resources')}
                   headingSpacing='compact'
                   collapsible
                   summary={showResourcesSection ? resourceSummary : undefined}

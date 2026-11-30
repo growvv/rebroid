@@ -6,6 +6,7 @@ import { IconLink, IconUnlink } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { SingleSelectCombobox } from '@/components/ui/single-select-combobox'
+import { useT } from '@/shared/model/i18n/locale-context'
 import type { AutomationStepReferenceOption } from './automation-value-ref-constants'
 import type { AutomationCommand } from '@/shared/contracts/automation'
 
@@ -40,6 +41,7 @@ export function AutomationBoundControl({
   'aria-describedby'?: string
   'aria-invalid'?: boolean
 }) {
+  const t = useT()
   const { context, type } = useAutomationField(field)
   const [open, setOpen] = useState(false)
   const literal = useRef<{ value: unknown } | null>(null)
@@ -92,7 +94,7 @@ export function AutomationBoundControl({
               variant='ghost'
               size='icon-md'
               aria-label={`Use step output for ${label}`}
-              title='Use step output'
+              title={t('Use step output')}
             >
               <IconLink
                 aria-hidden
@@ -109,7 +111,7 @@ export function AutomationBoundControl({
               inline
               id={searchId}
               aria-label={`Find a step output for ${label}`}
-              placeholder='Search step outputs'
+              placeholder={t('Search step outputs')}
               options={options}
               value={selected}
               onValueChange={value => {
@@ -129,7 +131,7 @@ export function AutomationBoundControl({
           variant='ghost'
           size='icon-md'
           aria-label={`Remove output reference for ${label}`}
-          title='Use a literal value'
+          title={t('Use a literal value')}
           onClick={() => {
             const previous = literal.current ? literal.current.value : context.command?.editor.inputDefaults[field]
             context.patchInput({ [field]: previous })

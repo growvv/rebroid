@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { FormLoadingContext } from '@/components/ui/form-loading-boundary'
 import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { AutomationCommandIcon } from '../catalog/automation-command-catalog'
 import { stepTitle } from '../shared/automation-step-utils'
 import type { AutomationStepForm } from '../../editor/builder-utils'
@@ -26,6 +27,7 @@ export function AutomationStepInspectorHeader({
   onToggleYaml?: () => void
   onClose?: () => void
 }) {
+  const t = useT()
   const loading = useContext(FormLoadingContext)
   return (
     <div className='flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 px-6 pt-6 pb-4 max-sm:px-4 max-sm:pt-4'>
@@ -78,7 +80,7 @@ export function AutomationStepInspectorHeader({
             type='button'
             variant='ghost'
             size='icon-md'
-            aria-label='Close inspector'
+            aria-label={t('Close inspector')}
             onClick={onClose}
           >
             <IconX className='size-4' />

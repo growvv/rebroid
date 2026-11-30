@@ -13,6 +13,7 @@ import {
   DialogTrigger
 } from '@/components/ui/dialog'
 import { afterClosingBackEntry } from '@/lib/navigation/back-layers'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { LogsConsole } from '@/shared/ui/logs/logs-console'
 import { AppLogsControls } from './app-logs-controls'
 import { useApplicationLogs } from './use-application-logs'
@@ -33,6 +34,7 @@ export const AppLogsDialog = ({
   onOpenChange,
   hideTrigger = false
 }: AppLogsDialogProps) => {
+  const t = useT()
   const [internalOpen, setInternalOpen] = useState(false)
   const isOpen = open ?? internalOpen
   const openFromLink = useSearchParams().get('logs') === '1'
@@ -79,7 +81,7 @@ export const AppLogsDialog = ({
             className={triggerClassName}
           >
             <IconTerminal2 className='size-4' />
-            Logs
+            {t('Logs')}
           </Button>
         </DialogTrigger>
       ) : null}
@@ -87,7 +89,7 @@ export const AppLogsDialog = ({
         <DialogHeader>
           <DialogTitle>{app ? `${app.name} logs` : 'Application logs'}</DialogTitle>
           <DialogDescription>
-            Inspect orchestrator lifecycle events, container output, or ADB logcat when Android is running.
+            {t('Inspect orchestrator lifecycle events, container output, or ADB logcat when Android is running.')}
           </DialogDescription>
         </DialogHeader>
         <LogsConsole

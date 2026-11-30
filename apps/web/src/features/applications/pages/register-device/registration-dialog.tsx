@@ -23,6 +23,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { getBff, sendBff } from '@/lib/http/bff'
 import { externalDeviceBffPath } from '@/shared/contracts/external-device'
 import { isApplicationId } from '@/shared/model/application-id'
+import { useT } from '@/shared/model/i18n/locale-context'
 import type { ExternalDevice, ExternalTcpCheck, ExternalUsbCandidate } from '@/shared/contracts/external-device'
 
 const defaultTcpPort = '5555'
@@ -78,6 +79,7 @@ export function ExternalDeviceRegistrationDialog({
   canEnrollUsb: boolean
   canManageBroker?: boolean
 }) {
+  const t = useT()
   const formId = useId()
   const [selection, setTransport] = useState<'usb' | 'tcp'>('tcp')
   const transport = canEnrollUsb ? selection : 'tcp'
@@ -186,8 +188,8 @@ export function ExternalDeviceRegistrationDialog({
         className='sm:max-w-2xl'
       >
         <DialogHeader>
-          <DialogTitle>Register device</DialogTitle>
-          <DialogDescription>After registration, verify the device from its Connection page.</DialogDescription>
+          <DialogTitle>{t('Register device')}</DialogTitle>
+          <DialogDescription>{t('After registration, verify the device from its Connection page.')}</DialogDescription>
         </DialogHeader>
         <form
           className='grid min-w-0 gap-4'
@@ -198,11 +200,11 @@ export function ExternalDeviceRegistrationDialog({
         >
           {canEnrollUsb ? (
             <FormField
-              label='Connection type'
+              label={t('Connection type')}
               layout='vertical'
             >
               <RadioGroup
-                aria-label='Connection type'
+                aria-label={t('Connection type')}
                 value={transport}
                 onValueChange={value => {
                   setTransport(value)
@@ -241,7 +243,7 @@ export function ExternalDeviceRegistrationDialog({
             <div className='grid gap-3'>
               <div className='grid gap-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]'>
                 <FormField
-                  label='IP address'
+                  label={t('IP address')}
                   layout='vertical'
                   required
                   error={addressError || undefined}
@@ -264,7 +266,7 @@ export function ExternalDeviceRegistrationDialog({
                   />
                 </FormField>
                 <FormField
-                  label='TCP port'
+                  label={t('TCP port')}
                   layout='vertical'
                   required
                 >
@@ -292,10 +294,10 @@ export function ExternalDeviceRegistrationDialog({
                 className='w-fit'
                 pending={pending === 'check'}
                 disabled={Boolean(pending) || !address.trim() || !port.trim()}
-                pendingLabel='Checking…'
+                pendingLabel={t('Checking…')}
                 onClick={() => void checkTcp()}
               >
-                Check connection
+                {t('Check connection')}
               </MutationButton>
               {tcpCheck ? (
                 <Notice
@@ -306,7 +308,7 @@ export function ExternalDeviceRegistrationDialog({
                         asChild
                         variant='secondary'
                       >
-                        <Link href='/platform/external-adb#allowed-endpoints'>TCP allowlist</Link>
+                        <Link href='/platform/external-adb#allowed-endpoints'>{t('TCP allowlist')}</Link>
                       </Button>
                     ) : undefined
                   }
@@ -315,7 +317,7 @@ export function ExternalDeviceRegistrationDialog({
               {tcpCheckError ? (
                 <Notice
                   tone='danger'
-                  title='Connection check unavailable'
+                  title={t('Connection check unavailable')}
                   description={tcpCheckError}
                 />
               ) : null}
@@ -325,7 +327,7 @@ export function ExternalDeviceRegistrationDialog({
               <div className='grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end'>
                 {candidates?.length ? (
                   <FormField
-                    label='USB device'
+                    label={t('USB device')}
                     layout='vertical'
                   >
                     <Select
@@ -334,7 +336,7 @@ export function ExternalDeviceRegistrationDialog({
                       disabled={Boolean(pending)}
                     >
                       <SelectTrigger className='w-full'>
-                        <SelectValue placeholder='Select a USB device' />
+                        <SelectValue placeholder={t('Select a USB device')} />
                       </SelectTrigger>
                       <SelectContent>
                         {candidates.map(candidate => (
@@ -357,7 +359,7 @@ export function ExternalDeviceRegistrationDialog({
                       {candidates ? 'No USB devices found on approved ports.' : 'Find your phone'}
                     </p>
                     <p className='text-sm text-foreground-muted'>
-                      Plug your phone into an approved USB port on the Rebroid host and enable USB debugging.
+                      {t('Plug your phone into an approved USB port on the Rebroid host and enable USB debugging.')}
                     </p>
                   </div>
                 )}
@@ -367,7 +369,7 @@ export function ExternalDeviceRegistrationDialog({
                   className='w-fit'
                   pending={pending === 'scan'}
                   disabled={Boolean(pending)}
-                  pendingLabel='Checking…'
+                  pendingLabel={t('Checking…')}
                   onClick={() => void scan()}
                 >
                   <IconRefresh
@@ -381,7 +383,7 @@ export function ExternalDeviceRegistrationDialog({
             </div>
           )}
           <FormField
-            label='Name'
+            label={t('Name')}
             layout='vertical'
           >
             <Input
@@ -401,16 +403,16 @@ export function ExternalDeviceRegistrationDialog({
                 variant='secondary'
                 disabled={Boolean(pending)}
               >
-                Cancel
+                {t('Cancel')}
               </Button>
             </DialogClose>
             <MutationButton
               type='submit'
               pending={pending === 'register'}
               disabled={Boolean(pending) || (transport === 'usb' && !candidateId)}
-              pendingLabel='Registering…'
+              pendingLabel={t('Registering…')}
             >
-              Register device
+              {t('Register device')}
             </MutationButton>
           </DialogFooter>
         </form>

@@ -10,6 +10,7 @@ import { Label } from '@/components/ui/label'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { chipInputSurfaceClassName } from '@/components/ui/surface'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { automationTagStyle, createAutomationTag, isHexColor } from './automation-tags'
 
 export function AutomationTagsInput({
@@ -115,6 +116,7 @@ export function AutomationTagsInput({
 }
 
 function TagInputControl({ children, ...props }: InputHTMLAttributes<HTMLInputElement> & { children: ReactNode }) {
+  const t = useT()
   return (
     <div
       className={cn(
@@ -127,7 +129,7 @@ function TagInputControl({ children, ...props }: InputHTMLAttributes<HTMLInputEl
         {...props}
         className='h-6 min-w-34 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-foreground-muted'
         maxLength={48}
-        placeholder='Add tag and press Enter'
+        placeholder={t('Add tag and press Enter')}
       />
     </div>
   )
@@ -144,6 +146,7 @@ function TagEditor({
   onRemove: () => void
   onClose: () => void
 }) {
+  const t = useT()
   const [name, setName] = useState(tag.name)
   const [color, setColor] = useState(tag.color || DEFAULT_AUTOMATION_TAG_COLOR)
   const colorValid = isHexColor(color)
@@ -162,20 +165,20 @@ function TagEditor({
     <div className='grid gap-3'>
       <div className='flex items-center justify-between gap-3'>
         <div className='min-w-0'>
-          <div className='truncate text-sm font-medium'>Tag settings</div>
+          <div className='truncate text-sm font-medium'>{t('Tag settings')}</div>
           <div className='truncate text-xs text-foreground-muted'>{tag.name}</div>
         </div>
         <button
           type='button'
           className='rounded-control p-1 text-foreground-muted hover:bg-surface-band/70 hover:text-foreground'
-          aria-label='Close tag settings'
+          aria-label={t('Close tag settings')}
           onClick={onClose}
         >
           <IconX className='size-4' />
         </button>
       </div>
       <FormField
-        label='Name'
+        label={t('Name')}
         layout='vertical'
       >
         <Input
@@ -192,13 +195,13 @@ function TagEditor({
         />
       </FormField>
       <div className='grid gap-2'>
-        <Label>Color</Label>
+        <Label>{t('Color')}</Label>
         <div className='grid grid-cols-[2.5rem_minmax(0,1fr)] gap-2'>
           <input
             type='color'
             value={colorValid ? color : DEFAULT_AUTOMATION_TAG_COLOR}
             className='h-9 w-10 rounded-control border border-control-border bg-control p-1'
-            aria-label='Tag color'
+            aria-label={t('Tag color')}
             onChange={event => {
               setColor(event.target.value)
               onChange({ color: event.target.value })
@@ -206,7 +209,7 @@ function TagEditor({
           />
           <Input
             value={color}
-            aria-label='Tag color hex value'
+            aria-label={t('Tag color hex value')}
             aria-invalid={!colorValid}
             placeholder='#64748b'
             onBlur={applyColor}
@@ -219,7 +222,7 @@ function TagEditor({
             }}
           />
         </div>
-        {!colorValid ? <p className='text-xs text-danger'>Use a #RRGGBB hex value.</p> : null}
+        {!colorValid ? <p className='text-xs text-danger'>{t('Use a #RRGGBB hex value.')}</p> : null}
       </div>
       <Button
         type='button'
@@ -228,7 +231,7 @@ function TagEditor({
         onClick={onRemove}
       >
         <IconTrash className='size-4' />
-        Remove tag
+        {t('Remove tag')}
       </Button>
     </div>
   )

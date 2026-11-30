@@ -7,6 +7,7 @@ import { controlSurfaceClassName } from '@/components/ui/surface'
 import { Textarea } from '@/components/ui/textarea'
 import { registerMonacoWorkers } from '@/lib/monaco/register-monaco-workers'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import type * as Monaco from 'monaco-editor'
 
 const dockerfileEditorHeight = 'h-[clamp(22rem,50dvh,36rem)] min-h-[22rem]'
@@ -24,6 +25,7 @@ export const DockerfileMonacoEditor = ({
   loading?: boolean
   onChange: (value: string) => void
 }) => {
+  const t = useT()
   const editorId = useId()
   const { resolvedTheme } = useTheme()
   const containerRef = useRef<HTMLDivElement | null>(null)
@@ -134,7 +136,7 @@ export const DockerfileMonacoEditor = ({
         value={value}
         disabled={disabled}
         className={cn(dockerfileEditorHeight, 'resize-y font-mono text-sm', className)}
-        aria-label='Dockerfile'
+        aria-label={t('Dockerfile')}
         onChange={event => onChange(event.target.value)}
       />
     )
@@ -144,7 +146,7 @@ export const DockerfileMonacoEditor = ({
     <div
       ref={containerRef}
       className={cn(dockerfileEditorHeight, 'overflow-hidden rounded-control', controlSurfaceClassName, className)}
-      aria-label='Dockerfile editor'
+      aria-label={t('Dockerfile editor')}
     />
   )
 }

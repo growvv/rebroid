@@ -1,4 +1,5 @@
 import { readOrchestratorPage } from '@/server/orchestrator/orchestrator-page-read'
+import { getServerT } from '@/shared/model/i18n/server'
 import { PageHeader } from '@/shared/ui/page/page-header'
 import { PageContent, StandardPage } from '@/shared/ui/page/page-layout'
 import { RuntimeImageDetail } from '../../details/runtime-image-detail'
@@ -6,6 +7,7 @@ import { RuntimeDetailUnavailable } from '../runtime-detail-unavailable'
 import { loadRuntimeImageDetailPageData } from './page-data.server'
 
 export async function RuntimeImageDetailPageEntry({ params }: { params: Promise<{ id: string }> }) {
+  const t = await getServerT()
   const { id } = await params
 
   const result = await readOrchestratorPage(() => loadRuntimeImageDetailPageData(id), { allowMissing: true })
@@ -24,8 +26,8 @@ export async function RuntimeImageDetailPageEntry({ params }: { params: Promise<
       <PageHeader
         section={{ label: 'Docker' }}
         trail={[{ label: 'Images', href: '/runtime/images' }]}
-        title='Image'
-        description='Image details could not be loaded.'
+        title={t('Image')}
+        description={t('Image details could not be loaded.')}
       />
       <PageContent>
         <RuntimeDetailUnavailable

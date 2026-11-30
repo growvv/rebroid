@@ -10,6 +10,7 @@ import { Section } from '@/components/ui/section'
 import { toast } from '@/hooks/use-toast'
 import { deleteUserGroupAction } from '@/server/users/actions/delete-user-group-action'
 import { successfulBulkIds, summarizeBulkResults } from '@/shared/actions/bulk-action-results'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { retainVisibleSelectedIds } from '@/shared/model/visible-selection'
 import { isBuiltInGroup } from '@/shared/permissions/effective-access'
 import { DataGrid } from '@/shared/ui/data-grid/data-grid'
@@ -28,6 +29,7 @@ export const GroupsSection = ({
   groups: UserGroup[]
   onGroupsDeleted: (groupIds: Set<string>) => void
 }) => {
+  const t = useT()
   const [isSaving, setIsSaving] = useState(false)
   const [sorting, setSorting] = useState<SortingState>([{ id: 'name', desc: false }])
   const [searchDraft, setSearchDraft] = useState('')
@@ -92,7 +94,7 @@ export const GroupsSection = ({
     <>
       <Section
         surface='plain'
-        aria-label='Group list'
+        aria-label={t('Group list')}
       >
         <DataGridWorkspace
           disabled={loading}
@@ -109,7 +111,7 @@ export const GroupsSection = ({
               onClick={() => setPendingDeleteGroups(selectedGroups)}
             >
               <IconTrash className='size-4' />
-              Delete selected
+              {t('Delete selected')}
             </Button>
           }
         >
@@ -136,8 +138,8 @@ export const GroupsSection = ({
               <DataGridEmptyState
                 artwork='accounts'
                 artworkSize='page'
-                title='No groups yet'
-                description='Create a group to manage shared permissions and quotas.'
+                title={t('No groups yet')}
+                description={t('Create a group to manage shared permissions and quotas.')}
               />
             }
             rowContextMenu={row => {
@@ -151,11 +153,12 @@ export const GroupsSection = ({
                       onSelect={() => setPendingDeleteGroups(selectedGroups)}
                     >
                       <IconTrash className='size-4' />
-                      Delete selected ({selectedGroups.length})
+                      {t('Delete selected (')}
+                      {selectedGroups.length})
                     </ContextMenuItem>
                   ) : null}
                   <ContextMenuItem asChild>
-                    <Link href={`/security/groups/${row.original.id}`}>Open group</Link>
+                    <Link href={`/security/groups/${row.original.id}`}>{t('Open group')}</Link>
                   </ContextMenuItem>
                   {!isBuiltInGroup(row.original.id) ? (
                     <ContextMenuItem
@@ -164,7 +167,7 @@ export const GroupsSection = ({
                       onSelect={() => setPendingDeleteGroups([row.original])}
                     >
                       <IconTrash className='size-4' />
-                      Delete
+                      {t('Delete')}
                     </ContextMenuItem>
                   ) : null}
                 </>
@@ -180,10 +183,10 @@ export const GroupsSection = ({
             ? `Delete ${pendingDeleteGroups[0]?.name}?`
             : `Delete ${pendingDeleteGroups.length} selected groups?`
         }
-        description='Members lose the permissions and quotas they inherit from the deleted groups.'
+        description={t('Members lose the permissions and quotas they inherit from the deleted groups.')}
         confirmLabel={pendingDeleteGroups.length === 1 ? 'Delete group' : 'Delete groups'}
         pending={isSaving}
-        pendingLabel='Deleting…'
+        pendingLabel={t('Deleting…')}
         confirmDisabled={pendingDeleteGroups.length === 0}
         onConfirm={() => void deleteGroups(pendingDeleteGroups)}
         onOpenChange={open => {

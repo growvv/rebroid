@@ -11,6 +11,7 @@ import { AppStartupTimings } from '@/features/applications/viewer/diagnostics/ap
 import { AppLogsContent } from '@/features/applications/viewer/logs/app-logs-content'
 import { appResourceHref } from '@/shared/model/applications/app-resource-links'
 import { useFeatureFlags } from '@/shared/model/features/feature-flags-context'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { outboundAccessLabel } from '@/shared/model/network/outbound-policy'
 import { hasPermission } from '@/shared/permissions/permissions'
 import { DetailFields } from '@/shared/ui/detail-fields'
@@ -31,6 +32,7 @@ export const AppResourceHome = ({
   activity?: ReactNode
   inspectedCommand?: InspectedContainerCommand | null
 }) => {
+  const t = useT()
   const {
     app,
     permissions,
@@ -76,7 +78,7 @@ export const AppResourceHome = ({
     >
       {isForeignOwnedApp ? (
         <Notice
-          title='Administrator view'
+          title={t('Administrator view')}
           description={`Owned by ${app.ownerDisplayName ?? app.ownerUserId ?? 'another user'}. Runtime interaction is restricted.`}
         />
       ) : null}
@@ -95,8 +97,8 @@ export const AppResourceHome = ({
       {view === 'activity'
         ? (activity ?? (
             <Notice
-              title='Activity unavailable'
-              description='Audit activity is available to platform administrators.'
+              title={t('Activity unavailable')}
+              description={t('Audit activity is available to platform administrators.')}
             />
           ))
         : null}
@@ -112,9 +114,9 @@ export const AppResourceHome = ({
           {canViewLogs ? (
             <Section
               surface='plain'
-              title='Application logs'
+              title={t('Application logs')}
               className={editorSectionClassName}
-              description='Inspect startup output and Android logs.'
+              description={t('Inspect startup output and Android logs.')}
             >
               <AppLogsContent app={app} />
             </Section>
@@ -129,8 +131,8 @@ export const AppResourceHome = ({
           {!canDiagnose ? (
             <Notice
               tone='warning'
-              title='Diagnostics unavailable'
-              description='You do not have permission to inspect this app.'
+              title={t('Diagnostics unavailable')}
+              description={t('You do not have permission to inspect this app.')}
             />
           ) : null}
         </div>

@@ -9,6 +9,7 @@ import { useBackLayer } from '@/hooks/use-back-layer'
 import { useDesktopViewport } from '@/hooks/use-desktop-viewport'
 import { cn } from '@/lib/utils'
 import { appResourceLabels, type AppResourceView } from '@/shared/model/applications/app-resource-links'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { useViewerPlacement } from '@/shared/model/settings/viewer-placement-context'
 import { PageBreadcrumbRow, PageHomeLink, pageBackButtonClassName } from '@/shared/ui/page/page-breadcrumbs'
 import { AppViewerPlacementButton } from './app-viewer-placement-button'
@@ -32,6 +33,7 @@ export const AppDeviceLayout = ({
   contained?: boolean
   loading?: boolean
 }) => {
+  const t = useT()
   const { placement, setPlacement } = useViewerPlacement()
   const isDesktop = useDesktopViewport()
   const panelId = useId()
@@ -79,7 +81,7 @@ export const AppDeviceLayout = ({
     >
       <PageBreadcrumbRow
         role='group'
-        aria-label='App workspace view'
+        aria-label={t('App workspace view')}
         className={cn(
           'col-start-1 row-start-1 mt-(--page-header-top-inset) px-(--page-inline-gutter)',
           pane === 'device' && 'max-lg:hidden'
@@ -107,7 +109,7 @@ export const AppDeviceLayout = ({
           onClick={() => selectPane('device')}
         >
           <IconDeviceMobile aria-hidden />
-          Device
+          {t('Device')}
         </Button>
       </PageBreadcrumbRow>
       {pane === 'device' ? (
@@ -147,7 +149,7 @@ export const AppDeviceLayout = ({
       </div>
       <aside
         id={`${panelId}-device`}
-        aria-label='Android device'
+        aria-label={t('Android device')}
         className={cn(
           'app-device-pane col-start-1 row-start-3 flex min-w-0 items-start justify-center px-4',
           pane === 'section' && 'max-lg:hidden',

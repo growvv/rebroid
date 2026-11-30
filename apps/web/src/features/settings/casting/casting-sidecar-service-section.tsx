@@ -1,6 +1,9 @@
+'use client'
+
 import { IconRestore } from '@tabler/icons-react'
 import { MutationButton } from '@/components/ui/mutation-button'
 import { Section } from '@/components/ui/section'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DetailFields } from '@/shared/ui/detail-fields'
 import { OverflowText } from '@/shared/ui/overflow-text'
 import { ServiceConnectionLinks } from '@/shared/ui/platform/service-connection-links'
@@ -24,6 +27,7 @@ export const CastingSidecarServiceSection = ({
   busy: string | null
   onRestart: () => void
 }) => {
+  const t = useT()
   const details = health.details ?? {}
   const containerName = typeof details.containerName === 'string' ? details.containerName : undefined
   const diagnosticKeys = Object.keys(castingDetailLabels).filter(key => !connectionKeys.includes(key) && key in details)
@@ -46,8 +50,8 @@ export const CastingSidecarServiceSection = ({
   return (
     <Section
       surface='panel'
-      title='Managed display connection'
-      description='Managed by your deployment configuration.'
+      title={t('Managed display connection')}
+      description={t('Managed by your deployment configuration.')}
       contentClassName='gap-6'
     >
       <DetailFields
@@ -59,12 +63,12 @@ export const CastingSidecarServiceSection = ({
           type='button'
           variant='outline'
           pending={busy === 'restart'}
-          pendingLabel='Restarting…'
+          pendingLabel={t('Restarting…')}
           disabled={loading || (busy !== null && busy !== 'restart')}
           onClick={onRestart}
         >
           <IconRestore className='size-4' />
-          Restart sidecar
+          {t('Restart sidecar')}
         </MutationButton>
         {!loading ? (
           <ServiceConnectionLinks

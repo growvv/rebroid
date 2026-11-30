@@ -8,6 +8,7 @@ import { EditorFormContext, EditorSectionContext } from '@/components/ui/editor-
 import { dialogSurfaceClassName, overlayClassName, triggerResetClassName } from '@/components/ui/surface'
 import { Visible } from '@/components/ui/visible'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { useModalBack } from './use-modal-back'
 
 function Dialog<Payload>(props: DialogPrimitive.Root.Props<Payload>) {
@@ -99,6 +100,7 @@ function DialogContent({
   showCloseButton?: boolean
   'data-editor-dialog'?: string
 }) {
+  const t = useT()
   return (
     <DialogPortal data-slot='dialog-portal'>
       <DialogOverlay />
@@ -122,7 +124,7 @@ function DialogContent({
               className="touch-control touch-manipulation ring-offset-background focus-visible:ring-ring absolute end-2 top-2 inline-flex size-8 items-center justify-center rounded-control text-foreground-muted transition-colors hover:bg-surface-band/80 hover:text-foreground focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-hidden disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
             >
               <IconX aria-hidden />
-              <span className='sr-only'>Close</span>
+              <span className='sr-only'>{t('Close')}</span>
             </DialogPrimitive.Close>
           </Visible>
         </DialogPrimitive.Popup>

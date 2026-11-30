@@ -1,3 +1,5 @@
+'use client'
+
 import { IconCalendarStats, IconDotsVertical, IconDownload, IconTrash } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -9,6 +11,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { cn } from '@/lib/utils'
 import { auditExportLimit } from '@/shared/model/audit-export'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { PlatformPageRefreshButton } from '@/shared/ui/actions/platform-page-refresh-button'
 import { useActivityController, useActivityData } from '../activity-context'
 import styles from '../activity-events.module.css'
@@ -30,6 +33,7 @@ export const ActivityEventsRefresh = () => {
 }
 
 export const ActivityEventsActions = () => {
+  const t = useT()
   const controller = useActivityController()
   const { application, loading, result } = useActivityData()
 
@@ -66,7 +70,7 @@ export const ActivityEventsActions = () => {
               disabled={busy}
               variant='secondary'
               size='icon-md'
-              aria-label='Activity actions'
+              aria-label={t('Activity actions')}
             >
               <IconDotsVertical className='size-4' />
             </Button>
@@ -74,7 +78,7 @@ export const ActivityEventsActions = () => {
           <DropdownMenuContent align='end'>
             <DropdownMenuItem onClick={() => controller.setRetentionOpen(true)}>
               <IconCalendarStats className='size-4' />
-              Retention settings
+              {t('Retention settings')}
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
@@ -82,7 +86,7 @@ export const ActivityEventsActions = () => {
               onClick={() => controller.setPurgeOpen(true)}
             >
               <IconTrash className='size-4' />
-              Purge all logs
+              {t('Purge all logs')}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

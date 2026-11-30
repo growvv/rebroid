@@ -1,15 +1,19 @@
+'use client'
+
 import { Skeleton } from '@/components/ui/skeleton'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { SettingsActionButton } from '@/shared/ui/actions/settings-action-button'
 import { DateTimeValue } from '@/shared/ui/date-time-value'
 import { useActivityController, useActivityData } from '../activity-context'
 import { metricNumber } from '../activity-format'
 
 export const ActivitySummary = () => {
+  const t = useT()
   const { result, auditRetentionDays, application, loading } = useActivityData()
   const controller = useActivityController()
   return (
     <div
-      aria-label='Activity summary'
+      aria-label={t('Activity summary')}
       aria-busy={loading}
       className='flex min-w-0 flex-col items-start justify-between gap-x-6 gap-y-3 text-sm xl:flex-row xl:items-center'
     >
@@ -35,7 +39,7 @@ export const ActivitySummary = () => {
           <span className='text-foreground-muted'>failed</span>
         </span>
         <span className='flex min-w-0 flex-col items-start gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2'>
-          <span className='text-foreground-muted'>Latest</span>
+          <span className='text-foreground-muted'>{t('Latest')}</span>
           {loading ? (
             <Skeleton
               as='span'
@@ -53,7 +57,7 @@ export const ActivitySummary = () => {
         </span>
         {!application ? (
           <span className='flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-2'>
-            <span className='text-foreground-muted'>Retention</span>
+            <span className='text-foreground-muted'>{t('Retention')}</span>
             {loading ? (
               <Skeleton
                 as='span'
@@ -69,7 +73,7 @@ export const ActivitySummary = () => {
       </div>
       {!application ? (
         <SettingsActionButton
-          label='Configure retention'
+          label={t('Configure retention')}
           disabled={loading || controller.isNavigating || controller.isSavingRetention || controller.isPurging}
           onClick={() => controller.setRetentionOpen(true)}
         />

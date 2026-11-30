@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { IconAlertTriangle } from '@tabler/icons-react'
 import dynamic from 'next/dynamic'
 import { parse, stringify } from 'yaml'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { getActionUiStateFromInput, normalizeActionInput } from '../../actions/action-registry'
 import { buildAutomationActionInputYamlSchema } from '../../editor/monaco-yaml/schema/automation-yaml-schema'
 import { parseStepInput } from '../shared/automation-step-utils'
@@ -28,6 +29,7 @@ export function AutomationStepYamlEditor({
   command?: AutomationCommand
   onChange: (step: AutomationActionStepForm) => void
 }) {
+  const t = useT()
   const [yaml, setYaml] = useState(() => stringify(parseStepInput(step), { lineWidth: 0 }).trimEnd())
   const [error, setError] = useState<string | null>(null)
   const schema = useMemo(() => buildAutomationActionInputYamlSchema(command), [command])
@@ -65,7 +67,7 @@ export function AutomationStepYamlEditor({
   return (
     <div className='grid gap-3'>
       <div className='flex items-center gap-3'>
-        <div className='text-sm font-medium'>YAML input</div>
+        <div className='text-sm font-medium'>{t('YAML input')}</div>
       </div>
       <AutomationMonacoYamlEditor
         value={yaml}

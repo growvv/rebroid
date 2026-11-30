@@ -13,11 +13,13 @@ import {
   KeyboardCaptureButton
 } from '@/features/applications/viewer/display/viewer-control-bar/controls/control-buttons'
 import { useViewerControlContext } from '@/features/applications/viewer/display/viewer-control-bar/viewer-control-context'
+import { useT } from '@/shared/model/i18n/locale-context'
 
 const standardControlButtonClassName = 'size-8'
 const standardControlGroupClassName = 'flex flex-col items-center rounded-control bg-surface-band'
 
 export const StandardViewerControls = () => {
+  const t = useT()
   const {
     canCaptureScreenshot,
     canControl,
@@ -36,7 +38,7 @@ export const StandardViewerControls = () => {
   return (
     <div
       role='group'
-      aria-label='Device controls'
+      aria-label={t('Device controls')}
       className='flex w-full flex-col items-center gap-1.5'
     >
       <IconCommandGroup
@@ -87,7 +89,7 @@ export const StandardViewerControls = () => {
         />
       </Visible>
       <Visible when={!canControl && runtimeAvailable}>
-        <span className='sr-only'>Viewer controls are disabled by permissions.</span>
+        <span className='sr-only'>{t('Viewer controls are disabled by permissions.')}</span>
       </Visible>
     </div>
   )

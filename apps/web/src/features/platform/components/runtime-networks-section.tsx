@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { ConfirmMutationDialog } from '@/components/ui/confirm-mutation-dialog'
 import { ContextMenuItem } from '@/components/ui/context-menu'
 import { Section } from '@/components/ui/section'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { parsePlatformInventorySort } from '@/shared/model/platform-inventory-sort'
 import { DataGrid } from '@/shared/ui/data-grid/data-grid'
 import { DataGridEmptyState } from '@/shared/ui/data-grid/data-grid-empty-state'
@@ -30,6 +31,7 @@ export const RuntimeNetworksSection = ({
   networksPage: PlatformNetworksGridPage
   gridQuery: PlatformNetworksGridQuery
 }) => {
+  const t = useT()
   const {
     search,
     setSearch,
@@ -154,7 +156,7 @@ export const RuntimeNetworksSection = ({
               disabled={busyId === 'bulk' || !canRemoveSelectedNetworks(selectedNetworks)}
               onClick={() => setPendingRemove(selectedNetworks)}
             >
-              Remove selected
+              {t('Remove selected')}
             </Button>
           }
         >
@@ -175,8 +177,8 @@ export const RuntimeNetworksSection = ({
               <DataGridEmptyState
                 artwork='network'
                 artworkSize='page'
-                title='No networks'
-                description='No networks are available in the current Docker inventory.'
+                title={t('No networks')}
+                description={t('No networks are available in the current Docker inventory.')}
               />
             }
             rowContextMenu={row => {
@@ -190,13 +192,14 @@ export const RuntimeNetworksSection = ({
                       onSelect={() => setPendingRemove(selectedNetworks)}
                     >
                       <IconTrash className='size-4' />
-                      Remove selected ({selectedNetworks.length})
+                      {t('Remove selected (')}
+                      {selectedNetworks.length})
                     </ContextMenuItem>
                   ) : null}
                   <ContextMenuItem asChild>
                     <Link href={`/runtime/networks/${row.original.id}`}>
                       <IconEye className='size-4' />
-                      Details
+                      {t('Details')}
                     </Link>
                   </ContextMenuItem>
                   <ContextMenuItem
@@ -205,7 +208,7 @@ export const RuntimeNetworksSection = ({
                     onSelect={() => setPendingRemove([row.original])}
                   >
                     <IconTrash className='size-4' />
-                    Remove
+                    {t('Remove')}
                   </ContextMenuItem>
                 </>
               )
@@ -229,9 +232,11 @@ export const RuntimeNetworksSection = ({
             ? `Remove “${pendingRemove[0]?.name}”?`
             : `Remove ${pendingRemove?.length ?? 0} networks?`
         }
-        description='Permanently remove these network settings from Docker. Docker requires you to detach any containers first.'
+        description={t(
+          'Permanently remove these network settings from Docker. Docker requires you to detach any containers first.'
+        )}
         confirmLabel={pendingRemove?.length === 1 ? 'Remove network' : 'Remove networks'}
-        pendingLabel='Removing…'
+        pendingLabel={t('Removing…')}
         pending={busyId !== null}
         onOpenChange={open => {
           if (!open) setPendingRemove(null)

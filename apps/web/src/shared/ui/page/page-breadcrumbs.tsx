@@ -14,6 +14,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 
 export type PageBreadcrumbItem = {
   label: ReactNode
@@ -51,6 +52,7 @@ export const PageHomeLink = ({ className }: { className?: string }) => (
 )
 
 export const PageBreadcrumbs = ({ items, className }: { items: PageBreadcrumbItem[]; className?: string }) => {
+  const t = useT()
   const trailRef = useRef<HTMLOListElement>(null)
   const sizesRef = useRef<HTMLOListElement>(null)
   const [collapsedCount, setCollapsedCount] = useState<number>()
@@ -131,14 +133,14 @@ export const PageBreadcrumbs = ({ items, className }: { items: PageBreadcrumbIte
                     type='button'
                     variant='ghost'
                     size='icon-md'
-                    aria-label='Earlier pages'
+                    aria-label={t('Earlier pages')}
                     className='-mx-2 size-11 text-foreground-muted'
                   >
                     <IconDots aria-hidden='true' />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
-                  aria-label='Earlier pages'
+                  aria-label={t('Earlier pages')}
                   className='scrollbar-thin max-h-(--available-height) max-w-[calc(100vw-2rem)] overflow-y-auto transform-gpu lg:hidden'
                 >
                   {earlierLinks.map(({ label, href }) => (

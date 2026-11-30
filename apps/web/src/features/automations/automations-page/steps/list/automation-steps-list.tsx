@@ -17,6 +17,7 @@ import { Button } from '@/components/ui/button'
 import { Notice } from '@/components/ui/notice'
 import { useReorderFeedback } from '@/hooks/use-reorder-feedback'
 import { toast } from '@/hooks/use-toast'
+import { useT } from '@/shared/model/i18n/locale-context'
 import {
   automationVisualPrimaryClassName,
   automationVisualSecondaryDesktopClassName,
@@ -78,6 +79,7 @@ export function AutomationStepsList({
   onStepChange: (index: number, step: AutomationStepForm) => void
   className?: string
 }) {
+  const t = useT()
   const workspaceRef = useRef<HTMLDivElement | null>(null)
   const { reportMove, announcement } = useReorderFeedback(workspaceRef)
   const findStepButton = useCallback(
@@ -364,7 +366,7 @@ export function AutomationStepsList({
                       ? '1 step has broken references'
                       : `${referenceIssues.size} steps have broken references`
                   }
-                  description='Select an affected step to fix its references before saving.'
+                  description={t('Select an affected step to fix its references before saving.')}
                 >
                   <ul className='grid gap-1'>
                     {Array.from(referenceIssues, ([clientKey, { step, id, ancestors }]) => (
@@ -413,7 +415,7 @@ export function AutomationStepsList({
           </div>
           {hasInvalidSteps ? (
             <div className='rounded-control border border-danger/(--feedback-border-opacity) bg-danger/10 px-3 py-2 text-sm text-danger'>
-              Some invalid steps were hidden to keep the visual editor stable. Fix the YAML before saving.
+              {t('Some invalid steps were hidden to keep the visual editor stable. Fix the YAML before saving.')}
             </div>
           ) : null}
           <DragOverlay

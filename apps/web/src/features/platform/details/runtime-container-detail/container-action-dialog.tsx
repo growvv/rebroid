@@ -11,8 +11,10 @@ import {
   actionDialogCopy,
   getActionButtonLabel
 } from '@/features/platform/details/runtime-container-detail/container-detail-utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 
 export const ContainerActionDialog = () => {
+  const t = useT()
   const { container } = useContainerDetailContext()
   const { closeActionDialog, forceRemove, isActing, pendingAction, runAction, setForceRemove } =
     useContainerDetailControllerContext()
@@ -39,8 +41,8 @@ export const ContainerActionDialog = () => {
       {pendingAction === 'remove' ? (
         <FormField
           layout='horizontal'
-          label='Force removal'
-          description='Use if normal removal fails or Docker is stuck removing the container.'
+          label={t('Force removal')}
+          description={t('Use if normal removal fails or Docker is stuck removing the container.')}
         >
           <Checkbox
             checked={forceRemove}

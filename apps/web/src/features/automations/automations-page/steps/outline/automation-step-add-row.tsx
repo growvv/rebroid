@@ -4,6 +4,7 @@ import { useId, useState } from 'react'
 import { IconClipboard, IconPlus } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { AutomationActionPicker } from '../catalog/automation-action-picker'
 import type { AutomationCommand } from '@/shared/contracts/automation'
 
@@ -18,6 +19,7 @@ export function AutomationStepAddRow({
   onAdd: (choice: string) => void
   onPaste: () => void
 }) {
+  const t = useT()
   const [open, setOpen] = useState(false)
   const searchId = useId()
   return (
@@ -42,12 +44,12 @@ export function AutomationStepAddRow({
         className='max-w-full gap-4 sm:max-w-lg'
         initialFocus={() => document.getElementById(searchId)}
       >
-        <DialogTitle>Add step</DialogTitle>
-        <DialogDescription className='sr-only'>Choose an action or a control block to insert.</DialogDescription>
+        <DialogTitle>{t('Add step')}</DialogTitle>
+        <DialogDescription className='sr-only'>{t('Choose an action or a control block to insert.')}</DialogDescription>
         <div className='grid min-w-0 gap-2'>
           <AutomationActionPicker
             id={searchId}
-            aria-label='Search steps'
+            aria-label={t('Search steps')}
             commands={commands}
             includeBlocks
             inline
@@ -72,7 +74,7 @@ export function AutomationStepAddRow({
               aria-hidden
               className='size-4'
             />
-            Paste block
+            {t('Paste block')}
           </Button>
         </div>
       </DialogContent>

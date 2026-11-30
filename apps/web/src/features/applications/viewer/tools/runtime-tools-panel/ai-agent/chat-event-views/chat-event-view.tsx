@@ -1,4 +1,7 @@
+'use client'
+
 import { IconAlertTriangle, IconArrowRight, IconCircleX } from '@tabler/icons-react'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { AiAssistantMarkdownText, AiAssistantText } from '@/shared/ui/ai/ai-message'
 import { approvalRequestFromEvent } from '../ai-agent-chat-presentation'
 import { ApprovalEventView } from './approval-event-view'
@@ -13,6 +16,7 @@ export const ChatEventView = ({
   event: AutomationRunEvent
   onApproveEscalation?: (program: string) => void
 }) => {
+  const t = useT()
   if (event.type === 'ai.user.message') return null
   if (event.type === 'ai.perception.observed') {
     return (
@@ -70,7 +74,7 @@ export const ChatEventView = ({
     return (
       <AiAssistantText muted>
         <span className='flex items-center gap-2'>
-          <IconCircleX className='size-4' /> Run canceled.
+          <IconCircleX className='size-4' /> {t('Run canceled.')}
         </span>
       </AiAssistantText>
     )

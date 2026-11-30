@@ -1,3 +1,5 @@
+'use client'
+
 import { useMemo } from 'react'
 import { IconTrash } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
@@ -6,6 +8,7 @@ import { ContextMenuItem } from '@/components/ui/context-menu'
 import { FormField } from '@/components/ui/form-field'
 import { Section } from '@/components/ui/section'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DataGrid } from '@/shared/ui/data-grid/data-grid'
 import { DataGridEmptyState } from '@/shared/ui/data-grid/data-grid-empty-state'
 import { DataGridPagination } from '@/shared/ui/data-grid/data-grid-pagination'
@@ -28,6 +31,7 @@ export const CastingSessionsSection = ({
   owners: Array<{ id: string; name: string }>
   emptyDescription?: string
 }) => {
+  const t = useT()
   const {
     sessions,
     search,
@@ -71,7 +75,7 @@ export const CastingSessionsSection = ({
     <>
       <Section
         surface='plain'
-        aria-label='Sessions'
+        aria-label={t('Sessions')}
         contentClassName='gap-4'
       >
         <DataGridWorkspace
@@ -84,7 +88,7 @@ export const CastingSessionsSection = ({
             <>
               <FormField
                 controlId='casting-session-status'
-                label='Status'
+                label={t('Status')}
                 layout='vertical'
               >
                 <Select
@@ -98,7 +102,7 @@ export const CastingSessionsSection = ({
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value='all'>Any status</SelectItem>
+                    <SelectItem value='all'>{t('Any status')}</SelectItem>
                     {Array.from(new Set(sessions.map(session => session.status))).map(value => (
                       <SelectItem
                         key={value}
@@ -112,7 +116,7 @@ export const CastingSessionsSection = ({
               </FormField>
               <FormField
                 controlId='casting-session-application'
-                label='Device'
+                label={t('Device')}
                 layout='vertical'
               >
                 <Select
@@ -126,7 +130,7 @@ export const CastingSessionsSection = ({
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value='all'>Any device</SelectItem>
+                    <SelectItem value='all'>{t('Any device')}</SelectItem>
                     {Array.from(deviceNames, ([id, name]) => (
                       <SelectItem
                         key={id}
@@ -140,7 +144,7 @@ export const CastingSessionsSection = ({
               </FormField>
               <FormField
                 controlId='casting-session-owner'
-                label='Owner'
+                label={t('Owner')}
                 layout='vertical'
               >
                 <Select
@@ -154,7 +158,7 @@ export const CastingSessionsSection = ({
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value='all'>Any owner</SelectItem>
+                    <SelectItem value='all'>{t('Any owner')}</SelectItem>
                     {owners.map(owner => (
                       <SelectItem
                         key={owner.id}
@@ -206,7 +210,7 @@ export const CastingSessionsSection = ({
               disabled={busy !== null || !canEndSelected || selectedSessions.length === 0}
               onClick={() => setPendingEndSessions(selectedSessions)}
             >
-              End {selectedSessions.length || ''} session{selectedSessions.length === 1 ? '' : 's'}
+              {t('End')} {selectedSessions.length || ''} session{selectedSessions.length === 1 ? '' : 's'}
             </Button>
           }
         >
@@ -228,7 +232,7 @@ export const CastingSessionsSection = ({
             emptyState={
               <DataGridEmptyState
                 artwork='external-devices'
-                title='No viewer sessions'
+                title={t('No viewer sessions')}
                 description={emptyDescription}
               />
             }
@@ -242,7 +246,8 @@ export const CastingSessionsSection = ({
                       onSelect={() => setPendingEndSessions(selectedSessions)}
                     >
                       <IconTrash className='size-4' />
-                      End selected ({selectedSessions.length})
+                      {t('End selected (')}
+                      {selectedSessions.length})
                     </ContextMenuItem>
                   ) : null}
                   <ContextMenuItem
@@ -254,7 +259,7 @@ export const CastingSessionsSection = ({
                     onSelect={() => setPendingEndSessions([row.original])}
                   >
                     <IconTrash className='size-4' />
-                    End session
+                    {t('End session')}
                   </ContextMenuItem>
                 </>
               )
@@ -280,10 +285,10 @@ export const CastingSessionsSection = ({
             ? 'End display session?'
             : `End ${pendingEndSessions.length} display sessions?`
         }
-        description='This disconnects the selected viewers. Their devices remain running.'
+        description={t('This disconnects the selected viewers. Their devices remain running.')}
         tone='warning'
         confirmLabel={pendingEndSessions.length === 1 ? 'End session' : 'End sessions'}
-        pendingLabel='Ending…'
+        pendingLabel={t('Ending…')}
         pending={busy !== null}
         confirmDisabled={!canEndPending}
         onOpenChange={open => {

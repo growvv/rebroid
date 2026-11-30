@@ -1,9 +1,13 @@
+'use client'
+
 import { IconPlus } from '@tabler/icons-react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { compactPageActionClassName, PageHeader } from '@/shared/ui/page/page-header'
 
 export const AppsListHeader = ({ canCreate = false, loading = false }: { canCreate?: boolean; loading?: boolean }) => {
+  const t = useT()
   let actions = null
   if (loading) {
     actions = (
@@ -15,7 +19,7 @@ export const AppsListHeader = ({ canCreate = false, loading = false }: { canCrea
           aria-hidden
           className='size-4'
         />{' '}
-        Create app
+        {t('Create app')}
       </Button>
     )
   } else if (canCreate) {
@@ -29,7 +33,7 @@ export const AppsListHeader = ({ canCreate = false, loading = false }: { canCrea
             aria-hidden
             className='size-4'
           />{' '}
-          Create app
+          {t('Create app')}
         </Link>
       </Button>
     )
@@ -40,7 +44,7 @@ export const AppsListHeader = ({ canCreate = false, loading = false }: { canCrea
       breadcrumbLabel='All apps'
       className='max-sm:pt-(--page-header-top-inset)'
       desktopOnlyBreadcrumbRow
-      title='Apps'
+      title={t('Apps')}
       actions={actions}
     />
   )

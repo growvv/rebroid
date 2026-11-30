@@ -8,6 +8,7 @@ import { Section } from '@/components/ui/section'
 import { SingleSelectCombobox } from '@/components/ui/single-select-combobox'
 import { getBff } from '@/lib/http/bff'
 import { runAutomationAction } from '@/server/orchestrator/automations/automation-run-actions'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { useWorkflowRunUpdates } from '@/shared/ui/automation/use-workflow-run-updates'
 import { WorkflowRunProgress } from '@/shared/ui/automation/workflow-run-progress'
 import type { AutomationRun, RunnableAutomationOption } from '@/shared/contracts/automation'
@@ -21,6 +22,7 @@ export function ExternalWorkflowRun({
   attachmentId: string
   workflows: RunnableAutomationOption[]
 }) {
+  const t = useT()
   const [workflow, setWorkflow] = useState('')
   const [run, setRun] = useState<AutomationRun>()
   const [pending, setPending] = useState(false)
@@ -47,7 +49,7 @@ export function ExternalWorkflowRun({
 
   return (
     <Section
-      title='Run workflow'
+      title={t('Run workflow')}
       surface='panel'
     >
       <form
@@ -58,7 +60,7 @@ export function ExternalWorkflowRun({
         }}
       >
         <FormField
-          label='Workflow'
+          label={t('Workflow')}
           layout='vertical'
         >
           <SingleSelectCombobox
@@ -66,27 +68,27 @@ export function ExternalWorkflowRun({
             value={workflow}
             onValueChange={setWorkflow}
             disabled={active || pending}
-            placeholder='Choose a workflow'
+            placeholder={t('Choose a workflow')}
           />
         </FormField>
         <div className='flex flex-wrap items-center gap-2'>
           <MutationButton
             type='submit'
             pending={pending}
-            pendingLabel='Queuing…'
+            pendingLabel={t('Queuing…')}
             disabled={!workflow || active}
           >
-            Run workflow
+            {t('Run workflow')}
           </MutationButton>
           {active ? (
             <MutationButton
               type='button'
               variant='outline'
               pending={stopping}
-              pendingLabel='Stopping…'
+              pendingLabel={t('Stopping…')}
               onClick={() => void stop()}
             >
-              Stop workflow
+              {t('Stop workflow')}
             </MutationButton>
           ) : null}
         </div>
@@ -101,8 +103,8 @@ export function ExternalWorkflowRun({
           />
         ) : null}
         {run?.status === 'failed' ? <Notice tone='danger'>{run.error ?? 'Workflow failed.'}</Notice> : null}
-        {run?.status === 'success' ? <Notice tone='success'>Workflow completed.</Notice> : null}
-        {run?.status === 'canceled' ? <Notice>Workflow canceled.</Notice> : null}
+        {run?.status === 'success' ? <Notice tone='success'>{t('Workflow completed.')}</Notice> : null}
+        {run?.status === 'canceled' ? <Notice>{t('Workflow canceled.')}</Notice> : null}
       </form>
     </Section>
   )

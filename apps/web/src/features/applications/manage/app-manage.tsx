@@ -21,6 +21,7 @@ import { setAppIconAction } from '@/server/app-icons/actions/set-app-icon-action
 import { updateApplicationAction } from '@/server/orchestrator/applications/actions/configuration/create-update-actions'
 import { unwrapActionResult } from '@/shared/actions/action-result'
 import { appResourceHref } from '@/shared/model/applications/app-resource-links'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { notifyRecentAppsUpdated } from '@/shared/model/recent-apps/recent-apps'
 import { useResourceLimitBounds } from '@/shared/model/settings/use-resource-limit-bounds'
 import { hasPermission } from '@/shared/permissions/permissions'
@@ -40,6 +41,7 @@ import {
 } from './use-app-manage-draft'
 
 export const AppManage = () => {
+  const t = useT()
   const {
     app: currentApp,
     setApp,
@@ -195,12 +197,12 @@ export const AppManage = () => {
           <MutationButton
             pending={isSaving}
             disabled={isPreparingIcon || isRuntimeInvalid || (!isDirty && !saveFeedback.saved)}
-            pendingLabel='Saving…'
+            pendingLabel={t('Saving…')}
             success={saveFeedback.saved}
             onClick={() => void handleSave()}
           >
             <IconDeviceFloppy className='size-4' />
-            Save
+            {t('Save')}
           </MutationButton>
         </AppViewerHeading>
         <AppResourceNavigation
@@ -215,7 +217,7 @@ export const AppManage = () => {
             variant='outline'
             className='w-fit'
           >
-            Owner: {currentApp.ownerDisplayName ?? currentApp.ownerUserId ?? 'Unknown'}
+            {t('Owner:')} {currentApp.ownerDisplayName ?? currentApp.ownerUserId ?? 'Unknown'}
           </Badge>
         </Visible>
         <div className='flex w-full min-w-0 flex-col gap-6 pb-16'>

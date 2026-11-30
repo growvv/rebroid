@@ -17,6 +17,7 @@ import {
 } from '@/server/orchestrator/automations/automation-trigger-actions'
 import { unwrapActionResult } from '@/shared/actions/action-result'
 import { successfulBulkIds, summarizeBulkResults } from '@/shared/actions/bulk-action-results'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DataGridPagination } from '@/shared/ui/data-grid/data-grid-pagination'
 import { useResourceGridController } from '@/shared/ui/data-grid/use-resource-grid-controller'
 import { CompactPageHeader } from '@/shared/ui/page/page-header'
@@ -48,6 +49,7 @@ export function AutomationTriggersPage({
   canCreateApp = false,
   loading = false
 }: AutomationTriggersPageProps) {
+  const t = useT()
   const router = useRouter()
   const createRequested = useSearchParams()?.get('create') === '1'
   const [form, setForm] = useState<TriggerFormState | null>(null)
@@ -312,8 +314,8 @@ export function AutomationTriggersPage({
     >
       <CompactPageHeader
         section={{ label: 'Automations' }}
-        title='Triggers'
-        description='Run workflows on a schedule for a specific app and profile.'
+        title={t('Triggers')}
+        description={t('Run workflows on a schedule for a specific app and profile.')}
         actions={
           canCreate || loading ? (
             <Button
@@ -321,7 +323,7 @@ export function AutomationTriggersPage({
               onClick={openCreate}
             >
               <IconPlus className='size-4' />
-              New trigger
+              {t('New trigger')}
             </Button>
           ) : undefined
         }
@@ -381,9 +383,9 @@ export function AutomationTriggersPage({
       <ConfirmMutationDialog
         open={Boolean(pendingDelete)}
         title={`Delete ${pendingDelete?.name ?? 'trigger'}?`}
-        description='This trigger will stop scheduling its workflow.'
-        confirmLabel='Delete trigger'
-        pendingLabel='Deleting…'
+        description={t('This trigger will stop scheduling its workflow.')}
+        confirmLabel={t('Delete trigger')}
+        pendingLabel={t('Deleting…')}
         pending={Boolean(pendingDelete && busyId === pendingDelete.id)}
         onOpenChange={open => !open && setPendingDelete(null)}
         onConfirm={() => pendingDelete && void remove(pendingDelete)}
@@ -391,9 +393,9 @@ export function AutomationTriggersPage({
       <ConfirmMutationDialog
         open={bulkDeleteOpen}
         title={`Delete ${selectedTriggers.length} selected triggers?`}
-        description='The selected triggers will stop scheduling their workflows.'
-        confirmLabel='Delete triggers'
-        pendingLabel='Deleting…'
+        description={t('The selected triggers will stop scheduling their workflows.')}
+        confirmLabel={t('Delete triggers')}
+        pendingLabel={t('Deleting…')}
         pending={bulkPending === 'delete'}
         onOpenChange={open => !open && setBulkDeleteOpen(false)}
         onConfirm={() => void deleteSelected()}

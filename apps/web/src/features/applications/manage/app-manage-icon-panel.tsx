@@ -1,6 +1,9 @@
+'use client'
+
 import { useState, type ChangeEvent } from 'react'
 import { AppIconField } from '@/features/applications/components/app-icon-field'
 import { getDisplayErrorMessage } from '@/lib/error-utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { optimizeIconFile } from '@/shared/model/media/icon-metadata'
 import { apkSizeLabel, isFileWithinApkLimit } from '@/shared/model/settings/use-orchestrator-ui-settings'
 
@@ -31,6 +34,7 @@ export const AppManageIconPanel = ({
   onPreparingChange,
   onResetIcon
 }: AppManageIconPanelProps) => {
+  const t = useT()
   const [error, setError] = useState<string>()
 
   const handleIconUpload = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -58,7 +62,7 @@ export const AppManageIconPanel = ({
 
   return (
     <AppIconField
-      description='Click Save to apply icon changes.'
+      description={t('Click Save to apply icon changes.')}
       modified={modified}
       statusLabel={modified ? statusLabel : undefined}
       disabled={disabled}

@@ -19,6 +19,7 @@ import { usePickerOptions } from '@/hooks/use-picker-options'
 import { getDisplayErrorMessage } from '@/lib/error-utils'
 import { formatBytes } from '@/lib/format-bytes'
 import { getBff } from '@/lib/http/bff'
+import { useT } from '@/shared/model/i18n/locale-context'
 import type { ApkChoice } from '@/shared/contracts/apk-library'
 import type { UploadedApk } from '@/shared/contracts/application'
 
@@ -31,6 +32,7 @@ export const SavedApkPicker = ({
   disabled: boolean
   onChoose: (apk: UploadedApk) => void | Promise<void>
 }) => {
+  const t = useT()
   const [open, setOpen] = useState(false)
   const { items: choices, loading, error: loadError, retry } = usePickerOptions(open, readSavedApks)
   const [selected, setSelected] = useState('')
@@ -82,7 +84,7 @@ export const SavedApkPicker = ({
           variant='ghost'
           disabled={disabled}
         >
-          Saved APKs
+          {t('Saved APKs')}
         </Button>
       </DialogTrigger>
       <DialogContent
@@ -90,8 +92,8 @@ export const SavedApkPicker = ({
         className='grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden sm:max-w-md'
       >
         <DialogHeader>
-          <DialogTitle>Choose a saved APK</DialogTitle>
-          <DialogDescription>Search by app name, filename, or package name.</DialogDescription>
+          <DialogTitle>{t('Choose a saved APK')}</DialogTitle>
+          <DialogDescription>{t('Search by app name, filename, or package name.')}</DialogDescription>
         </DialogHeader>
         <div className='scrollbar-thin grid min-h-0 content-start gap-3 overflow-y-auto transform-gpu overscroll-contain p-1 -m-1'>
           {error ? <Notice tone='danger'>{error}</Notice> : null}
@@ -103,15 +105,15 @@ export const SavedApkPicker = ({
               role='status'
               className='text-sm text-foreground-muted'
             >
-              Loading saved APKs…
+              {t('Loading saved APKs…')}
             </p>
           ) : null}
           {!loading && choices?.length === 0 && !loadError ? (
-            <p className='text-sm text-foreground-muted'>You have no saved APKs available.</p>
+            <p className='text-sm text-foreground-muted'>{t('You have no saved APKs available.')}</p>
           ) : null}
           {choices?.length ? (
             <FormField
-              label='Saved APK'
+              label={t('Saved APK')}
               layout='vertical'
             >
               <SingleSelectCombobox
@@ -133,7 +135,7 @@ export const SavedApkPicker = ({
                 value={selected}
                 onValueChange={setSelected}
                 disabled={pending}
-                placeholder='Search your APKs'
+                placeholder={t('Search your APKs')}
               />
             </FormField>
           ) : null}
@@ -146,7 +148,7 @@ export const SavedApkPicker = ({
               onClick={retry}
               disabled={loading || pending}
             >
-              Retry
+              {t('Retry')}
             </Button>
           ) : null}
           <Button
@@ -156,16 +158,16 @@ export const SavedApkPicker = ({
             onClick={close}
             disabled={pending}
           >
-            Cancel
+            {t('Cancel')}
           </Button>
           <MutationButton
             type='button'
             pending={pending}
-            pendingLabel='Selecting…'
+            pendingLabel={t('Selecting…')}
             disabled={!canChoose}
             onClick={() => void choose()}
           >
-            Use APK
+            {t('Use APK')}
           </MutationButton>
         </DialogFooter>
       </DialogContent>

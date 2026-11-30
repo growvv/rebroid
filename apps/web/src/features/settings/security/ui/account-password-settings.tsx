@@ -10,8 +10,10 @@ import { toast } from '@/hooks/use-toast'
 import { getDisplayErrorMessage } from '@/lib/error-utils'
 import { changeCurrentPasswordAction } from '@/server/users/actions/change-current-password-action'
 import { unwrapActionResult } from '@/shared/actions/action-result'
+import { useT } from '@/shared/model/i18n/locale-context'
 
 export const AccountPasswordSettings = ({ loading = false }: { loading?: boolean }) => {
+  const t = useT()
   const [currentPassword, setCurrentPassword] = useState('')
   const [newPassword, setNewPassword] = useState('')
   const [confirmNewPassword, setConfirmNewPassword] = useState('')
@@ -43,11 +45,11 @@ export const AccountPasswordSettings = ({ loading = false }: { loading?: boolean
   return (
     <Section
       surface='plain'
-      title='Change password'
-      description='Confirm your current password before setting a new one.'
+      title={t('Change password')}
+      description={t('Confirm your current password before setting a new one.')}
     >
       <FormField
-        label='Current password'
+        label={t('Current password')}
         layout='vertical'
       >
         <Input
@@ -60,7 +62,7 @@ export const AccountPasswordSettings = ({ loading = false }: { loading?: boolean
       </FormField>
       <div className='grid min-w-0 gap-x-form-column gap-y-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2'>
         <FormField
-          label='New password'
+          label={t('New password')}
           layout='vertical'
         >
           <Input
@@ -72,7 +74,7 @@ export const AccountPasswordSettings = ({ loading = false }: { loading?: boolean
           />
         </FormField>
         <FormField
-          label='Confirm new password'
+          label={t('Confirm new password')}
           layout='vertical'
         >
           <Input
@@ -88,11 +90,11 @@ export const AccountPasswordSettings = ({ loading = false }: { loading?: boolean
         className='self-start'
         variant='secondary'
         pending={isChangingPassword}
-        pendingLabel='Changing password…'
+        pendingLabel={t('Changing password…')}
         disabled={loading || !currentPassword || !newPassword || !confirmNewPassword}
         onClick={() => void changePassword()}
       >
-        Change password
+        {t('Change password')}
       </MutationButton>
     </Section>
   )

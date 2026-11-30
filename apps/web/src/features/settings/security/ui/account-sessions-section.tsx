@@ -13,6 +13,7 @@ import { toast } from '@/hooks/use-toast'
 import { getDisplayErrorMessage } from '@/lib/error-utils'
 import { revokeAccountSessionsAction } from '@/server/users/actions/revoke-account-sessions-action'
 import { unwrapActionResult } from '@/shared/actions/action-result'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DataGrid } from '@/shared/ui/data-grid/data-grid'
 import { DataGridEmptyState } from '@/shared/ui/data-grid/data-grid-empty-state'
 import { DataGridWorkspace } from '@/shared/ui/data-grid/data-grid-workspace'
@@ -72,6 +73,7 @@ export const AccountSessionsSection = ({
   userId?: string | null
   loading?: boolean
 }) => {
+  const t = useT()
   const router = useRouter()
   const [selection, setSelection] = useState<AccountSession | 'all' | null>(null)
   const [searchDraft, setSearchDraft] = useState('')
@@ -108,7 +110,7 @@ export const AccountSessionsSection = ({
     <EditorFormContext.Provider value={false}>
       <Section
         surface='plain'
-        title='Active sessions'
+        title={t('Active sessions')}
         headingSpacing='compact'
       >
         <DataGridWorkspace
@@ -141,8 +143,8 @@ export const AccountSessionsSection = ({
             emptyState={
               <DataGridEmptyState
                 artwork='accounts'
-                title='No active sessions'
-                description='New sign-ins will appear here.'
+                title={t('No active sessions')}
+                description={t('New sign-ins will appear here.')}
               />
             }
             rowContextMenu={row => (
@@ -151,7 +153,7 @@ export const AccountSessionsSection = ({
                 onSelect={() => setSelection(row.original)}
               >
                 <IconLogout className='size-4' />
-                Sign out session
+                {t('Sign out session')}
               </ContextMenuItem>
             )}
           />
@@ -170,7 +172,7 @@ export const AccountSessionsSection = ({
             : 'This browser will return to sign-in and its Android viewers will disconnect.'
         }
         confirmLabel={selection === 'all' ? bulkLabel : 'Sign out session'}
-        pendingLabel='Signing out…'
+        pendingLabel={t('Signing out…')}
         pending={pending}
         error={error}
         onConfirm={() => void revoke()}

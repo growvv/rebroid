@@ -5,6 +5,7 @@ import { IconPlus } from '@tabler/icons-react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { useFeatureFlags } from '@/shared/model/features/feature-flags-context'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { RuntimeImagePullForm } from './runtime-image-pull-form'
 import { RuntimeImagesSection } from './runtime-images-section'
 import { createImageColumns } from './runtime-images-table-parts'
@@ -39,6 +40,7 @@ const RuntimeImagesPage = ({
   refresh?: ReturnType<typeof useInventoryRefresh>
   children: ReactNode
 }) => {
+  const t = useT()
   const { isFeatureEnabled } = useFeatureFlags()
   return (
     <RuntimeInventoryPage
@@ -49,7 +51,7 @@ const RuntimeImagesPage = ({
           <Button asChild>
             <Link href='/runtime/images/build'>
               <IconPlus className='size-4' />
-              Build image
+              {t('Build image')}
             </Link>
           </Button>
         )

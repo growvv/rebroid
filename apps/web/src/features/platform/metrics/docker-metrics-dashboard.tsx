@@ -17,6 +17,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Visible } from '@/components/ui/visible'
 import { usePollingQuery } from '@/hooks/use-polling-query'
 import { getBff } from '@/lib/http/bff'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DateTimeValue } from '@/shared/ui/date-time-value'
 import { DetailFields } from '@/shared/ui/detail-fields'
 import { ResourceLink } from '@/shared/ui/resource-link'
@@ -42,6 +43,7 @@ export function DockerMetricsDashboard({
   refreshKey?: number
   onRefreshComplete?: (succeeded: boolean) => void
 } = {}) {
+  const t = useT()
   const [history, setHistory] = useState<HistorySample[]>([])
   const lastRefreshKey = useRef(refreshKey)
   const { data, error, isLoading, isValidating, mutate } = usePollingQuery<DockerMetricsSnapshot>(
@@ -86,10 +88,10 @@ export function DockerMetricsDashboard({
             type='button'
             variant='ghost'
             pending={isValidating}
-            pendingLabel='Retrying…'
+            pendingLabel={t('Retrying…')}
             onClick={() => void mutate()}
           >
-            Try again
+            {t('Try again')}
           </MutationButton>
         }
       />
@@ -117,6 +119,7 @@ export const DockerMetricsContent = ({
   history: HistorySample[]
   loading?: boolean
 }) => {
+  const t = useT()
   return (
     <section
       className='flex w-full min-w-0 flex-col gap-6'
@@ -124,7 +127,7 @@ export const DockerMetricsContent = ({
     >
       {data ? (
         <p className='flex flex-wrap items-center gap-x-1 text-xs text-foreground-muted'>
-          Snapshot taken{' '}
+          {t('Snapshot taken')}{' '}
           <DateTimeValue
             value={data.collectedAt}
             compact
@@ -140,14 +143,14 @@ export const DockerMetricsContent = ({
       />
       <Section
         surface='panel'
-        title='Connection'
+        title={t('Connection')}
         actions={
           loading ? undefined : (
             <ResourceLink
               href='/runtime/containers'
               className='text-sm'
             >
-              Browse Docker containers
+              {t('Browse Docker containers')}
             </ResourceLink>
           )
         }
@@ -181,15 +184,17 @@ export const DockerMetricsContent = ({
       <div className='grid grid-cols-1 gap-6 xl:grid-cols-2'>
         <MetricsChart
           loading={loading}
-          title='In-flight and queued operations'
-          description='Number of operations at each sample.'
+          title={t('In-flight and queued operations')}
+          description={t('Number of operations at each sample.')}
           data={history}
           keys={['read', 'mutation', 'long', 'queued']}
         />
         <MetricsChart
           loading={loading}
-          title='Operation events between samples'
-          description='Number recorded since the preceding sample. Gaps mark a missing baseline or a counter reset.'
+          title={t('Operation events between samples')}
+          description={t(
+            'Number recorded since the preceding sample. Gaps mark a missing baseline or a counter reset.'
+          )}
           data={history}
           keys={['errors', 'timeouts', 'retries', 'slow']}
           intervalCounts
@@ -197,7 +202,7 @@ export const DockerMetricsContent = ({
       </div>
       <Section
         surface='panel'
-        title='Per-operation aggregates'
+        title={t('Per-operation aggregates')}
         headingSpacing='default'
         contentClassName='gap-4'
       >
@@ -205,15 +210,15 @@ export const DockerMetricsContent = ({
           <Table>
             <TableHeader className='bg-surface-band/55'>
               <TableRow className='hover:bg-transparent'>
-                <TableHead>Class</TableHead>
-                <TableHead>Operation</TableHead>
-                <TableHead>Success</TableHead>
-                <TableHead>Errors</TableHead>
-                <TableHead>Timeouts</TableHead>
-                <TableHead>Retries</TableHead>
-                <TableHead>Slow</TableHead>
-                <TableHead>Average</TableHead>
-                <TableHead>Max</TableHead>
+                <TableHead>{t('Class')}</TableHead>
+                <TableHead>{t('Operation')}</TableHead>
+                <TableHead>{t('Success')}</TableHead>
+                <TableHead>{t('Errors')}</TableHead>
+                <TableHead>{t('Timeouts')}</TableHead>
+                <TableHead>{t('Retries')}</TableHead>
+                <TableHead>{t('Slow')}</TableHead>
+                <TableHead>{t('Average')}</TableHead>
+                <TableHead>{t('Max')}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -315,6 +320,7 @@ function MetricsChart({
   loading?: boolean
   intervalCounts?: boolean
 }) {
+  const t = useT()
   return (
     <Section
       title={title}
@@ -326,7 +332,7 @@ function MetricsChart({
         {loading ? (
           <Skeleton className='size-full' />
         ) : (intervalCounts ? data.length < 2 : !data.length) ? (
-          <p className='text-sm text-foreground-muted'>Collecting samples…</p>
+          <p className='text-sm text-foreground-muted'>{t('Collecting samples…')}</p>
         ) : (
           <ChartContainer
             config={chartSeries}

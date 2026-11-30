@@ -17,6 +17,7 @@ import {
   type AppResourceView
 } from '@/shared/model/applications/app-resource-links'
 import { useFeatureFlags } from '@/shared/model/features/feature-flags-context'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { hasPermission, type PermissionMap } from '@/shared/permissions/permissions'
 import { ResourceNavigation } from '@/shared/ui/resource-navigation'
 
@@ -46,6 +47,7 @@ export const AppResourceNavigation = ({
   isForeignOwnedApp: boolean
   canViewAuditActivity?: boolean
 }) => {
+  const t = useT()
   const { isFeatureEnabled } = useFeatureFlags()
   const canDiagnose =
     hasPermission(permissions, 'applications:view-backend-details') ||
@@ -62,7 +64,7 @@ export const AppResourceNavigation = ({
 
   return (
     <ResourceNavigation
-      label='App sections'
+      label={t('App sections')}
       preserveScroll
       items={appTabs
         .filter(({ view }) => visibleViews.has(view))

@@ -5,6 +5,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { FileUploadField } from '@/components/ui/file-upload-field'
 import { FormField } from '@/components/ui/form-field'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { optimizeIconFile } from '@/shared/model/media/icon-metadata'
 import { getHslColorFromCharCode, getHslColorFromCharCodeForeground } from '@/utils/hsl-from-text'
 import type { FieldPath } from '@/components/ui/field-changes'
@@ -24,6 +25,7 @@ export const UserAvatarInput = ({
   onChange: (avatar: string | null) => void
   onPendingChange?: (pending: boolean) => void
 }) => {
+  const t = useT()
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string>()
   const [selection, setSelection] = useState<{ filename: string; avatar: string }>()
@@ -53,9 +55,9 @@ export const UserAvatarInput = ({
   return (
     <FormField
       field={field}
-      label='Profile photo'
+      label={t('Profile photo')}
       layout='vertical'
-      description='PNG, JPEG, or WebP, up to 5 MB. Cropped to a square. Changes apply when you save.'
+      description={t('PNG, JPEG, or WebP, up to 5 MB. Cropped to a square. Changes apply when you save.')}
       error={error}
     >
       <AvatarUploadControl
@@ -97,46 +99,49 @@ const AvatarUploadControl = ({
   id?: string
   'aria-describedby'?: string
   'aria-invalid'?: boolean
-}) => (
-  <div className='flex w-full min-w-0 items-center gap-4'>
-    <Avatar className='size-16 shrink-0'>
-      <AvatarImage
-        src={avatar ?? ''}
-        alt={`${name || 'User'} profile photo`}
-      />
-      <AvatarFallback
-        className='text-base'
-        style={{ backgroundColor: getHslColorFromCharCode(name), color: getHslColorFromCharCodeForeground(name) }}
-      >
-        {name.slice(0, 2).toUpperCase() || '?'}
-      </AvatarFallback>
-    </Avatar>
-    <div className='grid min-w-0 gap-2'>
-      <FileUploadField
-        id={id}
-        aria-describedby={describedBy}
-        aria-invalid={invalid}
-        accept='image/png,image/jpeg,image/webp'
-        buttonLabel='Choose photo'
-        pendingLabel='Preparing…'
-        pending={pending}
-        disabled={disabled}
-        filenameLabel={pending ? undefined : (filename ?? (avatar ? 'Current photo' : 'Using initials'))}
-        emptyLabel={avatar ? 'Current photo' : 'Using initials'}
-        onChange={onFileChange}
-      />
-      <Button
-        type='button'
-        className={avatar ? 'justify-self-start' : 'invisible justify-self-start'}
-        aria-hidden={!avatar}
-        tabIndex={avatar ? undefined : -1}
-        variant='ghost'
-        size='sm'
-        disabled={disabled || pending || !avatar}
-        onClick={onRemove}
-      >
-        Remove photo
-      </Button>
+}) => {
+  const t = useT()
+  return (
+    <div className='flex w-full min-w-0 items-center gap-4'>
+      <Avatar className='size-16 shrink-0'>
+        <AvatarImage
+          src={avatar ?? ''}
+          alt={`${name || 'User'} profile photo`}
+        />
+        <AvatarFallback
+          className='text-base'
+          style={{ backgroundColor: getHslColorFromCharCode(name), color: getHslColorFromCharCodeForeground(name) }}
+        >
+          {name.slice(0, 2).toUpperCase() || '?'}
+        </AvatarFallback>
+      </Avatar>
+      <div className='grid min-w-0 gap-2'>
+        <FileUploadField
+          id={id}
+          aria-describedby={describedBy}
+          aria-invalid={invalid}
+          accept='image/png,image/jpeg,image/webp'
+          buttonLabel='Choose photo'
+          pendingLabel='Preparing…'
+          pending={pending}
+          disabled={disabled}
+          filenameLabel={pending ? undefined : (filename ?? (avatar ? 'Current photo' : 'Using initials'))}
+          emptyLabel={avatar ? 'Current photo' : 'Using initials'}
+          onChange={onFileChange}
+        />
+        <Button
+          type='button'
+          className={avatar ? 'justify-self-start' : 'invisible justify-self-start'}
+          aria-hidden={!avatar}
+          tabIndex={avatar ? undefined : -1}
+          variant='ghost'
+          size='sm'
+          disabled={disabled || pending || !avatar}
+          onClick={onRemove}
+        >
+          {t('Remove photo')}
+        </Button>
+      </div>
     </div>
-  </div>
-)
+  )
+}

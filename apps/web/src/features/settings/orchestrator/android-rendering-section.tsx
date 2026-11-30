@@ -1,3 +1,5 @@
+'use client'
+
 import { isDrmRenderDevice, type AndroidRenderingSettings } from '@rebroid/android-application-core/redroid-runtime'
 import { FormField } from '@/components/ui/form-field'
 import { FormLoadingBoundary } from '@/components/ui/form-loading-boundary'
@@ -5,6 +7,7 @@ import { Input } from '@/components/ui/input'
 import { Section } from '@/components/ui/section'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { renderDeviceError } from '@/shared/contracts/android-rendering-settings'
+import { useT } from '@/shared/model/i18n/locale-context'
 
 export const AndroidRenderingSection = ({
   settings,
@@ -21,6 +24,7 @@ export const AndroidRenderingSection = ({
   disabled: boolean
   onChange: (settings: AndroidRenderingSettings) => void
 }) => {
+  const t = useT()
   const unknown = appliedSettings?.filter(setting => !setting).length ?? 0
   const different =
     appliedSettings?.filter(
@@ -33,7 +37,7 @@ export const AndroidRenderingSection = ({
   const fields = (
     <div className='grid gap-4'>
       <FormField
-        label='Rendering mode'
+        label={t('Rendering mode')}
         modified={!loading && settings.mode !== savedSettings.mode}
         controlId='runtime-rendering-mode'
         layout='vertical'
@@ -54,17 +58,17 @@ export const AndroidRenderingSection = ({
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value='software'>Software (default)</SelectItem>
-            <SelectItem value='host'>Host GPU</SelectItem>
+            <SelectItem value='software'>{t('Software (default)')}</SelectItem>
+            <SelectItem value='host'>{t('Host GPU')}</SelectItem>
           </SelectContent>
         </Select>
       </FormField>
       {settings.mode === 'host' ? (
         <FormField
-          label='GPU render device'
+          label={t('GPU render device')}
           modified={!loading && settings.renderDevice !== savedSettings.renderDevice}
           controlId='runtime-gpu-render-device'
-          description='DRM render node on the Linux host running Docker.'
+          description={t('DRM render node on the Linux host running Docker.')}
           error={!loading && !isDrmRenderDevice(settings.renderDevice) ? renderDeviceError : undefined}
           layout='vertical'
           required
@@ -86,29 +90,30 @@ export const AndroidRenderingSection = ({
   return (
     <Section
       surface='plain'
-      title='Hardware Acceleration'
-      description='Choose how Redroid renders Android apps.'
+      title={t('Hardware Acceleration')}
+      description={t('Choose how Redroid renders Android apps.')}
       className='@min-[48rem]/runtime:col-span-2 @min-[96rem]/runtime:col-span-1'
       contentClassName='gap-4'
     >
       {loading ? <FormLoadingBoundary>{fields}</FormLoadingBoundary> : fields}
       <div className='grid gap-2 text-sm text-foreground-muted'>
         <p>
-          Stop and start existing Redroid apps to apply changes. Persistent profiles are kept. Replacing a container can
-          clear temporary data.
+          {t(
+            'Stop and start existing Redroid apps to apply changes. Persistent profiles are kept. Replacing a container can clear temporary data.'
+          )}
         </p>
         {appliedSettings?.length ? (
           <p>
-            Of the existing Redroid runtimes, {different} differ from the saved setting and {unknown} have no recorded
-            configuration.
+            {t('Of the existing Redroid runtimes,')} {different} differ from the saved setting and {unknown} have no
+            recorded configuration.
           </p>
         ) : null}
-        {!loading && savedSettings.mode === 'host' ? <p>Hardware rendering is unverified.</p> : null}
+        {!loading && savedSettings.mode === 'host' ? <p>{t('Hardware rendering is unverified.')}</p> : null}
         <a
           className='w-fit text-primary underline'
           href='https://github.com/maeek/rebroid/blob/main/docs/deployment.md#android-gpu-rendering-on-linux'
         >
-          GPU rendering setup
+          {t('GPU rendering setup')}
         </a>
       </div>
     </Section>

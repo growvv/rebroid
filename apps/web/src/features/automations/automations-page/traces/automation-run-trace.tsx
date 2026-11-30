@@ -9,6 +9,7 @@ import { MutationButton } from '@/components/ui/mutation-button'
 import { Notice } from '@/components/ui/notice'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { TabsList, TabsPanel, TabsRoot, TabsTrigger } from '@/components/ui/tabs'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { workflowRunStepLabel } from '@/shared/model/workflow-action-presentation'
 import { workflowAuthorizationFailure, workflowRunFailureMessage } from '@/shared/model/workflow-run-failure'
 import { AutomationRunEventsPanel } from '@/shared/ui/automation/automation-run-live-events'
@@ -60,6 +61,7 @@ export function AutomationRunTrace({
   showTargetId: boolean
   refresh: () => Promise<unknown>
 }) {
+  const t = useT()
   const [tab, setTab] = useState('summary')
   const [ocrStep, setOcrStep] = useState<{ stepId: string; path?: string | null }>()
   const failedRow = useRef<HTMLTableRowElement>(null)
@@ -90,10 +92,10 @@ export function AutomationRunTrace({
               variant='secondary'
               size='sm'
               pending={stopping}
-              pendingLabel='Stopping…'
+              pendingLabel={t('Stopping…')}
               onClick={() => void stop()}
             >
-              <IconPlayerStop className='size-4' /> Stop run
+              <IconPlayerStop className='size-4' /> {t('Stop run')}
             </MutationButton>
           ) : undefined
         }
@@ -102,25 +104,25 @@ export function AutomationRunTrace({
           value='summary'
           icon={<IconFileText className='size-4' />}
         >
-          Summary
+          {t('Summary')}
         </TabsTrigger>
         <TabsTrigger
           value='steps'
           icon={<IconListCheck className='size-4' />}
         >
-          Steps
+          {t('Steps')}
         </TabsTrigger>
         <TabsTrigger
           value='events'
           icon={<IconListDetails className='size-4' />}
         >
-          Events
+          {t('Events')}
         </TabsTrigger>
       </TabsList>
       {stopError ? (
         <Notice
           tone='danger'
-          title='Could not stop the run'
+          title={t('Could not stop the run')}
         />
       ) : null}
       <TabsPanel
@@ -155,14 +157,14 @@ export function AutomationRunTrace({
                     setTab('steps')
                   }}
                 >
-                  View failed step
+                  {t('View failed step')}
                 </Button>
               ) : undefined
             }
           >
             {failedStep ? (
               <p>
-                Failed step {failureIndex + 1} · {workflowRunStepLabel(failedStep.uses)}
+                {t('Failed step')} {failureIndex + 1} · {workflowRunStepLabel(failedStep.uses)}
               </p>
             ) : null}
           </Notice>
@@ -234,9 +236,9 @@ export function AutomationRunTrace({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Step</TableHead>
-                <TableHead>Result</TableHead>
-                <TableHead>Duration</TableHead>
+                <TableHead>{t('Step')}</TableHead>
+                <TableHead>{t('Result')}</TableHead>
+                <TableHead>{t('Duration')}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -257,7 +259,7 @@ export function AutomationRunTrace({
                           direction='right'
                           className='size-3.5'
                         />
-                        Step identifiers
+                        {t('Step identifiers')}
                       </DisclosureSummary>
                       <DetailFields
                         compact
@@ -283,7 +285,7 @@ export function AutomationRunTrace({
                           setTab('events')
                         }}
                       >
-                        OCR events
+                        {t('OCR events')}
                       </Button>
                     ) : null}
                   </TableCell>
@@ -298,8 +300,8 @@ export function AutomationRunTrace({
             scope='section'
             kind='empty'
             artwork='workflow'
-            title='No recorded steps'
-            description='Any recorded execution activity appears under Events.'
+            title={t('No recorded steps')}
+            description={t('Any recorded execution activity appears under Events.')}
           />
         )}
       </TabsPanel>

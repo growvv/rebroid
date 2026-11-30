@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { ContainerStateBadge } from '@/features/platform/components/runtime-containers-table-parts'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { PageHeader } from '@/shared/ui/page/page-header'
 import { useContainerDetailContext, useContainerDetailControllerContext } from './container-detail-context'
 import type { PlatformContainerSummary } from '@/shared/contracts/platform'
@@ -17,6 +18,7 @@ const ContainerActions = ({
   container?: PlatformContainerSummary['container']
   onAction?: (action: 'stop' | 'remove') => void
 }) => {
+  const t = useT()
   return (
     <div className='flex flex-wrap gap-2'>
       <Button
@@ -26,7 +28,7 @@ const ContainerActions = ({
         onClick={() => onAction?.('stop')}
       >
         <IconPlayerStopFilled className='size-4' />
-        Stop
+        {t('Stop')}
       </Button>
       <Button
         type='button'
@@ -35,7 +37,7 @@ const ContainerActions = ({
         onClick={() => onAction?.('remove')}
       >
         <IconTrash className='size-4' />
-        Remove
+        {t('Remove')}
       </Button>
     </div>
   )

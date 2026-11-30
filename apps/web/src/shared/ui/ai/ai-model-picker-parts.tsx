@@ -1,9 +1,12 @@
+'use client'
+
 import type { ComponentProps } from 'react'
 import { IconChevronDown, IconRefresh } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
 import { controlSurfaceClassName, focusRingClassName } from '@/components/ui/surface'
 import { cn } from '@/lib/utils'
 import { aiModelDisplayName, aiProviderKindLabel } from '@/shared/model/ai-model-catalog'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { AiHealthIcon, aiHealthLabel } from './ai-health-indicator'
 import type { AutomationAiModelCatalogProvider, AutomationAiProviderHealth } from '@/shared/contracts/ai-provider'
 
@@ -87,6 +90,7 @@ export const AiModelPickerHealthFooter = ({
   onRecheckHealth?: () => void
   selectedModel?: CatalogModel
 }) => {
+  const t = useT()
   if (!onRecheckHealth) return null
 
   return (
@@ -112,7 +116,7 @@ export const AiModelPickerHealthFooter = ({
         variant='ghost'
         size='icon-sm'
         disabled={!selectedModel || isCheckingHealth}
-        aria-label='Re-check model health'
+        aria-label={t('Re-check model health')}
         onClick={onRecheckHealth}
       >
         <IconRefresh className='size-3.5' />

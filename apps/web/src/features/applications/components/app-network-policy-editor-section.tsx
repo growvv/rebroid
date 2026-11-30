@@ -1,3 +1,5 @@
+'use client'
+
 import { useContext, type ReactNode } from 'react'
 import { FormField } from '@/components/ui/form-field'
 import { FormLoadingContext } from '@/components/ui/form-loading-boundary'
@@ -5,6 +7,7 @@ import { Section } from '@/components/ui/section'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { SkeletonMask } from '@/components/ui/skeleton'
 import { Textarea } from '@/components/ui/textarea'
+import { useT } from '@/shared/model/i18n/locale-context'
 import {
   approvedDestinationsLabel,
   managedDestinationsDescription,
@@ -37,6 +40,7 @@ export const AppNetworkPolicyEditorSection = ({
   destinationsError,
   children
 }: AppNetworkPolicyEditorSectionProps) => {
+  const t = useT()
   const loading = useContext(FormLoadingContext)
   const mode = restricted ? 'approved' : 'unrestricted'
   const modeDescription =
@@ -47,7 +51,7 @@ export const AppNetworkPolicyEditorSection = ({
 
   return (
     <Section
-      title='Network access'
+      title={t('Network access')}
       surface='plain'
       className='@container'
       contentClassName='gap-5'
@@ -55,7 +59,7 @@ export const AppNetworkPolicyEditorSection = ({
       <div className='grid items-start gap-4 @min-[42rem]:grid-cols-2 @min-[42rem]:gap-x-form-column'>
         <div className='grid min-w-0 gap-4'>
           <FormField
-            label='Outbound access'
+            label={t('Outbound access')}
             modified={modified?.restricted}
             error={modeError}
             layout='vertical'

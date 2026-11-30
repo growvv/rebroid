@@ -1,5 +1,8 @@
+'use client'
+
 import { Section } from '@/components/ui/section'
 import { Visible } from '@/components/ui/visible'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { AppInfoRow } from './app-info-row'
 import type { AppDefinition } from '@/features/applications/domain/app-definition'
 
@@ -32,13 +35,14 @@ const OptionalArtifactRow = ({
 )
 
 const ApplicationErrorCodeRow = ({ error }: { error?: ApplicationError }) => {
+  const t = useT()
   if (!error) {
     return null
   }
 
   return (
     <AppInfoRow
-      label='Error code'
+      label={t('Error code')}
       value={`${error.code} (${error.phase})`}
       copyValue={`${error.code}:${error.phase}`}
     />
@@ -46,6 +50,7 @@ const ApplicationErrorCodeRow = ({ error }: { error?: ApplicationError }) => {
 }
 
 const ApplicationErrorExitCodeRow = ({ error }: { error?: ApplicationError }) => {
+  const t = useT()
   const exitCode = error?.exitCode
 
   if (exitCode === null || exitCode === undefined) {
@@ -54,7 +59,7 @@ const ApplicationErrorExitCodeRow = ({ error }: { error?: ApplicationError }) =>
 
   return (
     <AppInfoRow
-      label='Exit code'
+      label={t('Exit code')}
       value={String(exitCode)}
       copyValue={String(exitCode)}
     />
@@ -75,12 +80,13 @@ const ApplicationErrorRows = ({ error }: { error?: ApplicationError }) => (
 )
 
 export const AppInfoArtifactsSection = ({ app }: { app?: AppDefinition }) => {
+  const t = useT()
   const applicationError = getApplicationError(app)
 
   return (
     <Section
       surface='plain'
-      title='Artifacts'
+      title={t('Artifacts')}
       headingSpacing='default'
       contentClassName='flex-col'
     >
@@ -90,7 +96,7 @@ export const AppInfoArtifactsSection = ({ app }: { app?: AppDefinition }) => {
         copyValue={getApkCopyValue(app)}
       />
       <OptionalArtifactRow
-        label='Last error'
+        label={t('Last error')}
         value={getLastError(app)}
       />
       <ApplicationErrorRows error={applicationError} />

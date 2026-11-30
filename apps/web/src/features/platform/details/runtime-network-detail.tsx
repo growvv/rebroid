@@ -13,6 +13,7 @@ import { toast } from '@/hooks/use-toast'
 import { getDisplayErrorMessage } from '@/lib/error-utils'
 import { removePlatformNetworkAction } from '@/server/orchestrator/platform/network-actions'
 import { unwrapActionResult } from '@/shared/actions/action-result'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DetailFields } from '@/shared/ui/detail-fields'
 import { JsonViewer } from '@/shared/ui/json-viewer'
 import { PageHeader } from '@/shared/ui/page/page-header'
@@ -30,6 +31,7 @@ type RuntimeNetworkDetailProps = {
 const removePlatformNetwork = removePlatformNetworkAction
 
 export const RuntimeNetworkDetail = ({ details }: RuntimeNetworkDetailProps) => {
+  const t = useT()
   const router = useRouter()
   const [removeDialogOpen, setRemoveDialogOpen] = useState(false)
   const [isRemoving, setIsRemoving] = useState(false)
@@ -64,7 +66,7 @@ export const RuntimeNetworkDetail = ({ details }: RuntimeNetworkDetailProps) => 
             onClick={() => setRemoveDialogOpen(true)}
           >
             <IconTrash className='size-4' />
-            Remove
+            {t('Remove')}
           </Button>
         }
       />
@@ -72,10 +74,12 @@ export const RuntimeNetworkDetail = ({ details }: RuntimeNetworkDetailProps) => 
       <ConfirmMutationDialog
         open={removeDialogOpen}
         title={`Remove “${network.name}”?`}
-        description='Permanently remove this network from Docker. Docker requires you to detach any containers first.'
-        confirmLabel='Remove network'
+        description={t(
+          'Permanently remove this network from Docker. Docker requires you to detach any containers first.'
+        )}
+        confirmLabel={t('Remove network')}
         pending={isRemoving}
-        pendingLabel='Removing…'
+        pendingLabel={t('Removing…')}
         onConfirm={() => void removeNetwork()}
         onOpenChange={setRemoveDialogOpen}
       />
@@ -92,6 +96,7 @@ export const RuntimeNetworkPageContent = ({
   actions?: ReactNode
   loading?: boolean
 }) => {
+  const t = useT()
   const network = details?.network
   return (
     <>
@@ -118,20 +123,20 @@ export const RuntimeNetworkPageContent = ({
               disabled
             >
               <IconTrash className='size-4' />
-              Remove
+              {t('Remove')}
             </Button>
           )
         }
       />
       <PageContent>
         <PlatformResourceSection
-          title='Overview'
+          title={t('Overview')}
           surface='plain'
           contentClassName='gap-5'
         >
           <DetailFields
             loading={loading}
-            title='Network'
+            title={t('Network')}
             fields={[
               { label: 'Network ID', value: network?.id, copyValue: network?.id, code: true, fullWidth: true },
               { label: 'Driver', value: network?.driver },
@@ -146,7 +151,7 @@ export const RuntimeNetworkPageContent = ({
 
         <PlatformResourceSection
           surface='plain'
-          title='Related containers'
+          title={t('Related containers')}
           contentClassName='gap-4'
           headingSpacing='compact'
         >
@@ -161,7 +166,7 @@ export const RuntimeNetworkPageContent = ({
             <StateView
               kind='empty'
               artwork='inventory'
-              title='No local containers are attached to this network.'
+              title={t('No local containers are attached to this network.')}
             />
           </Visible>
         </PlatformResourceSection>
@@ -171,7 +176,7 @@ export const RuntimeNetworkPageContent = ({
           loading={loading}
         />
         <JsonViewer
-          title='Raw inspect'
+          title={t('Raw inspect')}
           value={details?.inspect}
           loading={loading}
         />

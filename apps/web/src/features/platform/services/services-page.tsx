@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { Notice } from '@/components/ui/notice'
 import { dockerRuntimeHealth, serviceHealthState } from '@/shared/model/diagnostics/service-health'
 import { useFeatureFlags } from '@/shared/model/features/feature-flags-context'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { PlatformPageRefreshButton } from '@/shared/ui/actions/platform-page-refresh-button'
 import { PageLoadFailure } from '@/shared/ui/page/page-load-failure'
 import { ServiceContainerLinksStatus, useServiceContainerLinks } from './service-container-links-status'
@@ -27,6 +28,7 @@ export const PlatformServicesPage = ({
   pendingContainers?: Promise<ServiceContainers | null>
   requestId?: string
 }) => {
+  const t = useT()
   const router = useRouter()
   const [refreshing, startRefresh] = useTransition()
   const unavailable = initialHealth?.services.orchestrator.ok !== true
@@ -100,9 +102,9 @@ export const PlatformServicesPage = ({
     return (
       <ServicesPageLayout>
         <PageLoadFailure
-          title='Services unavailable'
+          title={t('Services unavailable')}
           requestId={requestId}
-          description='Service connections and health could not be loaded from the orchestrator.'
+          description={t('Service connections and health could not be loaded from the orchestrator.')}
           backAction={{ label: 'Go to overview', href: '/platform' }}
         />
       </ServicesPageLayout>
@@ -121,10 +123,14 @@ export const PlatformServicesPage = ({
       {unavailable ? (
         <Notice
           tone='warning'
-          title='Services could not be refreshed'
-          description='Refresh to reconnect and load service health.'
+          title={t('Services could not be refreshed')}
+          description={t('Refresh to reconnect and load service health.')}
         >
-          {requestId ? <p className='text-xs text-foreground-muted'>Reference: {requestId}</p> : null}
+          {requestId ? (
+            <p className='text-xs text-foreground-muted'>
+              {t('Reference:')} {requestId}
+            </p>
+          ) : null}
         </Notice>
       ) : null}
       <ServiceContainerLinksStatus

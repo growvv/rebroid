@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Notice } from '@/components/ui/notice'
 import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import type { AutomationCommand } from '@/shared/contracts/automation'
 
 const AutomationMonacoYamlEditor = dynamic(
@@ -35,6 +36,7 @@ export function AutomationYamlEditorSection({
   onRetryValidation?: () => void
   className?: string
 }) {
+  const t = useT()
   const errorRef = useRef<HTMLDivElement>(null)
   const displayedFocusRequest = useRef(errorFocusRequest)
   useEffect(() => {
@@ -45,7 +47,7 @@ export function AutomationYamlEditorSection({
 
   return (
     <section
-      aria-label='Workflow YAML'
+      aria-label={t('Workflow YAML')}
       className={cn(
         'grid min-h-0 min-w-0 flex-1 grid-rows-[minmax(0,1fr)] gap-2 has-[>footer]:grid-rows-[minmax(0,1fr)_auto]',
         className
@@ -66,7 +68,7 @@ export function AutomationYamlEditorSection({
               className='text-sm text-foreground-muted'
               role='status'
             >
-              Checking workflow YAML…
+              {t('Checking workflow YAML…')}
             </p>
           )}
           {error && (
@@ -88,7 +90,7 @@ export function AutomationYamlEditorSection({
                       variant='ghost'
                       onClick={onRetryValidation}
                     >
-                      Retry validation
+                      {t('Retry validation')}
                     </Button>
                   ) : null}
                 </div>

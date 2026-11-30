@@ -1,3 +1,5 @@
+'use client'
+
 import { useMemo, useState } from 'react'
 import { IconDownload, IconPlus, IconSettings, IconTrash } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
@@ -8,6 +10,7 @@ import { DraftFieldLabel } from '@/components/ui/modified-indicator'
 import { Notice } from '@/components/ui/notice'
 import { Section } from '@/components/ui/section'
 import { Switch } from '@/components/ui/switch'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DataGrid } from '@/shared/ui/data-grid/data-grid'
 import { DataGridEmptyState } from '@/shared/ui/data-grid/data-grid-empty-state'
 import { DataGridWorkspace } from '@/shared/ui/data-grid/data-grid-workspace'
@@ -69,6 +72,7 @@ export const ProviderModelsGrid = ({
   hasUnsavedChanges = false,
   loading = false
 }: ProviderModelsGridProps) => {
+  const t = useT()
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set())
   const [settingsRowId, setSettingsRowId] = useState<string | null>(null)
   const [addOpen, setAddOpen] = useState(false)
@@ -164,8 +168,8 @@ export const ProviderModelsGrid = ({
   const section = (
     <Section
       surface='plain'
-      title='Models'
-      description='Choose a model to edit its name or purposes.'
+      title={t('Models')}
+      description={t('Choose a model to edit its name or purposes.')}
       contentClassName='gap-4'
       actions={
         <Button
@@ -174,13 +178,13 @@ export const ProviderModelsGrid = ({
           disabled={disabled || hasUnsavedChanges || loading}
           onClick={() => setAddOpen(true)}
         >
-          <IconPlus className='size-4' /> Add model
+          <IconPlus className='size-4' /> {t('Add model')}
         </Button>
       }
     >
       {hasUnsavedChanges ? (
         <p className='text-sm text-foreground-muted'>
-          Save or discard changes before adding a model or checking health.
+          {t('Save or discard changes before adding a model or checking health.')}
         </p>
       ) : null}
       {downloadLookup === 'loading' ? (
@@ -188,26 +192,26 @@ export const ProviderModelsGrid = ({
           role='status'
           className='text-sm text-foreground-muted'
         >
-          Checking model downloads…
+          {t('Checking model downloads…')}
         </p>
       ) : null}
       {downloadLookup === 'failed' ? (
         <Notice
           tone='warning'
-          title='Could not check for active downloads'
+          title={t('Could not check for active downloads')}
           actions={
             <Button
               variant='ghost'
               onClick={onRetryDownloadLookup}
             >
-              Try again
+              {t('Try again')}
             </Button>
           }
         />
       ) : null}
       {unconfiguredDownloads.length ? (
         <ul
-          aria-label='Model downloads'
+          aria-label={t('Model downloads')}
           className='grid gap-2'
         >
           {unconfiguredDownloads.map(download => (
@@ -239,7 +243,7 @@ export const ProviderModelsGrid = ({
                 setSelectedIds(new Set())
               }}
             >
-              Enable selected
+              {t('Enable selected')}
             </Button>
             <Button
               type='button'
@@ -250,7 +254,7 @@ export const ProviderModelsGrid = ({
                 setSelectedIds(new Set())
               }}
             >
-              Disable selected
+              {t('Disable selected')}
             </Button>
             <Button
               type='button'
@@ -261,7 +265,7 @@ export const ProviderModelsGrid = ({
                 setSelectedIds(new Set())
               }}
             >
-              Remove selected
+              {t('Remove selected')}
             </Button>
           </>
         }
@@ -279,8 +283,8 @@ export const ProviderModelsGrid = ({
           emptyState={
             <DataGridEmptyState
               artwork='models'
-              title='No models added'
-              description='Add a model from this provider to make it available for automation.'
+              title={t('No models added')}
+              description={t('Add a model from this provider to make it available for automation.')}
             />
           }
           rowContextMenu={row => (

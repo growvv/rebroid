@@ -11,6 +11,7 @@ import { draftWorkflowFromAdHocRunAction } from '@/server/orchestrator/automatio
 import { suggestAdHocAiPromptsAction } from '@/server/orchestrator/automations/automation-run-actions'
 import { rememberRecentAppAction } from '@/server/recent-apps/actions'
 import { externalDeviceBffPath } from '@/shared/contracts/external-device'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { notifyRecentAppsUpdated } from '@/shared/model/recent-apps/recent-apps'
 import { LogsConsole } from '@/shared/ui/logs/logs-console'
 import { ExternalDeviceConnection } from './device-connection'
@@ -52,6 +53,7 @@ export function ExternalDetailConnection({
 }
 
 export function ExternalDeviceDiagnostics({ device, attachmentId }: { device: ExternalDevice; attachmentId: string }) {
+  const t = useT()
   const [pending, setPending] = useState(false)
   const [log, setLog] = useState<ExternalDeviceLogcat>()
   const [error, setError] = useState('')
@@ -71,17 +73,17 @@ export function ExternalDeviceDiagnostics({ device, attachmentId }: { device: Ex
   }
   return (
     <Section
-      title='Android logs'
+      title={t('Android logs')}
       surface='panel'
     >
       <MutationButton
         className='w-fit'
         variant='outline'
         pending={pending}
-        pendingLabel='Reading…'
+        pendingLabel={t('Reading…')}
         onClick={() => void read()}
       >
-        Read Android logs
+        {t('Read Android logs')}
       </MutationButton>
       {error ? <Notice tone='danger'>{error}</Notice> : null}
       {log ? (
@@ -107,12 +109,13 @@ export function ExternalDeviceAgent({
   canSaveWorkflow: boolean
   contextualSuggestionsEnabled: boolean
 }) {
+  const t = useT()
   return (
     <Section
-      title='AI device agent'
+      title={t('AI device agent')}
       surface='panel'
     >
-      <Notice>Screen images and recognized text may be sent to the selected AI providers.</Notice>
+      <Notice>{t('Screen images and recognized text may be sent to the selected AI providers.')}</Notice>
       <AiAgentToolsSection
         app={{ id: device.id, name: device.name, running: true, attachmentId }}
         canSaveWorkflow={canSaveWorkflow}

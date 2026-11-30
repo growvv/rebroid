@@ -10,6 +10,7 @@ import { getDisplayErrorMessage } from '@/lib/error-utils'
 import { firewallServiceSettingsSchema } from '@/shared/contracts/firewall-service-settings'
 import { ocrServiceSettingsSchema } from '@/shared/contracts/ocr-service-settings'
 import { useFeatureFlags } from '@/shared/model/features/feature-flags-context'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { defaultOrchestratorUiSettings } from '@/shared/model/settings/orchestrator-ui-settings'
 import { saveOrchestratorUiSettings } from '@/shared/model/settings/use-orchestrator-ui-settings'
 import { PlatformPageRefreshButton } from '@/shared/ui/actions/platform-page-refresh-button'
@@ -45,6 +46,7 @@ export const ServiceSettingsPage = <Id extends ServiceId>({
   loading?: boolean
   children?: ReactNode
 }) => {
+  const t = useT()
   const router = useRouter()
   const [refreshing, startRefresh] = useTransition()
   const [saving, setSaving] = useState(false)
@@ -118,7 +120,7 @@ export const ServiceSettingsPage = <Id extends ServiceId>({
           requestId,
           actions:
             !unavailable && !enabled ? (
-              <ResourceLink href={`/platform/features#${meta.featureKey}`}>Manage feature</ResourceLink>
+              <ResourceLink href={`/platform/features#${meta.featureKey}`}>{t('Manage feature')}</ResourceLink>
             ) : undefined
         }}
         refresh={

@@ -1,4 +1,7 @@
+'use client'
+
 import { Notice } from '@/components/ui/notice'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DetailFields, type DetailField } from '@/shared/ui/detail-fields'
 import type { ViewerStreamStatus } from '@rebroid/android-application-core/viewer-stream'
 
@@ -9,6 +12,7 @@ export type ObservedStreamIssue = {
 }
 
 export const ViewerStreamIssue = ({ issue, displayName }: { issue: ObservedStreamIssue; displayName?: string }) => {
+  const t = useT()
   const { status, observedAt, surfaceId } = issue
   let transport = 'Unknown'
   if (status.transport === 'webrtc') transport = 'WebRTC'
@@ -33,7 +37,7 @@ export const ViewerStreamIssue = ({ issue, displayName }: { issue: ObservedStrea
   }
   return (
     <Notice
-      title='Last streaming issue'
+      title={t('Last streaming issue')}
       tone='warning'
       className='mb-4'
       description={<span className='wrap-anywhere'>{status.message}</span>}

@@ -3,6 +3,7 @@
 import { useMemo, useRef } from 'react'
 import { IconArrowUp, IconCheck, IconMessagePlus, IconPlayerPlay, IconPlayerStopFilled } from '@tabler/icons-react'
 import { catalogByRole, selectCatalogProviderAndModel } from '@/shared/model/ai-model-catalog'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { AiComposerAction } from '@/shared/ui/ai/ai-composer-action'
 import { AiPromptComposer } from '@/shared/ui/ai/ai-prompt-composer'
 import {
@@ -51,6 +52,7 @@ export const AiAgentConversation = ({
   openWorkflowDraft,
   session
 }: AiAgentToolsSectionProps & { session: ReturnType<typeof useAiAgentChatSession> }) => {
+  const t = useT()
   const composerRef = useRef<HTMLTextAreaElement>(null)
   const fallbackSuggestions = useMemo(() => aiAgentPromptPresets(app), [app])
   const {
@@ -226,7 +228,7 @@ export const AiAgentConversation = ({
             leadingControl={
               activeTurn ? (
                 <AiComposerAction
-                  label='Queue message'
+                  label={t('Queue message')}
                   shortcut='⌘+Enter / Ctrl+Enter'
                   variant='ghost'
                   size='icon-sm'
@@ -241,7 +243,7 @@ export const AiAgentConversation = ({
                 </AiComposerAction>
               ) : queuedTurn ? (
                 <AiComposerAction
-                  label='Run next task'
+                  label={t('Run next task')}
                   variant='ghost'
                   size='icon-sm'
                   disabled={!canRunQueuedTurn}

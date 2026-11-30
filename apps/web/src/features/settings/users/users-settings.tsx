@@ -8,6 +8,7 @@ import { deleteUserAction } from '@/server/users/actions/delete-user-action'
 import { setUserDisabledAction } from '@/server/users/actions/set-user-disabled-action'
 import { unwrapActionResult } from '@/shared/actions/action-result'
 import { successfulBulkIds, summarizeBulkResults } from '@/shared/actions/bulk-action-results'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { CompactPageHeader } from '@/shared/ui/page/page-header'
 import { StandardPage } from '@/shared/ui/page/page-layout'
 import { CreateUserDialog } from './components/create-user-dialog'
@@ -26,6 +27,7 @@ export const UsersSettings = ({
   initialGroups: UserGroup[]
   initialPasswordMinimumLength: number
 }) => {
+  const t = useT()
   const [users, setUsers] = useState(initialUsers)
   const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set())
   const [passwordMinimumLength, setPasswordMinimumLength] = useState(initialPasswordMinimumLength)
@@ -119,7 +121,7 @@ export const UsersSettings = ({
     >
       <CompactPageHeader
         section={{ label: 'Users & groups' }}
-        title='Users'
+        title={t('Users')}
         actions={
           <>
             <PasswordPolicyDialog
@@ -137,7 +139,7 @@ export const UsersSettings = ({
         }
       />
       <section
-        aria-label='User list'
+        aria-label={t('User list')}
         className='flex w-full flex-col gap-6 px-6 pb-16 max-sm:px-4'
         onFocusCapture={event => {
           if (event.currentTarget.contains(event.target)) lastUserActionRef.current = event.target
@@ -166,7 +168,7 @@ export const UsersSettings = ({
             ? `Disable ${pendingDisableUsers[0].name}?`
             : `Disable ${pendingDisableUsers.length} users?`
         }
-        description='Disabling access signs users out and prevents new sign-ins. You can enable them again later.'
+        description={t('Disabling access signs users out and prevents new sign-ins. You can enable them again later.')}
         details={
           pendingDisableUsers.length > 0
             ? {
@@ -178,7 +180,7 @@ export const UsersSettings = ({
         confirmLabel={pendingDisableUsers.length === 1 ? 'Disable user' : 'Disable users'}
         tone='warning'
         pending={busyUserId !== null}
-        pendingLabel='Disabling…'
+        pendingLabel={t('Disabling…')}
         confirmDisabled={pendingDisableUsers.length === 0}
         onConfirm={() => void setUsersDisabled(pendingDisableUsers, true)}
         onOpenChange={isOpen => {
@@ -188,10 +190,10 @@ export const UsersSettings = ({
       <ConfirmMutationDialog
         open={Boolean(pendingDeleteUser)}
         title={`Delete ${pendingDeleteUser?.username ?? 'user'}?`}
-        description='Rebroid removes the account and keeps its existing deployments.'
-        confirmLabel='Delete user'
+        description={t('Rebroid removes the account and keeps its existing deployments.')}
+        confirmLabel={t('Delete user')}
         pending={Boolean(pendingDeleteUser && busyUserId === pendingDeleteUser.id)}
-        pendingLabel='Deleting…'
+        pendingLabel={t('Deleting…')}
         confirmDisabled={!pendingDeleteUser}
         onConfirm={() => {
           if (pendingDeleteUser) void deleteUser(pendingDeleteUser.id)
@@ -203,10 +205,10 @@ export const UsersSettings = ({
       <ConfirmMutationDialog
         open={pendingDeleteUsers.length > 0}
         title={`Delete ${pendingDeleteUsers.length} selected users?`}
-        description='Rebroid removes the selected accounts and keeps their existing deployments.'
-        confirmLabel='Delete users'
+        description={t('Rebroid removes the selected accounts and keeps their existing deployments.')}
+        confirmLabel={t('Delete users')}
         pending={busyUserId === 'bulk'}
-        pendingLabel='Deleting…'
+        pendingLabel={t('Deleting…')}
         confirmDisabled={pendingDeleteUsers.length === 0}
         onConfirm={() => void deleteUsers(pendingDeleteUsers)}
         onOpenChange={isOpen => {

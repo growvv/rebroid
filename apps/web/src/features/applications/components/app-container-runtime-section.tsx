@@ -1,3 +1,5 @@
+'use client'
+
 import { useContext, type ReactNode } from 'react'
 import { Disclosure, DisclosureChevron, DisclosureSummary } from '@/components/ui/disclosure'
 import { FormField } from '@/components/ui/form-field'
@@ -6,6 +8,7 @@ import { Input } from '@/components/ui/input'
 import { Section } from '@/components/ui/section'
 import { Textarea } from '@/components/ui/textarea'
 import { Visible } from '@/components/ui/visible'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DetailFields } from '@/shared/ui/detail-fields'
 import { verticalSettingClassName } from './app-form-utils'
 
@@ -54,6 +57,7 @@ export const AppContainerRuntimeSection = ({
   collapsibleArgs = false,
   children
 }: AppContainerRuntimeSectionProps) => {
+  const t = useT()
   const isContainerImageEditable = containerImageMode === 'editable'
   const isContainerArgsEditable = containerArgsMode === 'editable'
   const loading = useContext(FormLoadingContext)
@@ -130,7 +134,7 @@ export const AppContainerRuntimeSection = ({
                 direction='right'
                 className='size-4'
               />
-              Container arguments
+              {t('Container arguments')}
             </DisclosureSummary>
             <div className='pt-3'>{argumentsField}</div>
           </Disclosure>

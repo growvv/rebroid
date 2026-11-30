@@ -1,3 +1,5 @@
+'use client'
+
 import { IconExternalLink, IconTrash } from '@tabler/icons-react'
 import { FormField } from '@/components/ui/form-field'
 import { Input } from '@/components/ui/input'
@@ -6,6 +8,7 @@ import { Notice } from '@/components/ui/notice'
 import { Section } from '@/components/ui/section'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Skeleton } from '@/components/ui/skeleton'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DetailFields } from '@/shared/ui/detail-fields'
 import { PlatformResourceSection } from '@/shared/ui/platform/platform-resource-section'
 import { bytesToGb } from '../model/gapps-build'
@@ -37,6 +40,7 @@ export const GappsBuildConfiguration = ({
   resources: GappsBuildPresetsResponse['resources']
   loading?: boolean
 }) => {
+  const t = useT()
   const disabled =
     loading ||
     !controller.preset ||
@@ -47,13 +51,13 @@ export const GappsBuildConfiguration = ({
   return (
     <PlatformResourceSection
       surface='plain'
-      title='Image configuration'
-      description='Choose the Android base and name the image to create.'
+      title={t('Image configuration')}
+      description={t('Choose the Android base and name the image to create.')}
       contentClassName='gap-6'
     >
       <FormField
         controlId='gapps-android-version'
-        label='Android version'
+        label={t('Android version')}
         layout='vertical'
       >
         <Select
@@ -78,9 +82,9 @@ export const GappsBuildConfiguration = ({
       </FormField>
       <FormField
         controlId='gapps-target-image'
-        label='Target image'
+        label={t('Target image')}
         error={loading ? undefined : controller.targetImageError}
-        description='Local image name and tag used after the build completes.'
+        description={t('Local image name and tag used after the build completes.')}
         layout='vertical'
       >
         {loading ? (
@@ -106,7 +110,7 @@ export const GappsBuildConfiguration = ({
                 target='_blank'
                 rel='noreferrer'
               >
-                MindTheGapps · {controller.preset.sourceBranch}
+                {t('MindTheGapps ·')} {controller.preset.sourceBranch}
                 <IconExternalLink className='size-3.5' />
               </a>
             ) : (
@@ -139,23 +143,23 @@ export const GappsBuildConfiguration = ({
       />
       <Section
         surface='plain'
-        title='Package cache'
-        description='Reuse verified packages to speed up later builds.'
+        title={t('Package cache')}
+        description={t('Reuse verified packages to speed up later builds.')}
         collapsible
       >
         <div className='flex flex-wrap items-center justify-between gap-4'>
           <p className='max-w-sm text-sm text-foreground-muted'>
-            Clear the verified Android {controller.androidVersion} packages. They will be rebuilt when needed.
+            {t('Clear the verified Android')} {controller.androidVersion} packages. They will be rebuilt when needed.
           </p>
           <MutationButton
             type='button'
             variant='secondary'
             pending={controller.isClearing}
-            pendingLabel='Clearing…'
+            pendingLabel={t('Clearing…')}
             disabled={disabled}
             onClick={() => void controller.clearCache()}
           >
-            <IconTrash className='size-4' /> Clear cache
+            <IconTrash className='size-4' /> {t('Clear cache')}
           </MutationButton>
         </div>
       </Section>

@@ -16,11 +16,13 @@ import {
 import { usePollingQuery } from '@/hooks/use-polling-query'
 import { getDisplayErrorMessage } from '@/lib/error-utils'
 import { getPlatformContainerStatsAction } from '@/server/orchestrator/platform/container-actions'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { PlatformResourceSection } from '@/shared/ui/platform/platform-resource-section'
 import { QuickGlanceCard } from '@/shared/ui/settings/quick-glance-card'
 import type { PlatformContainerStats } from '@/shared/contracts/platform'
 
 export const LiveResourcesSection = () => {
+  const t = useT()
   const { container } = useContainerDetailContext()
   const containerState = container.state
   const {
@@ -42,8 +44,8 @@ export const LiveResourcesSection = () => {
     >
       <div className='flex flex-wrap items-center justify-between gap-3'>
         <div>
-          <h3 className='font-medium'>Live resources</h3>
-          <p className='mt-1 text-sm text-foreground-muted'>Docker stats sampled for this container.</p>
+          <h3 className='font-medium'>{t('Live resources')}</h3>
+          <p className='mt-1 text-sm text-foreground-muted'>{t('Docker stats sampled for this container.')}</p>
         </div>
         <Button
           type='button'
@@ -53,7 +55,7 @@ export const LiveResourcesSection = () => {
           onClick={() => void refreshStats()}
         >
           {getRefreshIcon(isRefreshingStats)}
-          Refresh
+          {t('Refresh')}
         </Button>
       </div>
       <Visible when={statsError}>
@@ -68,17 +70,17 @@ export const LiveResourcesSection = () => {
           hint={getCpuStatsHint(containerState)}
         />
         <QuickGlanceCard
-          label='Memory'
+          label={t('Memory')}
           value={formatByteStatsValue(stats?.memoryUsageBytes)}
           hint={getMemoryStatsHint(stats)}
         />
         <QuickGlanceCard
-          label='Network received'
+          label={t('Network received')}
           value={formatByteStatsValue(stats?.networkRxBytes)}
           hint='Summed across container interfaces'
         />
         <QuickGlanceCard
-          label='Network transmitted'
+          label={t('Network transmitted')}
           value={formatByteStatsValue(stats?.networkTxBytes)}
           hint='Summed across container interfaces'
         />

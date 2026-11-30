@@ -5,6 +5,7 @@ import { IconDownload, IconFile, IconPencil, IconTrash } from '@tabler/icons-rea
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { MutationButton } from '@/components/ui/mutation-button'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { runtimeFileCanPreview, runtimeFileEntryDetail } from './downloads-tools-section-model'
 import type { ApplicationRuntimeFile } from '@/shared/contracts/application'
 
@@ -25,6 +26,7 @@ export const RuntimeFileInspector = ({
   onDownload: (entry: ApplicationRuntimeFile) => void
   onRename: (entry: ApplicationRuntimeFile) => void
 }) => {
+  const t = useT()
   const [previewFailed, setPreviewFailed] = useState(false)
   const canPreview = runtimeFileCanPreview(entry)
   const query = new URLSearchParams({ path: entry.path, modifiedAt: entry.modifiedAt ?? '' })
@@ -58,13 +60,13 @@ export const RuntimeFileInspector = ({
       )}
 
       <dl className='grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-3 text-sm'>
-        <dt className='text-foreground-muted'>Path</dt>
+        <dt className='text-foreground-muted'>{t('Path')}</dt>
         <dd className='break-all text-right'>{entry.path}</dd>
-        <dt className='text-foreground-muted'>Type</dt>
+        <dt className='text-foreground-muted'>{t('Type')}</dt>
         <dd className='text-right'>{entry.type === 'directory' ? 'Folder' : 'File'}</dd>
-        <dt className='text-foreground-muted'>Size</dt>
+        <dt className='text-foreground-muted'>{t('Size')}</dt>
         <dd className='text-right'>{runtimeFileEntryDetail(entry)}</dd>
-        <dt className='text-foreground-muted'>Modified</dt>
+        <dt className='text-foreground-muted'>{t('Modified')}</dt>
         <dd className='text-right'>{entry.modifiedAt ? new Date(entry.modifiedAt).toLocaleString() : 'Unknown'}</dd>
       </dl>
 
@@ -74,11 +76,11 @@ export const RuntimeFileInspector = ({
             type='button'
             className='w-full'
             pending={downloading}
-            pendingLabel='Preparing download…'
+            pendingLabel={t('Preparing download…')}
             onClick={() => onDownload(entry)}
           >
             <IconDownload className='size-4' />
-            Download
+            {t('Download')}
           </MutationButton>
         ) : null}
         {canManageFiles ? (
@@ -89,7 +91,7 @@ export const RuntimeFileInspector = ({
               onClick={() => onRename(entry)}
             >
               <IconPencil className='size-4' />
-              Rename
+              {t('Rename')}
             </Button>
             <Button
               type='button'
@@ -97,7 +99,7 @@ export const RuntimeFileInspector = ({
               onClick={() => onDelete(entry)}
             >
               <IconTrash className='size-4' />
-              Delete
+              {t('Delete')}
             </Button>
           </div>
         ) : null}

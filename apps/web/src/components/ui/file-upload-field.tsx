@@ -9,6 +9,7 @@ import { OperationProgress } from '@/components/ui/operation-progress'
 import { Surface } from '@/components/ui/surface'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 
 type FileUploadFieldProps = ComponentProps<'input'> & {
   pendingLabel?: string
@@ -36,6 +37,7 @@ export const FileUploadField = ({
   previewActions,
   ...props
 }: FileUploadFieldProps) => {
+  const t = useT()
   const generatedId = useId()
   const inputId = id ?? generatedId
   const input = useRef<HTMLInputElement>(null)
@@ -66,7 +68,7 @@ export const FileUploadField = ({
         <div className='mt-1 flex items-center gap-2'>
           <OperationProgress
             value={progress}
-            label='File upload progress'
+            label={t('File upload progress')}
             className='h-1 bg-control-border/45'
           />
           <span

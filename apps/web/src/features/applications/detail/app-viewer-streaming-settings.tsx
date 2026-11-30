@@ -14,6 +14,7 @@ import {
 } from '@/features/applications/viewer/display/viewer-control-bar/mobile/mobile-viewer-action-rows'
 import { normalizeViewerSettings, type ViewerSettings } from '@/features/applications/viewer/settings/viewer-settings'
 import { StreamingToolsSection } from '@/features/applications/viewer/tools/runtime-tools-panel/streaming/streaming-tools-section'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DateTimeValue } from '@/shared/ui/date-time-value'
 import { useApplicationViewerApp } from './application-viewer-context'
 import { ViewerStreamIssue, type ObservedStreamIssue } from './viewer-stream-issue'
@@ -37,6 +38,7 @@ export const AppViewerStreamingSettings = ({
   streamIssue?: ObservedStreamIssue
   streamMetrics: ViewerStreamMetrics
 }) => {
+  const t = useT()
   const [open, setOpen] = useState(false)
   const [bitrateDraft, setBitrateDraft] = useState<string | null>(null)
   const [selectedSurfaceId, setSelectedSurfaceId] = useState<string | null>(null)
@@ -132,13 +134,13 @@ export const AppViewerStreamingSettings = ({
             {showLabel ? 'Streaming settings' : null}
           </SheetTrigger>
         </TooltipTrigger>
-        <TooltipContent>Streaming settings</TooltipContent>
+        <TooltipContent>{t('Streaming settings')}</TooltipContent>
       </Tooltip>
       <SheetContent className='w-[min(32rem,100vw)] overflow-y-auto transform-gpu max-sm:p-4 sm:max-w-none'>
         <SheetHeader className='mb-5 pr-12 text-left'>
-          <SheetTitle>Streaming settings</SheetTitle>
+          <SheetTitle>{t('Streaming settings')}</SheetTitle>
           <SheetDescription>
-            Viewer quality, transport, and audio. Bitrate applies when you pause editing.
+            {t('Viewer quality, transport, and audio. Bitrate applies when you pause editing.')}
           </SheetDescription>
         </SheetHeader>
         {streamIssue && (
@@ -150,7 +152,7 @@ export const AppViewerStreamingSettings = ({
         {selectedSurface ? (
           <div className='mb-4 grid gap-2'>
             <FormField
-              label='Metrics display'
+              label={t('Metrics display')}
               layout='vertical'
             >
               <Select
@@ -173,7 +175,7 @@ export const AppViewerStreamingSettings = ({
               </Select>
             </FormField>
             {collectedAt === undefined ? (
-              <p className='text-xs text-foreground-muted'>Collecting the first sample for this display…</p>
+              <p className='text-xs text-foreground-muted'>{t('Collecting the first sample for this display…')}</p>
             ) : (
               <p className='flex flex-wrap items-center gap-x-1 text-xs text-foreground-muted'>
                 {staleSampleTime === collectedAt ? 'Stale sample from' : 'Sample taken'}

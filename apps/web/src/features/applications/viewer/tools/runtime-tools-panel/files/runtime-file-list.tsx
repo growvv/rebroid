@@ -20,6 +20,7 @@ import { MutationButton } from '@/components/ui/mutation-button'
 import { RowActionButton } from '@/components/ui/row-actions'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { formatDateLocale } from '@/lib/format'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DataGrid } from '@/shared/ui/data-grid/data-grid'
 import { DataGridEmptyState } from '@/shared/ui/data-grid/data-grid-empty-state'
 import { DataGridPagination } from '@/shared/ui/data-grid/data-grid-pagination'
@@ -95,6 +96,7 @@ export const RuntimeFileList = ({
   onSort: (sort: RuntimeFileSort, direction: RuntimeFileSortDirection) => void
   onUpload?: () => void
 }) => {
+  const t = useT()
   const listRef = useRef<HTMLDivElement>(null)
   const [listWidth, setListWidth] = useState(0)
   const compact = listWidth > 0 && listWidth < 560
@@ -162,7 +164,7 @@ export const RuntimeFileList = ({
               <span className='grid min-w-0'>
                 <span className='truncate'>{entry.name}</span>
                 {isDownloading?.(entry.path) ? (
-                  <span className='text-xs font-normal text-foreground-muted'>Preparing download…</span>
+                  <span className='text-xs font-normal text-foreground-muted'>{t('Preparing download…')}</span>
                 ) : null}
                 {compact ? (
                   <span className='truncate text-xs font-normal text-foreground-muted'>
@@ -198,7 +200,7 @@ export const RuntimeFileList = ({
         )
       }
     ],
-    [compact, isDownloading, nameWidth, onOpen, onPrefetch]
+    [compact, isDownloading, nameWidth, onOpen, onPrefetch, t]
   )
   const changeSort = (nextSort: RuntimeFileSort, direction: RuntimeFileSortDirection) => {
     setPage(0)
@@ -235,7 +237,7 @@ export const RuntimeFileList = ({
                     aria-label={`Sort by ${sortLabels[sort]}, ${sortDirection === 'asc' ? 'ascending' : 'descending'}`}
                   >
                     <IconArrowsSort className='size-4' />
-                    Sort
+                    {t('Sort')}
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align='end'>
@@ -257,11 +259,11 @@ export const RuntimeFileList = ({
               variant='ghost'
               disabled={loading}
               pending={refreshing}
-              pendingLabel='Refreshing…'
+              pendingLabel={t('Refreshing…')}
               onClick={onRefresh}
             >
               <IconRefresh className='size-4' />
-              Refresh
+              {t('Refresh')}
             </MutationButton>
           </>
         }
@@ -335,7 +337,7 @@ export const RuntimeFileList = ({
                     size='icon-sm'
                     aria-label={label}
                     pending={isDownloading?.(entry.path)}
-                    pendingLabel={<span className='sr-only'>Preparing download…</span>}
+                    pendingLabel={<span className='sr-only'>{t('Preparing download…')}</span>}
                     onClick={() => onDownload(entry)}
                   >
                     <IconDownload
@@ -353,15 +355,15 @@ export const RuntimeFileList = ({
               <StateView
                 scope='grid'
                 kind='error'
-                title='Could not load this folder'
+                title={t('Could not load this folder')}
                 description={error.message}
                 actions={[{ label: 'Try again', onClick: onRefresh }]}
               />
             ) : (
               <DataGridEmptyState
                 artwork='files'
-                title='This folder is empty'
-                description='Upload or drop files here, or choose another location.'
+                title={t('This folder is empty')}
+                description={t('Upload or drop files here, or choose another location.')}
                 actions={onUpload ? [{ label: 'Upload files', onClick: onUpload }] : undefined}
               />
             )

@@ -1,9 +1,12 @@
+'use client'
+
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { StatusBadge } from '@/components/ui/status-badge'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { Visible } from '@/components/ui/visible'
 import { appResourceHref } from '@/shared/model/applications/app-resource-links'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { ApplicationReference } from '@/shared/ui/application-reference'
 import {
   firewallAccessLabel,
@@ -15,9 +18,10 @@ import type { ColumnDef } from '@tanstack/react-table'
 import styles from '@/shared/ui/data-grid/data-grid-table.module.css'
 
 const AllowlistBadges = ({ cidrs }: { cidrs: string[] }) => {
+  const t = useT()
   const { empty, hiddenCidrs, visibleCidrs } = firewallAllowlistDisplay(cidrs)
 
-  if (empty) return <span className='text-sm text-foreground-muted'>Managed destinations only</span>
+  if (empty) return <span className='text-sm text-foreground-muted'>{t('Managed destinations only')}</span>
 
   return (
     <div className='flex max-w-[24rem] flex-wrap gap-1'>

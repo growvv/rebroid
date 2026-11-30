@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { Notice } from '@/components/ui/notice'
 import { getPlatformContainerLogsAction } from '@/server/orchestrator/platform/container-actions'
 import { actionError, type ActionError, type ActionResult } from '@/shared/actions/action-result'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { LogsConsole } from '@/shared/ui/logs/logs-console'
 import { formatPlatformDate } from '@/shared/ui/platform/platform-detail-parts'
 import { PlatformResourceSection } from '@/shared/ui/platform/platform-resource-section'
@@ -70,9 +71,10 @@ export const ContainerLogsContent = ({
   refreshLogs?: () => void
   loading?: boolean
 }) => {
+  const t = useT()
   return (
     <PlatformResourceSection
-      title='Logs'
+      title={t('Logs')}
       surface='plain'
       className='lg:flex-1'
       contentClassName='gap-4 lg:flex-1'
@@ -85,7 +87,11 @@ export const ContainerLogsContent = ({
             logs ? 'Showing the last collected log tail. Use Refresh to try again.' : 'Use Refresh to try again.'
           }
         >
-          {failure.requestId !== 'local' ? <p>Request ID {failure.requestId}</p> : null}
+          {failure.requestId !== 'local' ? (
+            <p>
+              {t('Request ID')} {failure.requestId}
+            </p>
+          ) : null}
         </Notice>
       ) : null}
       <LogsConsole
@@ -96,7 +102,7 @@ export const ContainerLogsContent = ({
         emptyMessage={failure ? 'Log output is unavailable.' : 'No logs returned for this container.'}
         collectedAtPrefix='Recent Docker logs collected at'
         formatCollectedAt={formatPlatformDate}
-        controls={<p className='text-sm text-foreground-muted'>Recent Docker logs for this container.</p>}
+        controls={<p className='text-sm text-foreground-muted'>{t('Recent Docker logs for this container.')}</p>}
         className='lg:flex-1 lg:grid-rows-[auto_minmax(12rem,1fr)_auto]'
         outputClassName='max-lg:h-[40dvh] max-lg:min-h-80 max-lg:max-h-[32rem] lg:[contain:size]'
       />

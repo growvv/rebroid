@@ -1,3 +1,5 @@
+'use client'
+
 import type { ChangeEvent, ReactNode, Ref } from 'react'
 import { IconPackage } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
@@ -6,6 +8,7 @@ import { FileUploadField } from '@/components/ui/file-upload-field'
 import { FormField } from '@/components/ui/form-field'
 import { Input } from '@/components/ui/input'
 import { Section } from '@/components/ui/section'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { SavedApkPicker } from '../apks/saved-apk-picker'
 import { verticalSettingClassName } from './app-form-utils'
 import type { UploadedApk } from '@/shared/contracts/application'
@@ -59,6 +62,7 @@ export const AppIdentitySection = ({
   disabled = false,
   surface = 'plain'
 }: AppIdentitySectionProps) => {
+  const t = useT()
   const handleNameChange = (event: ChangeEvent<HTMLInputElement>) => {
     onNameChange(event.target.value)
   }
@@ -70,7 +74,7 @@ export const AppIdentitySection = ({
 
   return (
     <Section
-      title='Application'
+      title={t('Application')}
       surface={surface}
       headingSpacing='default'
       contentClassName='gap-4'
@@ -102,7 +106,7 @@ export const AppIdentitySection = ({
               onFiles={([file]) => onApkSelect(file ?? null)}
             >
               <FormField
-                label='APK file'
+                label={t('APK file')}
                 error={apkError}
                 description={apkDescription ?? 'Optional Android package for this app.'}
                 layout='vertical'
@@ -115,7 +119,7 @@ export const AppIdentitySection = ({
                   pendingLabel={apkUploadProgress === 100 ? 'Processing APK…' : undefined}
                   progress={apkUploadProgress}
                   onChange={handleApkSelect}
-                  aria-label='APK file'
+                  aria-label={t('APK file')}
                   buttonLabel={uploadedApkLabel ? 'Replace APK' : 'Upload APK'}
                   filenameLabel={isUploadingApk ? (pendingApkName ?? undefined) : (uploadedApkLabel ?? 'No APK')}
                   preview={
@@ -143,7 +147,7 @@ export const AppIdentitySection = ({
                 disabled={disabled || isUploadingApk}
                 onClick={onClearApk}
               >
-                Clear APK
+                {t('Clear APK')}
               </Button>
             ) : null}
           </div>

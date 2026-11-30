@@ -1,3 +1,5 @@
+'use client'
+
 import { IconCircleCheck, IconSparkles } from '@tabler/icons-react'
 import Link from 'next/link'
 import { GradientSparklesIcon } from '@/components/icons/gradient-sparkles-icon'
@@ -16,6 +18,7 @@ import { Notice } from '@/components/ui/notice'
 import { Section } from '@/components/ui/section'
 import { Textarea } from '@/components/ui/textarea'
 import { selectCatalogModel } from '@/shared/model/ai-model-catalog'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { AiModelPicker } from '@/shared/ui/ai/ai-model-picker'
 import { AiPromptComposer } from '@/shared/ui/ai/ai-prompt-composer'
 import type { AiDraftLogItem, AiDraftStatus } from './use-automation-ai-draft'
@@ -68,6 +71,7 @@ export const AiDraftDialog = ({
   onPromptChange: (prompt: string) => void
   onSubmitClarification: () => void
 }) => {
+  const t = useT()
   const selectedProvider = catalog.find(provider => provider.id === providerId) ?? catalog[0]
   const selectedModel = selectCatalogModel(selectedProvider, modelId, 'planner')
   const running = draftStatus === 'running'
@@ -87,10 +91,10 @@ export const AiDraftDialog = ({
         <DialogHeader>
           <DialogTitle className='flex items-center gap-2'>
             <GradientSparklesIcon className='size-5' />
-            Draft workflow with AI
+            {t('Draft workflow with AI')}
           </DialogTitle>
           <DialogDescription>
-            Describe the steps you want. Review the generated workflow before saving it.
+            {t('Describe the steps you want. Review the generated workflow before saving it.')}
           </DialogDescription>
         </DialogHeader>
         {!hasModel ? (
@@ -110,7 +114,7 @@ export const AiDraftDialog = ({
                   size='sm'
                   asChild
                 >
-                  <Link href='/platform/ai'>Open AI settings</Link>
+                  <Link href='/platform/ai'>{t('Open AI settings')}</Link>
                 </Button>
               ) : null
             }
@@ -123,7 +127,7 @@ export const AiDraftDialog = ({
               rows={4}
               variant='plain'
               disabled={running}
-              placeholder='For example, open the app and wait for the home screen…'
+              placeholder={t('For example, open the app and wait for the home screen…')}
               onChange={onPromptChange}
               onSubmit={() => {
                 if (canGenerate && !needsInput && !completed) onDraft()
@@ -154,14 +158,14 @@ export const AiDraftDialog = ({
             {completed ? (
               <Notice
                 tone='success'
-                title='Draft ready'
-                description='Apply it to review and edit the generated steps.'
+                title={t('Draft ready')}
+                description={t('Apply it to review and edit the generated steps.')}
               />
             ) : null}
             {draftError ? (
               <Notice
                 tone='danger'
-                title='Could not generate draft'
+                title={t('Could not generate draft')}
                 description={draftError}
               />
             ) : null}
@@ -182,7 +186,7 @@ export const AiDraftDialog = ({
             {draftLog.length > 0 ? (
               <Section
                 surface='plain'
-                title='Generation details'
+                title={t('Generation details')}
                 headingSpacing='compact'
                 collapsible
               >
@@ -208,7 +212,7 @@ export const AiDraftDialog = ({
                 aria-hidden='true'
                 className='size-4'
               />{' '}
-              Apply draft
+              {t('Apply draft')}
             </Button>
           ) : null}
           {hasModel && needsInput ? (
@@ -216,13 +220,13 @@ export const AiDraftDialog = ({
               disabled={!clarificationAnswer.trim() || busy}
               onClick={onSubmitClarification}
             >
-              Continue
+              {t('Continue')}
             </Button>
           ) : null}
           {hasModel && !completed && !needsInput ? (
             <MutationButton
               pending={running}
-              pendingLabel='Generating…'
+              pendingLabel={t('Generating…')}
               disabled={!canGenerate}
               onClick={onDraft}
             >

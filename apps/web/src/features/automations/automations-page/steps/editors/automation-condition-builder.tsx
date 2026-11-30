@@ -5,6 +5,7 @@ import { IconPlus, IconTrash } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
 import { FormField } from '@/components/ui/form-field'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { AutomationReferencePicker } from '../value-ref/automation-reference-picker'
 import {
   conditionOperatorLabel,
@@ -41,6 +42,7 @@ export function AutomationConditionBuilder({
   stepOptions: AutomationStepReferenceOption[]
   onChange: (value: AutomationConditionExpression) => void
 }) {
+  const t = useT()
   const groups = value.groups.length > 0 ? value.groups : [createGroup()]
 
   const updateCondition = (groupIndex: number, conditionIndex: number, condition: AutomationConditionRule) => {
@@ -73,7 +75,9 @@ export function AutomationConditionBuilder({
     <fieldset className='grid min-w-0 gap-4'>
       <legend className='mb-4 text-sm font-medium'>{label}</legend>
       {groups.length > 1 || groups[0]?.conditions.length > 1 ? (
-        <p className='text-sm text-foreground-muted'>All rules in a group must match. Any matching group passes.</p>
+        <p className='text-sm text-foreground-muted'>
+          {t('All rules in a group must match. Any matching group passes.')}
+        </p>
       ) : null}
       <div className='grid min-w-0 gap-4'>
         {groups.map((group, groupIndex) => (
@@ -109,7 +113,7 @@ export function AutomationConditionBuilder({
               }
             >
               <IconPlus className='size-4' />
-              Add AND rule
+              {t('Add AND rule')}
             </Button>
           </div>
         ))}
@@ -121,7 +125,7 @@ export function AutomationConditionBuilder({
           onClick={() => onChange({ groups: [...groups, createGroup()] })}
         >
           <IconPlus className='size-4' />
-          Add OR group
+          {t('Add OR group')}
         </Button>
       </div>
     </fieldset>
@@ -143,6 +147,7 @@ function ConditionRow({
   onChange: (condition: AutomationConditionRule) => void
   onDelete: () => void
 }) {
+  const t = useT()
   const selectedType = typeForValueRef(condition.value, stepOptions)
   const typeOperators = operatorsForType(selectedType)
   const operator = condition.operator
@@ -177,14 +182,14 @@ function ConditionRow({
         <div className='grid grid-cols-[repeat(auto-fit,minmax(min(14rem,100%),1fr))] gap-x-form-column gap-y-3'>
           <AutomationReferencePicker
             id={`${id}-value`}
-            label='Value'
+            label={t('Value')}
             value={condition.value}
             stepOptions={stepOptions}
             onChange={setValue}
           />
           <FormField
             controlId={`${id}-operator`}
-            label='Condition'
+            label={t('Condition')}
             layout='vertical'
           >
             <Select
@@ -215,7 +220,7 @@ function ConditionRow({
             type='button'
             variant='ghost'
             size='icon-md'
-            aria-label='Delete condition'
+            aria-label={t('Delete condition')}
             disabled={!canDelete}
             onClick={onDelete}
           >
@@ -226,7 +231,7 @@ function ConditionRow({
       {needsCompareValue(operator) ? (
         <AutomationReferencePicker
           id={`${id}-compare`}
-          label='Compare with'
+          label={t('Compare with')}
           value={compare}
           stepOptions={stepOptions}
           onChange={value => onChange({ ...condition, operator, compare: value })}

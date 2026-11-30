@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Visible } from '@/components/ui/visible'
 import { clampScheduleInteger, defaultSchedule, weekdays } from '@/shared/model/automation-schedule'
+import { useT } from '@/shared/model/i18n/locale-context'
 import type { ScheduleDraft } from '@/shared/model/automation-schedule'
 
 export const ScheduleEditor = ({
@@ -15,14 +16,15 @@ export const ScheduleEditor = ({
   schedule: ScheduleDraft
   onScheduleChange: (patch: Partial<ScheduleDraft>) => void
 }) => {
+  const t = useT()
   const updateSchedule = (patch: Partial<ScheduleDraft>) => onScheduleChange({ ...patch, originalCron: undefined })
 
   if (schedule.frequency === 'custom') {
     return (
       <fieldset className='grid min-w-0 gap-4'>
-        <legend className='mb-4 text-sm font-medium text-foreground'>Schedule</legend>
+        <legend className='mb-4 text-sm font-medium text-foreground'>{t('Schedule')}</legend>
         <FormField
-          label='Cron expression'
+          label={t('Cron expression')}
           field={['schedule', 'originalCron']}
           layout='vertical'
         >
@@ -37,7 +39,7 @@ export const ScheduleEditor = ({
             variant='outline'
             onClick={() => updateSchedule(defaultSchedule)}
           >
-            Replace schedule
+            {t('Replace schedule')}
           </Button>
         </div>
       </fieldset>
@@ -46,10 +48,10 @@ export const ScheduleEditor = ({
 
   return (
     <fieldset className='grid min-w-0 gap-4'>
-      <legend className='mb-4 text-sm font-medium text-foreground'>Schedule</legend>
+      <legend className='mb-4 text-sm font-medium text-foreground'>{t('Schedule')}</legend>
       <div className='grid min-w-0 gap-x-form-column gap-y-4 sm:grid-cols-2'>
         <FormField
-          label='Frequency'
+          label={t('Frequency')}
           field={['schedule', 'frequency']}
           layout='vertical'
         >
@@ -61,16 +63,16 @@ export const ScheduleEditor = ({
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value='hourly'>Every few hours</SelectItem>
-              <SelectItem value='daily'>Every day</SelectItem>
-              <SelectItem value='weekly'>Every week</SelectItem>
-              <SelectItem value='monthly'>Every month</SelectItem>
+              <SelectItem value='hourly'>{t('Every few hours')}</SelectItem>
+              <SelectItem value='daily'>{t('Every day')}</SelectItem>
+              <SelectItem value='weekly'>{t('Every week')}</SelectItem>
+              <SelectItem value='monthly'>{t('Every month')}</SelectItem>
             </SelectContent>
           </Select>
         </FormField>
         <Visible when={schedule.frequency === 'hourly'}>
           <FormField
-            label='Interval (hours)'
+            label={t('Interval (hours)')}
             field={['schedule', 'intervalHours']}
             layout='vertical'
           >
@@ -88,7 +90,7 @@ export const ScheduleEditor = ({
         </Visible>
         <Visible when={schedule.frequency !== 'hourly'}>
           <FormField
-            label='Time'
+            label={t('Time')}
             field={['schedule', 'time']}
             layout='vertical'
           >
@@ -101,7 +103,7 @@ export const ScheduleEditor = ({
         </Visible>
         <Visible when={schedule.frequency === 'weekly'}>
           <FormField
-            label='Day of week'
+            label={t('Day of week')}
             field={['schedule', 'weekday']}
             layout='vertical'
           >
@@ -127,9 +129,9 @@ export const ScheduleEditor = ({
         </Visible>
         <Visible when={schedule.frequency === 'monthly'}>
           <FormField
-            label='Day of month'
+            label={t('Day of month')}
             field={['schedule', 'monthDay']}
-            description='Choose a day from 1 to 28.'
+            description={t('Choose a day from 1 to 28.')}
             layout='vertical'
           >
             <Input

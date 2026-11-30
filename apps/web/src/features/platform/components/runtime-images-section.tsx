@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { ConfirmMutationDialog } from '@/components/ui/confirm-mutation-dialog'
 import { ContextMenuItem } from '@/components/ui/context-menu'
 import { Section } from '@/components/ui/section'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { parsePlatformInventorySort } from '@/shared/model/platform-inventory-sort'
 import { DataGrid } from '@/shared/ui/data-grid/data-grid'
 import { DataGridEmptyState } from '@/shared/ui/data-grid/data-grid-empty-state'
@@ -26,6 +27,7 @@ export const RuntimeImagesSection = ({
   imagesPage: PlatformImagesGridPage
   gridQuery: PlatformImagesGridQuery
 }) => {
+  const t = useT()
   const {
     search,
     setSearch,
@@ -161,7 +163,7 @@ export const RuntimeImagesSection = ({
               disabled={busyId === 'bulk' || !canRemoveSelectedImages(selectedImages)}
               onClick={() => setPendingRemove(selectedImages)}
             >
-              Remove selected
+              {t('Remove selected')}
             </Button>
           }
         >
@@ -182,8 +184,8 @@ export const RuntimeImagesSection = ({
               <DataGridEmptyState
                 artwork='inventory'
                 artworkSize='page'
-                title='No images'
-                description='No images are available in the current Docker inventory.'
+                title={t('No images')}
+                description={t('No images are available in the current Docker inventory.')}
               />
             }
             rowContextMenu={row => {
@@ -197,13 +199,14 @@ export const RuntimeImagesSection = ({
                       onSelect={() => setPendingRemove(selectedImages)}
                     >
                       <IconTrash className='size-4' />
-                      Remove selected ({selectedImages.length})
+                      {t('Remove selected (')}
+                      {selectedImages.length})
                     </ContextMenuItem>
                   ) : null}
                   <ContextMenuItem asChild>
                     <Link href={`/runtime/images/${encodeURIComponent(row.original.id)}`}>
                       <IconEye className='size-4' />
-                      Details
+                      {t('Details')}
                     </Link>
                   </ContextMenuItem>
                   <ContextMenuItem
@@ -211,7 +214,7 @@ export const RuntimeImagesSection = ({
                     onSelect={() => setPendingRemove([row.original])}
                   >
                     <IconTrash className='size-4' />
-                    Remove
+                    {t('Remove')}
                   </ContextMenuItem>
                 </>
               )
@@ -234,9 +237,11 @@ export const RuntimeImagesSection = ({
             ? `Remove “${getImageRemoveDialogLabel(pendingRemove[0])}”?`
             : `Remove ${pendingRemove?.length ?? 0} images?`
         }
-        description='Permanently remove image data from Docker. Images used by containers may require additional cleanup.'
+        description={t(
+          'Permanently remove image data from Docker. Images used by containers may require additional cleanup.'
+        )}
         confirmLabel={pendingRemove?.length === 1 ? 'Remove image' : 'Remove images'}
-        pendingLabel='Removing…'
+        pendingLabel={t('Removing…')}
         pending={busyId !== null}
         onOpenChange={open => {
           if (!open) setPendingRemove(null)

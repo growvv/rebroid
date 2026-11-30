@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import { getCurrentUser } from '@/server/auth/authorization'
 import { readOrchestratorPage } from '@/server/orchestrator/orchestrator-page-read'
 import { readContainerResourceView } from '@/shared/model/container-resource-href'
+import { getServerT } from '@/shared/model/i18n/server'
 import { dockerOpenTerminal, hasDockerTerminalPrivilege } from '@/shared/permissions/docker-terminal'
 import { PageHeader } from '@/shared/ui/page/page-header'
 import { PageContent, StandardPage } from '@/shared/ui/page/page-layout'
@@ -16,6 +17,7 @@ export async function RuntimeContainerDetailPageEntry({
   params: Promise<{ id: string }>
   searchParams: Promise<{ view?: string | string[] }>
 }) {
+  const t = await getServerT()
   const [{ id }, search] = await Promise.all([params, searchParams])
   const view = readContainerResourceView(search.view)
   if (view === 'terminal' && !hasDockerTerminalPrivilege(await getCurrentUser(), dockerOpenTerminal)) notFound()
@@ -28,8 +30,8 @@ export async function RuntimeContainerDetailPageEntry({
       <PageHeader
         section={{ label: 'Docker' }}
         trail={[{ label: 'Containers', href: '/runtime/containers' }]}
-        title='Container'
-        description='Container details could not be loaded.'
+        title={t('Container')}
+        description={t('Container details could not be loaded.')}
       />
       <PageContent>
         <RuntimeDetailUnavailable

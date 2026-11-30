@@ -7,6 +7,7 @@ import { MutationButton } from '@/components/ui/mutation-button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Surface, type SurfaceTone } from '@/components/ui/surface'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { AiHealthBadge } from '@/shared/ui/ai/ai-health-indicator'
 import type { AutomationAiProvider, AutomationAiProviderHealth } from '@/shared/contracts/ai-provider'
 import styles from '@/shared/ui/data-grid/data-grid-table.module.css'
@@ -114,6 +115,7 @@ export const ProviderHealthBadge = ({
   disabled?: boolean
   autoCheck?: boolean
 }) => {
+  const t = useT()
   const selectedModelId =
     modelId ??
     provider.models.find(model => model.enabled && model.defaultFor.length > 0)?.id ??
@@ -133,7 +135,7 @@ export const ProviderHealthBadge = ({
           size='icon-md'
           className={cn('size-7 shrink-0', styles.settingsIconAction)}
           disabled={disabled || isManualChecking}
-          aria-label='Check AI provider health'
+          aria-label={t('Check AI provider health')}
           onClick={() => void checkHealth('manual')}
         >
           <IconRefresh
@@ -186,6 +188,7 @@ export const ProviderHealthBannerContent = ({
   onCheck?: () => void
   loading?: boolean
 }) => {
+  const t = useT()
   return (
     <Surface
       level='band'
@@ -216,12 +219,12 @@ export const ProviderHealthBannerContent = ({
         type='button'
         variant='secondary'
         pending={isManualChecking}
-        pendingLabel='Checking…'
+        pendingLabel={t('Checking…')}
         disabled={disabled || loading}
-        aria-label='Check AI provider health'
+        aria-label={t('Check AI provider health')}
         onClick={onCheck}
       >
-        <IconRefresh className='size-4' /> Check connection
+        <IconRefresh className='size-4' /> {t('Check connection')}
       </MutationButton>
     </Surface>
   )

@@ -1,3 +1,5 @@
+'use client'
+
 import { GradientSparklesIcon } from '@/components/icons/gradient-sparkles-icon'
 import { Button } from '@/components/ui/button'
 import {
@@ -16,6 +18,7 @@ import { Section } from '@/components/ui/section'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
 import { useDialogPayload } from '@/hooks/use-dialog-payload'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { ProviderModelPurposes } from './provider-model-purposes'
 import { ProviderNumberField } from './provider-number-field'
 import type { ProviderModelRow } from './provider-form-model'
@@ -34,6 +37,7 @@ export const ProviderModelSettingsDialog = ({
   onClose: () => void
   onChange: (index: number, patch: Partial<AutomationAiProviderModel>) => void
 }) => {
+  const t = useT()
   const { payload: model, onOpenChangeComplete } = useDialogPayload(currentModel)
   const settings = model?.settings ?? {}
   const openAi = provider.kind === 'openai'
@@ -82,10 +86,10 @@ export const ProviderModelSettingsDialog = ({
           <DialogHeader className='shrink-0 pr-6'>
             <DialogTitle className='flex items-center gap-2'>
               <GradientSparklesIcon className='size-5' />
-              Model settings
+              {t('Model settings')}
             </DialogTitle>
             <DialogDescription>
-              Choose how Rebroid uses this model. Changes apply when you save the provider.
+              {t('Choose how Rebroid uses this model. Changes apply when you save the provider.')}
             </DialogDescription>
           </DialogHeader>
           {model ? (
@@ -93,7 +97,7 @@ export const ProviderModelSettingsDialog = ({
               <div className='grid items-start gap-4'>
                 <FormField
                   controlId='provider-model-display-name'
-                  label='Display name'
+                  label={t('Display name')}
                   field='label'
                   layout='vertical'
                   description={<span className='font-mono wrap-anywhere'>{model.id}</span>}
@@ -116,9 +120,9 @@ export const ProviderModelSettingsDialog = ({
               >
                 <FormField
                   controlId='provider-model-system-prompt'
-                  label='System prompt'
+                  label={t('System prompt')}
                   field={['settings', 'systemPrompt']}
-                  description='Optional instructions for this model when it drafts or runs automations.'
+                  description={t('Optional instructions for this model when it drafts or runs automations.')}
                   layout='vertical'
                 >
                   <Textarea
@@ -131,7 +135,7 @@ export const ProviderModelSettingsDialog = ({
                   <div className='grid gap-x-form-column gap-y-4 sm:grid-cols-2'>
                     <FormField
                       controlId='provider-model-thinking-mode'
-                      label='Thinking mode'
+                      label={t('Thinking mode')}
                       field={['settings', 'thinkingMode']}
                       description={
                         nativeOllama
@@ -156,17 +160,17 @@ export const ProviderModelSettingsDialog = ({
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value='disabled'>Disabled</SelectItem>
+                          <SelectItem value='disabled'>{t('Disabled')}</SelectItem>
                           <SelectItem value='bounded'>{nativeOllama ? 'Enabled' : 'Bounded'}</SelectItem>
-                          <SelectItem value='provider-default'>Provider default</SelectItem>
+                          <SelectItem value='provider-default'>{t('Provider default')}</SelectItem>
                         </SelectContent>
                       </Select>
                     </FormField>
                     {!nativeOllama ? (
                       <ProviderNumberField
                         controlId='provider-model-reasoning-budget'
-                        label='Reasoning budget'
-                        description='Maximum hidden reasoning tokens when bounded mode is selected.'
+                        label={t('Reasoning budget')}
+                        description={t('Maximum hidden reasoning tokens when bounded mode is selected.')}
                         value={settings.reasoningBudgetTokens}
                         field={['settings', 'reasoningBudgetTokens']}
                         min={0}
@@ -178,8 +182,8 @@ export const ProviderModelSettingsDialog = ({
                     ) : null}
                     <ProviderNumberField
                       controlId='provider-model-temperature'
-                      label='Temperature'
-                      description='Sampling randomness from 0 to 2.'
+                      label={t('Temperature')}
+                      description={t('Sampling randomness from 0 to 2.')}
                       value={settings.temperature}
                       field={['settings', 'temperature']}
                       min={0}
@@ -189,8 +193,8 @@ export const ProviderModelSettingsDialog = ({
                     />
                     <ProviderNumberField
                       controlId='provider-model-top-p'
-                      label='Top P'
-                      description='Nucleus sampling value from 0 to 1.'
+                      label={t('Top P')}
+                      description={t('Nucleus sampling value from 0 to 1.')}
                       value={settings.topP}
                       field={['settings', 'topP']}
                       min={0}
@@ -202,8 +206,8 @@ export const ProviderModelSettingsDialog = ({
                       <>
                         <ProviderNumberField
                           controlId='provider-model-top-k'
-                          label='Top K'
-                          description='Ollama top-k sampling limit.'
+                          label={t('Top K')}
+                          description={t('Ollama top-k sampling limit.')}
                           value={settings.topK}
                           field={['settings', 'topK']}
                           min={0}
@@ -213,8 +217,8 @@ export const ProviderModelSettingsDialog = ({
                         />
                         <ProviderNumberField
                           controlId='provider-model-context-length'
-                          label='Context length'
-                          description='Ollama num_ctx option.'
+                          label={t('Context length')}
+                          description={t('Ollama num_ctx option.')}
                           value={settings.numCtx}
                           field={['settings', 'numCtx']}
                           min={128}
@@ -224,8 +228,8 @@ export const ProviderModelSettingsDialog = ({
                         />
                         <ProviderNumberField
                           controlId='provider-model-repeat-penalty'
-                          label='Repeat penalty'
-                          description='Ollama repeat_penalty option.'
+                          label={t('Repeat penalty')}
+                          description={t('Ollama repeat_penalty option.')}
                           value={settings.repeatPenalty}
                           field={['settings', 'repeatPenalty']}
                           min={0}
@@ -235,8 +239,8 @@ export const ProviderModelSettingsDialog = ({
                         />
                         <ProviderNumberField
                           controlId='provider-model-seed'
-                          label='Seed'
-                          description='Optional deterministic seed.'
+                          label={t('Seed')}
+                          description={t('Optional deterministic seed.')}
                           value={settings.seed}
                           field={['settings', 'seed']}
                           step={1}
@@ -249,9 +253,9 @@ export const ProviderModelSettingsDialog = ({
                 {!openAi && nativeOllama ? (
                   <FormField
                     controlId='provider-model-keep-alive'
-                    label='Keep alive'
+                    label={t('Keep alive')}
                     field={['settings', 'keepAlive']}
-                    description='Ollama keep_alive value such as 5m, 1h, or -1.'
+                    description={t('Ollama keep_alive value such as 5m, 1h, or -1.')}
                     layout='vertical'
                   >
                     <Input
@@ -266,7 +270,7 @@ export const ProviderModelSettingsDialog = ({
           ) : null}
           <DialogFooter className='shrink-0'>
             <DialogClose asChild>
-              <Button type='button'>Done</Button>
+              <Button type='button'>{t('Done')}</Button>
             </DialogClose>
           </DialogFooter>
         </DialogContent>

@@ -17,6 +17,7 @@ import {
   updateAutomationAiProviderAction
 } from '@/server/orchestrator/settings/actions'
 import { successfulBulkIds, summarizeBulkResults } from '@/shared/actions/bulk-action-results'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { saveAiUiSettings } from '@/shared/model/settings/use-orchestrator-ui-settings'
 import { PlatformPageRefreshButton } from '@/shared/ui/actions/platform-page-refresh-button'
 import { AiProvidersPageLayout } from './ai-providers-page-layout'
@@ -34,6 +35,7 @@ export const OrchestratorAiProvidersPageClient = ({
   initialProviders: AutomationAiProvider[]
   initialSettings: OrchestratorUiSettings
 }) => {
+  const t = useT()
   const router = useRouter()
   const [providers, setProviders] = useState(initialProviders)
   const [settings, setSettings] = useState(initialSettings)
@@ -187,7 +189,7 @@ export const OrchestratorAiProvidersPageClient = ({
             onClick={openCreateDialog}
           >
             <IconPlus className='size-4' />
-            Add provider
+            {t('Add provider')}
           </Button>
         }
         providers={
@@ -209,8 +211,8 @@ export const OrchestratorAiProvidersPageClient = ({
         suggestions={
           <FormField
             controlId='ai-context-suggestions'
-            label='Context suggestions'
-            description='Generate prompt suggestions in app sessions. Changes save immediately.'
+            label={t('Context suggestions')}
+            description={t('Generate prompt suggestions in app sessions. Changes save immediately.')}
             layout='vertical'
           >
             <MutationSwitch
@@ -242,9 +244,11 @@ export const OrchestratorAiProvidersPageClient = ({
             ? `Delete “${pendingDeleteProviders[0]?.label}”?`
             : `Delete ${pendingDeleteProviders.length} AI providers?`
         }
-        description='Rebroid deletes the provider settings and model assignments. Dependent automations may stop working until you configure another provider.'
+        description={t(
+          'Rebroid deletes the provider settings and model assignments. Dependent automations may stop working until you configure another provider.'
+        )}
         confirmLabel={pendingDeleteProviders.length === 1 ? 'Delete provider' : 'Delete providers'}
-        pendingLabel='Deleting…'
+        pendingLabel={t('Deleting…')}
         pending={busyId !== null}
         onOpenChange={open => {
           if (!open) setPendingDeleteProviders([])

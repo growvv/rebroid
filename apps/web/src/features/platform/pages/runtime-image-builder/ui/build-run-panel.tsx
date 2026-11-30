@@ -1,3 +1,5 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { IconCheck } from '@tabler/icons-react'
 import Link from 'next/link'
@@ -7,6 +9,7 @@ import { MutationButton } from '@/components/ui/mutation-button'
 import { Notice } from '@/components/ui/notice'
 import { Skeleton } from '@/components/ui/skeleton'
 import { StateTransition } from '@/components/ui/state-transition'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DetailFields } from '@/shared/ui/detail-fields'
 import { PlatformResourceSection } from '@/shared/ui/platform/platform-resource-section'
 import { ResourceLink } from '@/shared/ui/resource-link'
@@ -39,6 +42,7 @@ export const BuildRunPanel = ({
   children?: ReactNode
   loading?: boolean
 }) => {
+  const t = useT()
   if (!loading && !starting && !job) {
     return (
       <StateView
@@ -47,8 +51,8 @@ export const BuildRunPanel = ({
         headingLevel={2}
         artwork='build'
         artworkSize='panel'
-        title='No build started'
-        description='Review the configuration and build checks, then choose Build image.'
+        title={t('No build started')}
+        description={t('Review the configuration and build checks, then choose Build image.')}
       />
     )
   }
@@ -59,7 +63,7 @@ export const BuildRunPanel = ({
   return (
     <PlatformResourceSection
       surface='plain'
-      title='Build status'
+      title={t('Build status')}
       contentClassName='gap-5'
       actions={
         running && !starting ? (
@@ -68,10 +72,10 @@ export const BuildRunPanel = ({
             variant='ghost'
             animate
             pending={cancelling}
-            pendingLabel='Cancelling…'
+            pendingLabel={t('Cancelling…')}
             onClick={onCancel}
           >
-            Cancel build
+            {t('Cancel build')}
           </MutationButton>
         ) : undefined
       }
@@ -148,16 +152,16 @@ export const BuildRunPanel = ({
                     />
                     <div className='flex flex-wrap gap-2'>
                       <Button asChild>
-                        <Link href={createAppHref}>Create app</Link>
+                        <Link href={createAppHref}>{t('Create app')}</Link>
                       </Button>
                       <MutationButton
                         type='button'
                         variant='secondary'
                         pending={settingDefault}
-                        pendingLabel='Updating default…'
+                        pendingLabel={t('Updating default…')}
                         onClick={onSetAsDefault}
                       >
-                        Use as default
+                        {t('Use as default')}
                       </MutationButton>
                     </div>
                   </>

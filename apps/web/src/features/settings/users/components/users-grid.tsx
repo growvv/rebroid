@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { ContextMenuItem } from '@/components/ui/context-menu'
 import { FormField } from '@/components/ui/form-field'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { retainVisibleSelectedIds } from '@/shared/model/visible-selection'
 import { DataGrid } from '@/shared/ui/data-grid/data-grid'
 import { DataGridEmptyState } from '@/shared/ui/data-grid/data-grid-empty-state'
@@ -122,6 +123,7 @@ export const UsersGrid = ({
   onDisableSelected: (users: PublicUser[]) => void
   onEnableSelected: (users: PublicUser[]) => void
 }) => {
+  const t = useT()
   const [sorting, setSorting] = useState<SortingState>([{ id: 'name', desc: false }])
   const [searchDraft, setSearchDraft] = useState('')
   const [search, setSearch] = useState('')
@@ -197,7 +199,7 @@ export const UsersGrid = ({
         filters={
           <>
             <FormField
-              label='Status'
+              label={t('Status')}
               layout='vertical'
             >
               <Select
@@ -208,9 +210,9 @@ export const UsersGrid = ({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value='all'>Any status</SelectItem>
-                  <SelectItem value='active'>Active</SelectItem>
-                  <SelectItem value='disabled'>Disabled</SelectItem>
+                  <SelectItem value='all'>{t('Any status')}</SelectItem>
+                  <SelectItem value='active'>{t('Active')}</SelectItem>
+                  <SelectItem value='disabled'>{t('Disabled')}</SelectItem>
                 </SelectContent>
               </Select>
             </FormField>
@@ -226,9 +228,9 @@ export const UsersGrid = ({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value='all'>Any MFA state</SelectItem>
-                  <SelectItem value='enabled'>Enabled</SelectItem>
-                  <SelectItem value='disabled'>Disabled</SelectItem>
+                  <SelectItem value='all'>{t('Any MFA state')}</SelectItem>
+                  <SelectItem value='enabled'>{t('Enabled')}</SelectItem>
+                  <SelectItem value='disabled'>{t('Disabled')}</SelectItem>
                 </SelectContent>
               </Select>
             </FormField>
@@ -255,7 +257,7 @@ export const UsersGrid = ({
               disabled={busyUserId !== null || !selectedUsers.some(user => user.disabled)}
               onClick={() => onEnableSelected(selectedUsers)}
             >
-              Enable selected
+              {t('Enable selected')}
             </Button>
             <Button
               type='button'
@@ -263,7 +265,7 @@ export const UsersGrid = ({
               disabled={busyUserId !== null || !selectedUsers.some(user => !user.disabled)}
               onClick={() => onDisableSelected(selectedUsers)}
             >
-              Disable selected
+              {t('Disable selected')}
             </Button>
             <Button
               type='button'
@@ -272,7 +274,7 @@ export const UsersGrid = ({
               onClick={() => onDeleteSelected(selectedUsers)}
             >
               <IconTrash className='size-4' />
-              Delete selected
+              {t('Delete selected')}
             </Button>
           </>
         }
@@ -299,8 +301,8 @@ export const UsersGrid = ({
             <DataGridEmptyState
               artwork='accounts'
               artworkSize='page'
-              title='No users yet'
-              description='Add a user to grant access to the platform.'
+              title={t('No users yet')}
+              description={t('Add a user to grant access to the platform.')}
             />
           }
           rowContextMenu={row => {
@@ -313,13 +315,15 @@ export const UsersGrid = ({
                       disabled={busyUserId !== null || !selectedUsers.some(user => user.disabled)}
                       onSelect={() => onEnableSelected(selectedUsers)}
                     >
-                      Enable selected ({selectedUsers.length})
+                      {t('Enable selected (')}
+                      {selectedUsers.length})
                     </ContextMenuItem>
                     <ContextMenuItem
                       disabled={busyUserId !== null || !selectedUsers.some(user => !user.disabled)}
                       onSelect={() => onDisableSelected(selectedUsers)}
                     >
-                      Disable selected ({selectedUsers.length})
+                      {t('Disable selected (')}
+                      {selectedUsers.length})
                     </ContextMenuItem>
                     <ContextMenuItem
                       className='text-danger focus:text-danger'
@@ -327,7 +331,8 @@ export const UsersGrid = ({
                       onSelect={() => onDeleteSelected(selectedUsers)}
                     >
                       <IconTrash className='size-4' />
-                      Delete selected ({selectedUsers.length})
+                      {t('Delete selected (')}
+                      {selectedUsers.length})
                     </ContextMenuItem>
                   </>
                 ) : null}
@@ -346,7 +351,7 @@ export const UsersGrid = ({
                   onSelect={() => onDelete(row.original)}
                 >
                   <IconTrash className='size-4' />
-                  Delete
+                  {t('Delete')}
                 </ContextMenuItem>
               </>
             )

@@ -11,6 +11,7 @@ import { toast } from '@/hooks/use-toast'
 import { getDisplayErrorMessage } from '@/lib/error-utils'
 import { beginMfaSetupAction, confirmMfaSetupAction, disableMfaAction } from '@/server/users/actions/mfa-actions'
 import { unwrapActionResult } from '@/shared/actions/action-result'
+import { useT } from '@/shared/model/i18n/locale-context'
 
 export const AccountMfaSettings = ({
   initialEnabled,
@@ -19,6 +20,7 @@ export const AccountMfaSettings = ({
   initialEnabled: boolean
   loading?: boolean
 }) => {
+  const t = useT()
   const [mfaEnabled, setMfaEnabled] = useState(initialEnabled)
   const [mfaPassword, setMfaPassword] = useState('')
   const [mfaCode, setMfaCode] = useState('')
@@ -76,12 +78,12 @@ export const AccountMfaSettings = ({
   return (
     <Section
       surface='plain'
-      title='Multi-factor authentication'
-      description='Use an authenticator app. Each recovery code works once.'
+      title={t('Multi-factor authentication')}
+      description={t('Use an authenticator app. Each recovery code works once.')}
     >
       {recoveryCodes.length > 0 ? (
         <div className='grid gap-2 rounded-panel border border-warning/(--feedback-border-opacity) bg-warning/10 p-3 text-sm'>
-          <p>Save these recovery codes now. They will not be shown again.</p>
+          <p>{t('Save these recovery codes now. They will not be shown again.')}</p>
           <code className='grid gap-1'>
             {recoveryCodes.map(code => (
               <span key={code}>{code}</span>
@@ -91,14 +93,14 @@ export const AccountMfaSettings = ({
             variant='secondary'
             onClick={() => void signOut({ callbackUrl: '/login', redirect: true })}
           >
-            Finish and sign in again
+            {t('Finish and sign in again')}
           </Button>
         </div>
       ) : (
         <>
           {!mfaSecret ? (
             <FormField
-              label='Current password'
+              label={t('Current password')}
               layout='vertical'
             >
               <Input
@@ -113,10 +115,10 @@ export const AccountMfaSettings = ({
           {mfaSecret ? (
             <div className='grid gap-2'>
               <p className='text-sm'>
-                Add this key to your authenticator: <code className='break-all'>{mfaSecret}</code>
+                {t('Add this key to your authenticator:')} <code className='break-all'>{mfaSecret}</code>
               </p>
               <FormField
-                label='Authentication code'
+                label={t('Authentication code')}
                 layout='vertical'
               >
                 <Input
@@ -131,17 +133,17 @@ export const AccountMfaSettings = ({
                 className='self-start'
                 variant='secondary'
                 pending={isUpdatingMfa}
-                pendingLabel='Verifying…'
+                pendingLabel={t('Verifying…')}
                 disabled={loading || !mfaCode}
                 onClick={() => void confirmMfaSetup()}
               >
-                Verify and enable
+                {t('Verify and enable')}
               </MutationButton>
             </div>
           ) : mfaEnabled ? (
             <>
               <FormField
-                label='Authentication or recovery code'
+                label={t('Authentication or recovery code')}
                 layout='vertical'
               >
                 <Input
@@ -155,11 +157,11 @@ export const AccountMfaSettings = ({
                 className='self-start'
                 variant='secondary'
                 pending={isUpdatingMfa}
-                pendingLabel='Disabling…'
+                pendingLabel={t('Disabling…')}
                 disabled={loading || !mfaPassword || !mfaCode}
                 onClick={() => void disableMfa()}
               >
-                Disable MFA
+                {t('Disable MFA')}
               </MutationButton>
             </>
           ) : (
@@ -167,11 +169,11 @@ export const AccountMfaSettings = ({
               className='self-start'
               variant='secondary'
               pending={isUpdatingMfa}
-              pendingLabel='Starting setup…'
+              pendingLabel={t('Starting setup…')}
               disabled={loading || !mfaPassword}
               onClick={() => void beginMfaSetup()}
             >
-              Set up MFA
+              {t('Set up MFA')}
             </MutationButton>
           )}
         </>

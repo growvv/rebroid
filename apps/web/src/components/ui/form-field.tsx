@@ -5,6 +5,7 @@ import { IconRestore } from '@tabler/icons-react'
 import { Label } from '@/components/ui/label'
 import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { EditorFormContext } from './editor-form-context'
 import { useFieldModified, type FieldPath } from './field-changes'
 import { FieldValidation } from './field-validation'
@@ -40,6 +41,7 @@ type FieldControlProps = {
 }
 
 export const FormField = (props: FormFieldProps) => {
+  const t = useT()
   const {
     children,
     className,
@@ -135,7 +137,7 @@ export const FormField = (props: FormFieldProps) => {
             id={modifiedId}
             className='sr-only'
           >
-            Unsaved change
+            {t('Unsaved change')}
           </span>
         ) : null}
         {description ? (

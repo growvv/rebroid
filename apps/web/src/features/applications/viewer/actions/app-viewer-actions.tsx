@@ -9,6 +9,7 @@ import { Visible } from '@/components/ui/visible'
 import { useApplicationViewerContext } from '@/features/applications/detail/application-viewer-context'
 import { AppLogsDialog } from '@/features/applications/viewer/logs/app-logs-dialog'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { hasPermission } from '@/shared/permissions/permissions'
 import { AppViewerDeleteAction } from './app-viewer-delete-action'
 import { AppViewerOpenAsMeAction } from './app-viewer-open-as-me-action'
@@ -21,6 +22,7 @@ export const AppViewerActions = ({
   className?: string
   mode?: 'workspace' | 'details' | 'resource'
 }) => {
+  const t = useT()
   const { app, initialSettings, isForeignOwnedApp, permissions } = useApplicationViewerContext()
   const [logsOpen, setLogsOpen] = useState(false)
   const canUseRuntime = !isForeignOwnedApp
@@ -60,14 +62,14 @@ export const AppViewerActions = ({
               asChild
               variant='secondary'
               size='icon-md'
-              aria-label='Manage application settings'
+              aria-label={t('Manage application settings')}
             >
               <Link href={`/apps/${app?.id}?view=configuration`}>
                 <IconSettings className='size-4' />
               </Link>
             </Button>
           </TooltipTrigger>
-          <TooltipContent>Settings</TooltipContent>
+          <TooltipContent>{t('Settings')}</TooltipContent>
         </Tooltip>
       </Visible>
       <Visible when={showLogsAction}>
@@ -76,13 +78,13 @@ export const AppViewerActions = ({
             <Button
               variant='secondary'
               size='icon-md'
-              aria-label='View application logs'
+              aria-label={t('View application logs')}
               onClick={() => setLogsOpen(true)}
             >
               <IconTerminal2 className='size-4' />
             </Button>
           </TooltipTrigger>
-          <TooltipContent>Logs</TooltipContent>
+          <TooltipContent>{t('Logs')}</TooltipContent>
         </Tooltip>
       </Visible>
     </div>

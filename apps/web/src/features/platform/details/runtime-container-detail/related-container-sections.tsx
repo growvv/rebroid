@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { IconApps, IconArrowUpRight, IconBox, IconNetwork } from '@tabler/icons-react'
 import Link from 'next/link'
 import { Skeleton } from '@/components/ui/skeleton'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { PlatformResourceSection } from '@/shared/ui/platform/platform-resource-section'
 import { getRelatedImageSize, getRelatedImageTags } from './container-detail-utils'
 import type { PlatformContainerDetails } from '@/shared/contracts/platform'
@@ -57,6 +58,7 @@ const ResourceLink = ({
 )
 
 export const RelatedResourcesSection = ({ details }: { details: PlatformContainerDetails }) => {
+  const t = useT()
   const { container, relatedImage, relatedNetworks } = details
   return (
     <RelatedResourcesLayout>
@@ -89,10 +91,10 @@ export const RelatedResourcesSection = ({ details }: { details: PlatformContaine
         />
       ))}
       {!relatedImage ? (
-        <li className='p-4 text-sm text-foreground-muted'>The container image is no longer present locally.</li>
+        <li className='p-4 text-sm text-foreground-muted'>{t('The container image is no longer present locally.')}</li>
       ) : null}
       {relatedNetworks.length === 0 ? (
-        <li className='p-4 text-sm text-foreground-muted'>No networks attached.</li>
+        <li className='p-4 text-sm text-foreground-muted'>{t('No networks attached.')}</li>
       ) : null}
     </RelatedResourcesLayout>
   )

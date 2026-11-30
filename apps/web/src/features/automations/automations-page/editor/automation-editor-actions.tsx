@@ -33,6 +33,7 @@ import {
 import { MutationButton } from '@/components/ui/mutation-button'
 import { useDesktopViewport } from '@/hooks/use-desktop-viewport'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { compactPageActionClassName } from '@/shared/ui/page/page-header'
 
 export const AutomationEditorActions = ({
@@ -70,6 +71,7 @@ export const AutomationEditorActions = ({
   onSave: () => void
   onToggleYaml: () => void
 }) => {
+  const t = useT()
   const isDesktop = useDesktopViewport()
   const editorMode = yamlOpen ? 'yaml' : 'visual'
   const menuTriggerRef = useRef<HTMLButtonElement>(null)
@@ -84,18 +86,18 @@ export const AutomationEditorActions = ({
           variant='secondary'
           className='max-lg:hidden'
           disabled={busy}
-          aria-label='Draft workflow from prompt'
+          aria-label={t('Draft workflow from prompt')}
           onClick={onDraftFromPrompt}
         >
           <GradientSparklesIcon className='size-4' />
-          Draft with AI
+          {t('Draft with AI')}
         </Button>
       ) : null}
       <MutationButton
         data-workflow-save=''
         className={cn('max-lg:h-11', compactPageActionClassName)}
         pending={saving}
-        pendingLabel='Saving…'
+        pendingLabel={t('Saving…')}
         success={saved}
         disabled={busy || !canSave}
         onClick={onSave}
@@ -104,7 +106,7 @@ export const AutomationEditorActions = ({
           aria-hidden
           className='size-4'
         />
-        Save
+        {t('Save')}
       </MutationButton>
       <DropdownMenu
         onOpenChangeComplete={open => {
@@ -123,7 +125,7 @@ export const AutomationEditorActions = ({
             size='icon-md'
             className='max-lg:size-11'
             disabled={busy}
-            aria-label='More workflow actions'
+            aria-label={t('More workflow actions')}
           >
             <IconDotsVertical
               aria-hidden
@@ -138,7 +140,7 @@ export const AutomationEditorActions = ({
           {isDesktop === false ? (
             <>
               <DropdownMenuRadioGroup
-                aria-label='Editor mode'
+                aria-label={t('Editor mode')}
                 value={editorMode}
                 onValueChange={value => {
                   pendingMenuAction.current = () => {
@@ -151,7 +153,7 @@ export const AutomationEditorActions = ({
                   className='gap-2 px-3 py-2'
                   value='visual'
                 >
-                  Visual editor
+                  {t('Visual editor')}
                 </DropdownMenuRadioItem>
                 <DropdownMenuRadioItem
                   className='gap-2 px-3 py-2'
@@ -170,7 +172,7 @@ export const AutomationEditorActions = ({
                   }}
                 >
                   <GradientSparklesIcon className='size-4' />
-                  Draft with AI
+                  {t('Draft with AI')}
                 </DropdownMenuItem>
               ) : null}
             </>
@@ -183,7 +185,7 @@ export const AutomationEditorActions = ({
             }}
           >
             <IconAdjustments className='size-4' />
-            Workflow details
+            {t('Workflow details')}
           </DropdownMenuItem>
           {onRunHistory ? (
             <DropdownMenuItem
@@ -193,7 +195,7 @@ export const AutomationEditorActions = ({
               }}
             >
               <IconHistory className='size-4' />
-              Run history
+              {t('Run history')}
             </DropdownMenuItem>
           ) : null}
           <DropdownMenuSeparator />
@@ -203,7 +205,7 @@ export const AutomationEditorActions = ({
             onSelect={onImport}
           >
             <IconUpload className='size-4' />
-            Import workflow
+            {t('Import workflow')}
           </DropdownMenuItem>
           <DropdownMenuItem
             disabled={busy || !canSaveOrExport}
@@ -211,7 +213,7 @@ export const AutomationEditorActions = ({
             onSelect={onExport}
           >
             <IconDownload className='size-4' />
-            Export workflow
+            {t('Export workflow')}
           </DropdownMenuItem>
           {canDelete ? (
             <>
@@ -224,7 +226,7 @@ export const AutomationEditorActions = ({
                 }}
               >
                 <IconTrash className='size-4' />
-                Delete
+                {t('Delete')}
               </DropdownMenuItem>
             </>
           ) : null}
@@ -241,8 +243,8 @@ export const AutomationEditorActions = ({
             showCloseButton={false}
           >
             <DialogHeader>
-              <DialogTitle>Workflow details</DialogTitle>
-              <DialogDescription>Changes are saved when you save the workflow.</DialogDescription>
+              <DialogTitle>{t('Workflow details')}</DialogTitle>
+              <DialogDescription>{t('Changes are saved when you save the workflow.')}</DialogDescription>
             </DialogHeader>
             {details}
             <DialogFooter>
@@ -251,7 +253,7 @@ export const AutomationEditorActions = ({
                   type='button'
                   variant='secondary'
                 >
-                  Done
+                  {t('Done')}
                 </Button>
               </DialogClose>
             </DialogFooter>

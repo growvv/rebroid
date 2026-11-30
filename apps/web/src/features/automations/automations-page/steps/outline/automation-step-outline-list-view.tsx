@@ -4,6 +4,7 @@ import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { useDroppable } from '@dnd-kit/core'
 import { Section } from '@/components/ui/section'
 import { toast } from '@/hooks/use-toast'
+import { useT } from '@/shared/model/i18n/locale-context'
 import {
   defaultConditionStep,
   defaultRepeatStep,
@@ -194,16 +195,17 @@ export function AutomationStepOutlineListView({
 }
 
 function AutomationStepBranchLanes({ step }: { step: Exclude<AutomationStepForm, { kind: 'action' }> }) {
+  const t = useT()
   if (step.kind === 'condition') {
     return (
       <div className='grid gap-3'>
-        <AutomationStepBranchLane title='Then'>
+        <AutomationStepBranchLane title={t('Then')}>
           <AutomationStepOutlineListView
             listId={`${step.clientKey}:then`}
             steps={step.thenSteps}
           />
         </AutomationStepBranchLane>
-        <AutomationStepBranchLane title='Otherwise'>
+        <AutomationStepBranchLane title={t('Otherwise')}>
           <AutomationStepOutlineListView
             listId={`${step.clientKey}:else`}
             steps={step.elseSteps}
@@ -227,7 +229,7 @@ function AutomationStepBranchLanes({ step }: { step: Exclude<AutomationStepForm,
             />
           </AutomationStepBranchLane>
         ))}
-        <AutomationStepBranchLane title='Otherwise'>
+        <AutomationStepBranchLane title={t('Otherwise')}>
           <AutomationStepOutlineListView
             listId={`${step.clientKey}:default`}
             steps={step.defaultSteps}
@@ -238,7 +240,7 @@ function AutomationStepBranchLanes({ step }: { step: Exclude<AutomationStepForm,
   }
 
   return (
-    <AutomationStepBranchLane title='Repeated steps'>
+    <AutomationStepBranchLane title={t('Repeated steps')}>
       <AutomationStepOutlineListView
         listId={`${step.clientKey}:steps`}
         steps={step.steps}

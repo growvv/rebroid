@@ -1,3 +1,4 @@
+import { getServerT } from '@/shared/model/i18n/server'
 import { AutomationPageUnavailable } from '../../automations-page/shared/automation-page-unavailable'
 import { AutomationTriggersPage } from '../../automations-page/triggers/automation-triggers-page'
 import { loadAutomationTriggersPageData } from './page-data.server'
@@ -8,11 +9,12 @@ export async function AutomationTriggersPageEntry({
 }: {
   searchParams?: Promise<WorkflowGridSearchParams>
 }) {
+  const t = await getServerT()
   const result = await loadAutomationTriggersPageData((await searchParams) ?? {})
   if (!result.ok)
     return (
       <AutomationPageUnavailable
-        title='Triggers'
+        title={t('Triggers')}
         requestId={result.requestId}
       />
     )

@@ -18,6 +18,7 @@ import { Notice } from '@/components/ui/notice'
 import { focusRingClassName } from '@/components/ui/surface'
 import { useDialogPayload } from '@/hooks/use-dialog-payload'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 
 export const ConfirmMutationDialog = ({
   cancelLabel = 'Cancel',
@@ -56,6 +57,7 @@ export const ConfirmMutationDialog = ({
   onClosed?: () => void
   onOpenChange: (open: boolean) => void
 }) => {
+  const t = useT()
   const cancelRef = useRef<HTMLButtonElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const [enteredText, setEnteredText] = useState('')
@@ -115,10 +117,11 @@ export const ConfirmMutationDialog = ({
           {displayed.confirmationText ? (
             <FormField
               layout='vertical'
-              label='Confirmation text'
+              label={t('Confirmation text')}
               description={
                 <>
-                  Enter <code className='font-medium text-foreground'>{displayed.confirmationText}</code> to confirm.
+                  {t('Enter')} <code className='font-medium text-foreground'>{displayed.confirmationText}</code> to
+                  confirm.
                 </>
               }
             >

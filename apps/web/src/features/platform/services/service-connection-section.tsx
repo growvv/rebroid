@@ -1,9 +1,12 @@
+'use client'
+
 import { Fragment } from 'react'
 import { FormField } from '@/components/ui/form-field'
 import { FormLoadingBoundary } from '@/components/ui/form-loading-boundary'
 import { Input } from '@/components/ui/input'
 import { NumericUnitInput } from '@/components/ui/numeric-unit-input'
 import { Section } from '@/components/ui/section'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DetailFields } from '@/shared/ui/detail-fields'
 import { ServiceConnectionLinks } from '@/shared/ui/platform/service-connection-links'
 import { serviceContainerField } from '@/shared/ui/platform/service-container-field'
@@ -28,19 +31,20 @@ export const ServiceConnectionSection = ({
   errors?: Partial<Record<keyof OptionalServiceUiSettings, string[]>>
   onChange: (patch: Partial<OptionalServiceUiSettings>) => void
 }) => {
+  const t = useT()
   const FieldsBoundary = loading ? FormLoadingBoundary : Fragment
   const meta = serviceMeta[serviceId]
   return (
     <Section
       surface='panel'
-      title='Connection'
+      title={t('Connection')}
       contentClassName='gap-6'
     >
       <FieldsBoundary>
         <div className='grid gap-x-form-column gap-y-4 md:grid-cols-2'>
           <FormField
             layout='vertical'
-            label='Endpoint'
+            label={t('Endpoint')}
             field='endpoint'
             description={meta.endpointDescription}
             error={errors?.endpoint?.[0]}
@@ -54,9 +58,9 @@ export const ServiceConnectionSection = ({
           </FormField>
           <FormField
             layout='vertical'
-            label='Timeout'
+            label={t('Timeout')}
             field='timeoutMs'
-            description='Maximum request time before the service is treated as unavailable.'
+            description={t('Maximum request time before the service is treated as unavailable.')}
             error={errors?.timeoutMs && 'Enter a whole number from 100 to 120,000 ms.'}
           >
             <NumericUnitInput

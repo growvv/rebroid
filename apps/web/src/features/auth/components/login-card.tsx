@@ -187,7 +187,7 @@ export default function LoginCard({
               onClick={returnToCredentials}
             >
               <IconArrowLeft className='size-4' />
-              Use another account
+              {t('Use another account')}
             </Button>
           ) : null}
         </div>

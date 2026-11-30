@@ -12,6 +12,7 @@ import { toast } from '@/hooks/use-toast'
 import { getDisplayErrorMessage } from '@/lib/error-utils'
 import { updateUserAction } from '@/server/users/actions/update-user-action'
 import { unwrapActionResult } from '@/shared/actions/action-result'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { resolveEffectiveAccess } from '@/shared/permissions/effective-access'
 import { EditorPage } from '@/shared/ui/page/editor-page'
 import { CompactPageHeader } from '@/shared/ui/page/page-header'
@@ -36,6 +37,7 @@ export const UserEditPage = ({
   groups: UserGroup[]
   children?: ReactNode
 }) => {
+  const t = useT()
   const router = useRouter()
   const [draft, setDraft] = useState(() => toUserDraft(user))
   const [savedDraft, setSavedDraft] = useState(() => toUserDraft(user))
@@ -99,9 +101,9 @@ export const UserEditPage = ({
           }
           description={
             <>
-              Account settings, quotas, groups, and permissions.
+              {t('Account settings, quotas, groups, and permissions.')}
               {user.passwordChangeRequired ? (
-                <span className='mt-2 block text-warning sm:hidden'>Password change required</span>
+                <span className='mt-2 block text-warning sm:hidden'>{t('Password change required')}</span>
               ) : null}
             </>
           }
@@ -112,18 +114,18 @@ export const UserEditPage = ({
                   variant='warning'
                   className='max-sm:hidden'
                 >
-                  Password change required
+                  {t('Password change required')}
                 </Badge>
               ) : null}
               <MutationButton
                 pending={isSaving}
-                pendingLabel='Saving…'
+                pendingLabel={t('Saving…')}
                 success={saveFeedback.saved}
                 disabled={avatarPending}
                 onClick={() => void saveUser()}
               >
                 <IconDeviceFloppy className='size-4' />
-                Save User
+                {t('Save User')}
               </MutationButton>
             </>
           }

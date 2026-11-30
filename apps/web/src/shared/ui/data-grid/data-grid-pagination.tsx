@@ -4,6 +4,7 @@ import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Skeleton } from '@/components/ui/skeleton'
+import { useT } from '@/shared/model/i18n/locale-context'
 
 const defaultPageSizeOptions = [10, 20, 50, 100]
 
@@ -27,6 +28,7 @@ export function DataGridPagination({
   onPageSizeChange: (pageSize: number) => void
   loading?: boolean
 }) {
+  const t = useT()
   if (!loading && totalItems === 0) return null
 
   const pageCount = Math.max(Math.ceil(totalItems / pageSize), 1)
@@ -48,7 +50,7 @@ export function DataGridPagination({
       <div className='ml-auto flex min-h-9 items-center gap-1 empty:hidden sm:gap-3'>
         {showPageSize ? (
           <div className='flex items-center gap-2'>
-            <span className='hidden sm:inline'>Rows per page</span>
+            <span className='hidden sm:inline'>{t('Rows per page')}</span>
             <Select
               disabled={loading}
               value={String(pageSize)}
@@ -56,7 +58,7 @@ export function DataGridPagination({
             >
               <SelectTrigger
                 size='sm'
-                aria-label='Rows per page'
+                aria-label={t('Rows per page')}
                 className='w-16 gap-1 px-2 sm:w-20 sm:px-3'
               >
                 <SelectValue />
@@ -80,7 +82,7 @@ export function DataGridPagination({
               type='button'
               variant='ghost'
               size='icon-md'
-              aria-label='Previous page'
+              aria-label={t('Previous page')}
               disabled={loading || pageIndex <= 0}
               onClick={() => onPageIndexChange(Math.max(pageIndex - 1, 0))}
             >
@@ -93,7 +95,7 @@ export function DataGridPagination({
               type='button'
               variant='ghost'
               size='icon-md'
-              aria-label='Next page'
+              aria-label={t('Next page')}
               disabled={loading || pageIndex >= pageCount - 1}
               onClick={() => onPageIndexChange(Math.min(pageIndex + 1, pageCount - 1))}
             >

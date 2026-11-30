@@ -7,6 +7,7 @@ import { Section } from '@/components/ui/section'
 import { AppContainerRuntimeSection } from '@/features/applications/components/app-container-runtime-section'
 import { AppLifecycleFields } from '@/features/applications/components/app-lifecycle-fields'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DetailFields } from '@/shared/ui/detail-fields'
 import type { AppRuntimeFieldErrors, AppRuntimeFields, AppRuntimeSettingsDraft } from '../model/app-runtime-settings'
 import type { AppDefinition } from '@/features/applications/domain/app-definition'
@@ -41,6 +42,7 @@ export const AppManageRuntimeSettings = ({
   canViewBackendDetails,
   disabled
 }: AppManageRuntimeSettingsProps) => {
+  const t = useT()
   const loading = useContext(FormLoadingContext)
   const showContainerSettings = canViewBackendDetails || canChangeContainerArgs
   const isRedroid = app?.runtimeKind === 'redroid'
@@ -53,7 +55,7 @@ export const AppManageRuntimeSettings = ({
     <>
       {showContainerSettings ? (
         <Section
-          title='Runtime settings'
+          title={t('Runtime settings')}
           surface='plain'
           className='@container/runtime'
         >

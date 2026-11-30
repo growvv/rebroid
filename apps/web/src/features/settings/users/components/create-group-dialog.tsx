@@ -20,6 +20,7 @@ import { toast } from '@/hooks/use-toast'
 import { getDisplayErrorMessage } from '@/lib/error-utils'
 import { createUserGroupAction } from '@/server/users/actions/create-user-group-action'
 import { unwrapActionResult } from '@/shared/actions/action-result'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { useResourceLimitBounds } from '@/shared/model/settings/use-resource-limit-bounds'
 import { defaultUserPermissions, defaultUserQuota } from '@/shared/permissions/permissions'
 import { PermissionEditor } from './permission-editor'
@@ -64,6 +65,7 @@ export const CreateGroupDialog = ({
   onCreated: (group: UserGroup) => void
   disabled?: boolean
 }) => {
+  const t = useT()
   const { open, setOpen } = useCreateDialog(disabled)
   const [step, setStep] = useState(0)
   const [draft, setDraft] = useState<CreateGroupDraft>(createInitialGroupDraft)
@@ -114,7 +116,7 @@ export const CreateGroupDialog = ({
           disabled={disabled}
         >
           <IconPlus className='size-4' />
-          New group
+          {t('New group')}
         </Button>
       </DialogTrigger>
       <DialogContent
@@ -122,12 +124,12 @@ export const CreateGroupDialog = ({
         className='flex max-h-[min(52rem,calc(100dvh-2rem))] flex-col sm:max-w-3xl'
       >
         <DialogHeader>
-          <DialogTitle>Create group</DialogTitle>
-          <DialogDescription>Set the permissions and quotas inherited by group members.</DialogDescription>
+          <DialogTitle>{t('Create group')}</DialogTitle>
+          <DialogDescription>{t('Set the permissions and quotas inherited by group members.')}</DialogDescription>
         </DialogHeader>
 
         <ol
-          aria-label='Group creation progress'
+          aria-label={t('Group creation progress')}
           className='grid grid-cols-3 gap-2'
         >
           {steps.map((label, index) => (
@@ -152,7 +154,7 @@ export const CreateGroupDialog = ({
             <div className='grid gap-5'>
               <div className='grid gap-x-form-column gap-y-4 md:grid-cols-2'>
                 <FormField
-                  label='Name'
+                  label={t('Name')}
                   layout='vertical'
                   required
                 >
@@ -160,20 +162,20 @@ export const CreateGroupDialog = ({
                     value={draft.name}
                     required
                     aria-required='true'
-                    placeholder='Support operators'
+                    placeholder={t('Support operators')}
                     onChange={event => updateDraft({ name: event.target.value })}
                   />
                 </FormField>
               </div>
               <FormField
-                label='Description'
+                label={t('Description')}
                 layout='vertical'
-                description='Optional context shown anywhere this group is selected.'
+                description={t('Optional context shown anywhere this group is selected.')}
               >
                 <Textarea
                   value={draft.description}
                   rows={4}
-                  placeholder='Describe who should belong to this group.'
+                  placeholder={t('Describe who should belong to this group.')}
                   onChange={event => updateDraft({ description: event.target.value })}
                 />
               </FormField>
@@ -208,7 +210,7 @@ export const CreateGroupDialog = ({
             disabled={isSaving || step === 0}
             onClick={() => setStep(current => Math.max(0, current - 1))}
           >
-            Back
+            {t('Back')}
           </Button>
           {step < steps.length - 1 ? (
             <Button
@@ -216,17 +218,17 @@ export const CreateGroupDialog = ({
               disabled={!draft.name.trim()}
               onClick={() => setStep(current => Math.min(steps.length - 1, current + 1))}
             >
-              Next
+              {t('Next')}
             </Button>
           ) : (
             <MutationButton
               type='button'
               pending={isSaving}
-              pendingLabel='Creating…'
+              pendingLabel={t('Creating…')}
               disabled={!draft.name.trim()}
               onClick={() => void createGroup()}
             >
-              Create group
+              {t('Create group')}
             </MutationButton>
           )}
         </DialogFooter>

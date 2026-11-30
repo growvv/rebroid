@@ -1,6 +1,9 @@
+'use client'
+
 import { Section } from '@/components/ui/section'
 import { editorSectionClassName } from '@/components/ui/surface'
 import { formatDateLocale } from '@/lib/format'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { outboundEnforcement } from '@/shared/model/network/outbound-policy'
 import { DetailFields, type DetailField } from '@/shared/ui/detail-fields'
 import { ResourceLink } from '@/shared/ui/resource-link'
@@ -22,6 +25,7 @@ export const AppManageTechnicalDetails = ({
   inspectedCommand?: InspectedContainerCommand | null
   loading?: boolean
 }) => {
+  const t = useT()
   const resourceValue = (value: string | undefined, href: string) =>
     canViewInfrastructure && value ? <ResourceLink href={href}>{value}</ResourceLink> : value
   const containerValue = (value: string | undefined) =>
@@ -89,7 +93,7 @@ export const AppManageTechnicalDetails = ({
 
   return (
     <Section
-      title='Details'
+      title={t('Details')}
       surface='plain'
       className={editorSectionClassName}
       headingSpacing='default'
@@ -97,7 +101,7 @@ export const AppManageTechnicalDetails = ({
     >
       <DetailFields
         loading={loading}
-        title='Application'
+        title={t('Application')}
         fields={[
           { label: 'App ID', value: app?.id, copyValue: app?.id, code: true, fullWidth: true },
           {
@@ -120,12 +124,12 @@ export const AppManageTechnicalDetails = ({
       />
       <DetailFields
         loading={loading}
-        title='Container'
+        title={t('Container')}
         fields={containerFields}
       />
       <DetailFields
         loading={loading}
-        title='Network'
+        title={t('Network')}
         fields={networkFields}
       />
     </Section>

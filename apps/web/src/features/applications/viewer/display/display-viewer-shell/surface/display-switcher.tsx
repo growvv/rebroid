@@ -3,6 +3,7 @@
 import { IconDeviceDesktop, IconDeviceMobile, IconPlus } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
 import { MutationButton } from '@/components/ui/mutation-button'
+import { useT } from '@/shared/model/i18n/locale-context'
 import type { DisplayViewerSurface } from '@/features/applications/viewer/display/display-viewer-surfaces'
 
 export const DisplaySwitcher = ({
@@ -48,20 +49,23 @@ export const AddVirtualDisplay = ({
   loading?: boolean
   pending?: boolean
   onAdd?: () => void
-}) => (
-  <div className='flex shrink-0 items-center px-2 pt-2'>
-    <MutationButton
-      type='button'
-      size='sm'
-      variant='secondary'
-      disabled={loading}
-      pending={pending}
-      pendingLabel='Adding virtual display…'
-      onClick={onAdd}
-      className='text-xs'
-    >
-      <IconPlus aria-hidden />
-      Add virtual display
-    </MutationButton>
-  </div>
-)
+}) => {
+  const t = useT()
+  return (
+    <div className='flex shrink-0 items-center px-2 pt-2'>
+      <MutationButton
+        type='button'
+        size='sm'
+        variant='secondary'
+        disabled={loading}
+        pending={pending}
+        pendingLabel='Adding virtual display…'
+        onClick={onAdd}
+        className='text-xs'
+      >
+        <IconPlus aria-hidden />
+        {t('Add virtual display')}
+      </MutationButton>
+    </div>
+  )
+}

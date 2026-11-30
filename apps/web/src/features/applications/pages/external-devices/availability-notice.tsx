@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { MutationButton } from '@/components/ui/mutation-button'
 import { Notice } from '@/components/ui/notice'
+import { useT } from '@/shared/model/i18n/locale-context'
 
 const availabilityCopy = {
   not_configured: {
@@ -31,6 +32,7 @@ export function AvailabilityNotice({
   status: keyof typeof availabilityCopy
   administrator: boolean
 }) {
+  const t = useT()
   const router = useRouter()
   const [checking, startCheck] = useTransition()
   const { title, detail } = availabilityCopy[status]
@@ -40,16 +42,16 @@ export function AvailabilityNotice({
         asChild
         variant='outline'
       >
-        <Link href='/platform/features'>Feature management</Link>
+        <Link href='/platform/features'>{t('Feature management')}</Link>
       </Button>
     ) : status === 'broker_unavailable' ? (
       <MutationButton
         variant='outline'
         pending={checking}
-        pendingLabel='Checking…'
+        pendingLabel={t('Checking…')}
         onClick={() => startCheck(() => router.refresh())}
       >
-        Check broker again
+        {t('Check broker again')}
       </MutationButton>
     ) : undefined
 

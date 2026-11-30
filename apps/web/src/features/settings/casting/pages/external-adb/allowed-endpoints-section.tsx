@@ -22,11 +22,13 @@ import { Notice } from '@/components/ui/notice'
 import { Section } from '@/components/ui/section'
 import { Skeleton } from '@/components/ui/skeleton'
 import { updateExternalTcpPolicyAction } from '@/server/orchestrator/external-devices/broker-actions'
+import { useT } from '@/shared/model/i18n/locale-context'
 import type { ExternalTcpPolicy } from '@/shared/contracts/external-device'
 
 const deploymentListNote = 'This change saves the list in Rebroid and replaces the deployment defaults.'
 
 export const AllowedEndpointsSection = ({ initialPolicy }: { initialPolicy?: ExternalTcpPolicy }) => {
+  const t = useT()
   const [policy, setPolicy] = useState(initialPolicy)
   const [adding, setAdding] = useState(false)
   const [removing, setRemoving] = useState<string | null>(null)
@@ -98,16 +100,16 @@ export const AllowedEndpointsSection = ({ initialPolicy }: { initialPolicy?: Ext
       >
         <Section
           surface='panel'
-          aria-label='TCP allowlist'
+          aria-label={t('TCP allowlist')}
           title={
             <span
               id='allowed-endpoints'
               className='scroll-mt-6'
             >
-              TCP allowlist
+              {t('TCP allowlist')}
             </span>
           }
-          description='Devices need an allowed address to use TCP ADB.'
+          description={t('Devices need an allowed address to use TCP ADB.')}
           titleClassName='max-sm:flex-col max-sm:gap-3'
           actions={
             policy ? (
@@ -117,7 +119,7 @@ export const AllowedEndpointsSection = ({ initialPolicy }: { initialPolicy?: Ext
                   disabled={pending}
                 >
                   <IconPlus aria-hidden />
-                  Allow network
+                  {t('Allow network')}
                 </Button>
               </DialogTrigger>
             ) : (
@@ -133,7 +135,7 @@ export const AllowedEndpointsSection = ({ initialPolicy }: { initialPolicy?: Ext
             </div>
           ) : policy.endpoints.length ? (
             <ul
-              aria-label='TCP allowlist'
+              aria-label={t('TCP allowlist')}
               className='divide-y divide-surface-border/60 border-t border-surface-border/60'
             >
               {policy.endpoints.map(endpoint => (
@@ -159,14 +161,14 @@ export const AllowedEndpointsSection = ({ initialPolicy }: { initialPolicy?: Ext
                       setRemoving(endpoint)
                     }}
                   >
-                    Remove
+                    {t('Remove')}
                   </Button>
                 </li>
               ))}
             </ul>
           ) : (
             <p className='border-t border-surface-border/60 pt-3 text-sm text-foreground-muted'>
-              No addresses are allowed yet.
+              {t('No addresses are allowed yet.')}
             </p>
           )}
           {feedback ? <Notice tone='success'>{feedback}</Notice> : null}
@@ -176,9 +178,9 @@ export const AllowedEndpointsSection = ({ initialPolicy }: { initialPolicy?: Ext
           initialFocus={interaction => (interaction === 'touch' ? true : input.current)}
         >
           <DialogHeader>
-            <DialogTitle>Allow TCP network</DialogTitle>
+            <DialogTitle>{t('Allow TCP network')}</DialogTitle>
             <DialogDescription>
-              This allows any TCP port in the range. Enrollment still requires permission.
+              {t('This allows any TCP port in the range. Enrollment still requires permission.')}
             </DialogDescription>
           </DialogHeader>
           <form
@@ -189,8 +191,8 @@ export const AllowedEndpointsSection = ({ initialPolicy }: { initialPolicy?: Ext
             }}
           >
             <FormField
-              label='IPv4 CIDR range'
-              description='Use /32 to allow a single address.'
+              label={t('IPv4 CIDR range')}
+              description={t('Use /32 to allow a single address.')}
               layout='vertical'
               error={fieldError || undefined}
             >
@@ -218,30 +220,30 @@ export const AllowedEndpointsSection = ({ initialPolicy }: { initialPolicy?: Ext
                   variant='secondary'
                   disabled={pending}
                 >
-                  Cancel
+                  {t('Cancel')}
                 </Button>
               </DialogClose>
               <MutationButton
                 type='submit'
                 pending={pending}
-                pendingLabel='Allowing…'
+                pendingLabel={t('Allowing…')}
               >
-                Allow network
+                {t('Allow network')}
               </MutationButton>
             </DialogFooter>
           </form>
         </DialogContent>
       </Dialog>
       <ConfirmMutationDialog
-        title='Remove TCP access?'
+        title={t('Remove TCP access?')}
         description={
           <>
-            Remove <code translate='no'>{removing}</code> from the allowlist? Devices that lose TCP access will
+            {t('Remove')} <code translate='no'>{removing}</code> from the allowlist? Devices that lose TCP access will
             disconnect.
           </>
         }
-        confirmLabel='Remove access'
-        pendingLabel='Removing…'
+        confirmLabel={t('Remove access')}
+        pendingLabel={t('Removing…')}
         pending={pending && removing !== null}
         open={removing !== null}
         error={mutationError}

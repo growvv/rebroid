@@ -1,7 +1,11 @@
+'use client'
+
 import { useRef, useState, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 
 export function WorkflowEditorTitle({ title, onRename }: { title: ReactNode; onRename?: (name: string) => void }) {
+  const t = useT()
   const [draft, setDraft] = useState<string | null>(null)
   const restoreFocus = useRef(false)
   const editing = draft !== null && Boolean(onRename)
@@ -21,7 +25,7 @@ export function WorkflowEditorTitle({ title, onRename }: { title: ReactNode; onR
           ref={input => {
             if (input && document.activeElement !== input) input.focus({ preventScroll: true })
           }}
-          aria-label='Workflow name'
+          aria-label={t('Workflow name')}
           className={cn('w-full min-w-0 bg-transparent p-0', focusClassName)}
           value={draft ?? ''}
           onChange={event => setDraft(event.target.value)}
@@ -40,7 +44,7 @@ export function WorkflowEditorTitle({ title, onRename }: { title: ReactNode; onR
             button.focus({ preventScroll: true })
           }}
           type='button'
-          title='Rename workflow'
+          title={t('Rename workflow')}
           className={cn('cursor-text text-start max-sm:max-w-full max-sm:truncate', focusClassName)}
           onClick={() => setDraft(title)}
         >

@@ -1,3 +1,5 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { IconArrowUpRight } from '@tabler/icons-react'
 import { Notice } from '@/components/ui/notice'
@@ -5,6 +7,7 @@ import { Section } from '@/components/ui/section'
 import { Skeleton } from '@/components/ui/skeleton'
 import { activeWorkflowRunsHref } from '@/shared/model/active-workflow-runs-href'
 import { appsInProgressHref, appsNeedingAttentionHref } from '@/shared/model/applications/app-gallery-status'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DateTimeValue } from '@/shared/ui/date-time-value'
 import { ResourceLink } from '@/shared/ui/resource-link'
 import type { PlatformOperationItem, PlatformOperationsSnapshot } from '@/shared/contracts/platform-operations'
@@ -102,10 +105,11 @@ export const PlatformOperationsContent = ({
   error?: boolean
   requestId?: string
 }) => {
+  const t = useT()
   return (
     <Section
       surface='plain'
-      title='Operations'
+      title={t('Operations')}
       contentClassName='gap-4'
       actions={
         <div className='flex flex-wrap justify-end gap-x-4 gap-y-2 text-sm'>
@@ -113,7 +117,7 @@ export const PlatformOperationsContent = ({
             href='/apps'
             className='inline-flex items-center gap-1 whitespace-nowrap font-medium'
           >
-            All apps{' '}
+            {t('All apps')}{' '}
             <IconArrowUpRight
               className='size-4'
               aria-hidden='true'
@@ -124,7 +128,7 @@ export const PlatformOperationsContent = ({
               href='/automations'
               className='inline-flex items-center gap-1 whitespace-nowrap font-medium'
             >
-              All workflows{' '}
+              {t('All workflows')}{' '}
               <IconArrowUpRight
                 className='size-4'
                 aria-hidden='true'
@@ -145,7 +149,11 @@ export const PlatformOperationsContent = ({
               : 'App health and workflow activity could not be loaded. Refresh Overview to try again.'
           }
         >
-          {requestId ? <p className='text-xs [overflow-wrap:anywhere]'>Reference: {requestId}</p> : null}
+          {requestId ? (
+            <p className='text-xs [overflow-wrap:anywhere]'>
+              {t('Reference:')} {requestId}
+            </p>
+          ) : null}
         </Notice>
       ) : null}
       {snapshot || !error ? (
@@ -158,14 +166,14 @@ export const PlatformOperationsContent = ({
             }
           >
             <OperationsGroup
-              title='Apps needing attention'
+              title={t('Apps needing attention')}
               total={snapshot?.failedCount}
               href={appsNeedingAttentionHref}
               linkLabel='View affected apps'
               attention
             />
             <OperationsGroup
-              title='App operations'
+              title={t('App operations')}
               total={snapshot?.pendingCount}
               empty='No app operations in progress.'
               href={appsInProgressHref}
@@ -173,7 +181,7 @@ export const PlatformOperationsContent = ({
             />
             {snapshot?.activeRunCount !== null ? (
               <OperationsGroup
-                title='Active workflow runs'
+                title={t('Active workflow runs')}
                 total={snapshot?.activeRunCount ?? undefined}
                 empty='No active workflow runs.'
                 href={activeWorkflowRunsHref}
@@ -184,7 +192,7 @@ export const PlatformOperationsContent = ({
           </div>
           {snapshot?.collectedAt ? (
             <p className='flex flex-wrap items-center gap-x-1 text-xs text-foreground-muted'>
-              Snapshot taken{' '}
+              {t('Snapshot taken')}{' '}
               <DateTimeValue
                 value={snapshot.collectedAt}
                 compact

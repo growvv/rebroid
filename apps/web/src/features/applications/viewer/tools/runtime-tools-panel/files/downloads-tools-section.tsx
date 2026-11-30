@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { FileDropZone } from '@/components/ui/file-drop-zone'
 import { Input } from '@/components/ui/input'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { resolveRuntimeFileAccess } from '@/shared/permissions/runtime-files'
 import { StateView } from '@/shared/ui/state-view'
 import { RuntimeFileDialogs } from './runtime-file-dialogs'
@@ -20,6 +21,7 @@ import type { PermissionMap } from '@/shared/permissions/permissions'
 type FileActionFocus = { folder: string; path?: string }
 
 export const DownloadsToolsSection = ({ app, permissions }: { app: AppDefinition; permissions: PermissionMap }) => {
+  const t = useT()
   const { canTransferFiles, canManageFiles } = resolveRuntimeFileAccess(permissions)
   if (!canTransferFiles) return null
   if (app.status !== 'running')
@@ -27,8 +29,8 @@ export const DownloadsToolsSection = ({ app, permissions }: { app: AppDefinition
       <StateView
         scope='grid'
         kind='unavailable'
-        title='Runtime files are unavailable'
-        description='Start the application to browse its runtime data volume.'
+        title={t('Runtime files are unavailable')}
+        description={t('Start the application to browse its runtime data volume.')}
       />
     )
   const scope = JSON.stringify([app.id, app.containerId, app.lastStartedAt, app.profileMode, app.profileName])
@@ -43,6 +45,7 @@ export const DownloadsToolsSection = ({ app, permissions }: { app: AppDefinition
 }
 
 const RuntimeFiles = ({ appId, scope, canManageFiles }: { appId: string; scope: string; canManageFiles: boolean }) => {
+  const t = useT()
   const fileInputRef = useRef<HTMLInputElement>(null)
   const fileTriggerRef = useRef<HTMLButtonElement>(null)
   const currentFolderRef = useRef<HTMLSpanElement>(null)
@@ -230,8 +233,8 @@ const RuntimeFiles = ({ appId, scope, canManageFiles }: { appId: string; scope: 
           finalFocus={fileTriggerRef}
         >
           <SheetHeader className='sr-only'>
-            <SheetTitle>File details</SheetTitle>
-            <SheetDescription>Preview and actions for the selected file.</SheetDescription>
+            <SheetTitle>{t('File details')}</SheetTitle>
+            <SheetDescription>{t('Preview and actions for the selected file.')}</SheetDescription>
           </SheetHeader>
           {browser.selectedFile ? (
             <RuntimeFileInspector

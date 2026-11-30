@@ -5,6 +5,7 @@ import { IconGauge, IconInfoCircle, IconShieldCheck, IconUser, IconUsers } from 
 import { DraftFieldLabel } from '@/components/ui/modified-indicator'
 import { Section } from '@/components/ui/section'
 import { TabsRoot, TabsList, TabsTrigger, TabsPanel } from '@/components/ui/tabs'
+import { useT } from '@/shared/model/i18n/locale-context'
 
 export const AccessEditorLayout = ({
   identity,
@@ -21,6 +22,7 @@ export const AccessEditorLayout = ({
   quotasDescription?: string
   loading?: boolean
 }) => {
+  const t = useT()
   const [tab, setTab] = useState('account')
   const IdentityIcon = access ? IconUser : IconInfoCircle
   return (
@@ -44,20 +46,20 @@ export const AccessEditorLayout = ({
             value='groups'
             icon={<IconUsers className='size-3.5' />}
           >
-            Groups
+            {t('Groups')}
           </TabsTrigger>
         ) : null}
         <TabsTrigger
           value='permissions'
           icon={<IconShieldCheck className='size-3.5' />}
         >
-          Permissions
+          {t('Permissions')}
         </TabsTrigger>
         <TabsTrigger
           value='quotas'
           icon={<IconGauge className='size-3.5' />}
         >
-          Quotas
+          {t('Quotas')}
         </TabsTrigger>
       </TabsList>
       <TabsPanel value='account'>
@@ -66,9 +68,11 @@ export const AccessEditorLayout = ({
       {access ? (
         <TabsPanel value='groups'>
           <Section
-            title={<DraftFieldLabel field='groupIds'>Group membership</DraftFieldLabel>}
-            aria-label='Group membership'
-            description='Later groups take precedence when permissions or quotas conflict. The Administrators group always grants full access.'
+            title={<DraftFieldLabel field='groupIds'>{t('Group membership')}</DraftFieldLabel>}
+            aria-label={t('Group membership')}
+            description={t(
+              'Later groups take precedence when permissions or quotas conflict. The Administrators group always grants full access.'
+            )}
             surface='plain'
           >
             {access}
@@ -77,7 +81,7 @@ export const AccessEditorLayout = ({
       ) : null}
       <TabsPanel value='permissions'>
         <Section
-          aria-label='Permissions'
+          aria-label={t('Permissions')}
           description={
             access
               ? 'Review effective access and its source. Use an override only when this user needs an exception.'
@@ -90,7 +94,7 @@ export const AccessEditorLayout = ({
       </TabsPanel>
       <TabsPanel value='quotas'>
         <Section
-          aria-label='Quotas'
+          aria-label={t('Quotas')}
           description={quotasDescription}
           surface='plain'
         >
@@ -102,7 +106,7 @@ export const AccessEditorLayout = ({
           className='sr-only'
           role='status'
         >
-          Loading settings
+          {t('Loading settings')}
         </span>
       ) : null}
     </TabsRoot>

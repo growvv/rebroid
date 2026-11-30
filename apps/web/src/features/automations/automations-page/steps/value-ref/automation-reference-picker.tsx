@@ -2,6 +2,7 @@
 
 import { FormField } from '@/components/ui/form-field'
 import { SingleSelectCombobox } from '@/components/ui/single-select-combobox'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { AutomationLiteralValueEditor } from '../editors/automation-literal-value-editor'
 import {
   buildReferenceOptions,
@@ -25,6 +26,7 @@ export function AutomationReferencePicker({
   stepOptions: AutomationStepReferenceOption[]
   onChange: (value: AutomationValueRef) => void
 }) {
+  const t = useT()
   const references = buildReferenceOptions(stepOptions)
   const selectedId = value.source === 'literal' ? 'literal' : referenceOptionId(value)
   const options = [
@@ -53,7 +55,7 @@ export function AutomationReferencePicker({
         <SingleSelectCombobox
           options={options}
           value={selectedId}
-          placeholder='Find a value or output'
+          placeholder={t('Find a value or output')}
           onValueChange={nextId => {
             if (nextId === 'literal') {
               if (value.source !== 'literal') onChange({ source: 'literal', value: '' })
@@ -66,7 +68,7 @@ export function AutomationReferencePicker({
       {value.source === 'literal' ? (
         <AutomationLiteralValueEditor
           id={`${id}-literal`}
-          label='Entered value'
+          label={t('Entered value')}
           value={value.value}
           onChange={literal => onChange({ source: 'literal', value: literal })}
         />

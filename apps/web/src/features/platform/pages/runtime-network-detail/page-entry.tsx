@@ -1,4 +1,5 @@
 import { readOrchestratorPage } from '@/server/orchestrator/orchestrator-page-read'
+import { getServerT } from '@/shared/model/i18n/server'
 import { PageHeader } from '@/shared/ui/page/page-header'
 import { PageContent, StandardPage } from '@/shared/ui/page/page-layout'
 import { RuntimeNetworkDetail } from '../../details/runtime-network-detail'
@@ -6,6 +7,7 @@ import { RuntimeDetailUnavailable } from '../runtime-detail-unavailable'
 import { loadRuntimeNetworkDetailPageData } from './page-data.server'
 
 export async function RuntimeNetworkDetailPageEntry({ params }: { params: Promise<{ id: string }> }) {
+  const t = await getServerT()
   const { id } = await params
 
   const result = await readOrchestratorPage(() => loadRuntimeNetworkDetailPageData(id), { allowMissing: true })
@@ -24,8 +26,8 @@ export async function RuntimeNetworkDetailPageEntry({ params }: { params: Promis
       <PageHeader
         section={{ label: 'Docker' }}
         trail={[{ label: 'Networks', href: '/runtime/networks' }]}
-        title='Network'
-        description='Network details could not be loaded.'
+        title={t('Network')}
+        description={t('Network details could not be loaded.')}
       />
       <PageContent>
         <RuntimeDetailUnavailable

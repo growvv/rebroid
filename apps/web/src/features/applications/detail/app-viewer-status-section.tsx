@@ -1,9 +1,12 @@
+'use client'
+
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Notice } from '@/components/ui/notice'
 import { ImagePullProgress } from '@/features/applications/viewer/components/image-pull-progress'
 import { isAppInProgress } from '@/shared/model/applications/app-gallery-status'
 import { getAppStatusLabel } from '@/shared/model/applications/app-status-label'
+import { useT } from '@/shared/model/i18n/locale-context'
 import type { AppDefinition } from '@/features/applications/domain/app-definition'
 
 export const AppViewerStatusSection = ({
@@ -15,6 +18,7 @@ export const AppViewerStatusSection = ({
   canDiagnose?: boolean
   showErrorDetails?: boolean
 }) => {
+  const t = useT()
   const isError = app.status === 'error'
   const statusLabel = getAppStatusLabel(app.status, app.lifecycleStage)
   const title = app.statusDetail?.title ?? (isError ? 'App needs attention' : statusLabel)
@@ -39,7 +43,7 @@ export const AppViewerStatusSection = ({
                 variant='outline'
                 size='sm'
               >
-                <Link href={`/apps/${encodeURIComponent(app.id)}?view=diagnostics`}>Inspect failure</Link>
+                <Link href={`/apps/${encodeURIComponent(app.id)}?view=diagnostics`}>{t('Inspect failure')}</Link>
               </Button>
             ) : undefined
           }
@@ -53,7 +57,7 @@ export const AppViewerStatusSection = ({
           {hint ? <p className='text-sm'>{hint}</p> : null}
           {showErrorDetails && app.applicationError ? (
             <p className='text-xs text-foreground-muted'>
-              Reference: {app.applicationError.code} · {app.applicationError.phase}
+              {t('Reference:')} {app.applicationError.code} · {app.applicationError.phase}
             </p>
           ) : null}
         </Notice>
@@ -61,8 +65,8 @@ export const AppViewerStatusSection = ({
       {app.recreateContainerOnNextStart ? (
         <Notice
           tone='warning'
-          title='Runtime update pending'
-          description='The container will be recreated with these changes on its next start.'
+          title={t('Runtime update pending')}
+          description={t('The container will be recreated with these changes on its next start.')}
         />
       ) : null}
     </div>

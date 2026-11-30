@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { useDialogPayload } from '@/hooks/use-dialog-payload'
 import { formatBytes } from '@/lib/format-bytes'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DetailFields } from '@/shared/ui/detail-fields'
 import { availableBlockScopes, entryLabel, scopeLabels } from '../model/library-grid'
 import type { ApkLibraryAction, ApkLibraryEntry } from '@/shared/contracts/apk-library'
@@ -41,6 +42,7 @@ export const ApkLibraryInspector = ({
   canDelete: boolean
   onAction: (action: ApkLibraryAction, entries: ApkLibraryEntry[]) => void
 }) => {
+  const t = useT()
   const { payload, onOpenChangeComplete } = useDialogPayload(entry)
   const displayed = payload ?? entry
   const showBlock = canBlock && displayed && availableBlockScopes([displayed], 'block').length > 0
@@ -71,7 +73,7 @@ export const ApkLibraryInspector = ({
             </SheetHeader>
             <div className='scrollbar-thin grid content-start gap-5 overflow-y-auto transform-gpu overscroll-contain px-5 pb-5 sm:px-6'>
               <DetailFields
-                title='File details'
+                title={t('File details')}
                 fields={[
                   ...(displayed.sizeBytes !== null
                     ? [
@@ -105,7 +107,7 @@ export const ApkLibraryInspector = ({
               />
               {displayed.googlePlayServices || displayed.inspectionEvidence.length ? (
                 <DetailFields
-                  title='APK inspection'
+                  title={t('APK inspection')}
                   fields={[
                     {
                       label: 'Google Play services',
@@ -128,7 +130,7 @@ export const ApkLibraryInspector = ({
               ) : null}
               {displayed.rules.length ? (
                 <DetailFields
-                  title='Active blocks'
+                  title={t('Active blocks')}
                   fields={displayed.rules.map(rule => ({
                     label: scopeLabels[rule.scope],
                     value: (
@@ -154,7 +156,7 @@ export const ApkLibraryInspector = ({
                     variant='danger-ghost'
                     onClick={() => onAction('block', [displayed])}
                   >
-                    Block APK
+                    {t('Block APK')}
                   </Button>
                 ) : null}
                 {showUnblock ? (
@@ -162,7 +164,7 @@ export const ApkLibraryInspector = ({
                     variant='ghost'
                     onClick={() => onAction('unblock', [displayed])}
                   >
-                    Unblock APK
+                    {t('Unblock APK')}
                   </Button>
                 ) : null}
                 {showDelete ? (
@@ -171,7 +173,7 @@ export const ApkLibraryInspector = ({
                     disabled={displayed.apps.length > 0}
                     onClick={() => onAction('delete', [displayed])}
                   >
-                    Delete file
+                    {t('Delete file')}
                   </Button>
                 ) : null}
               </div>

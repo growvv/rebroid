@@ -9,6 +9,7 @@ import { formatBytes } from '@/lib/format-bytes'
 import { getBff, sendBff } from '@/lib/http/bff'
 import { afterClosingBackEntry } from '@/lib/navigation/back-layers'
 import { isApplicationId } from '@/shared/model/application-id'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { PlatformPageRefreshButton } from '@/shared/ui/actions/platform-page-refresh-button'
 import { DataGrid } from '@/shared/ui/data-grid/data-grid'
 import { DataGridEmptyState } from '@/shared/ui/data-grid/data-grid-empty-state'
@@ -53,6 +54,7 @@ export const ApkLibraryPageClient = ({
   initialData: ApkLibraryData
   loading?: boolean
 }) => {
+  const t = useT()
   const params = useSearchParams()
   const query = params.get('q') ?? ''
   const status = readLibraryFilter(params.get('status'), statusFilters, 'all')
@@ -194,7 +196,7 @@ export const ApkLibraryPageClient = ({
           onSearch={value => updateFilters({ q: value.trim() })}
           refresh={
             <PlatformPageRefreshButton
-              label='Refresh APK library'
+              label={t('Refresh APK library')}
               disabled={loading || working}
               isRefreshing={refreshing}
               refreshResult={{ version: data, succeeded: !readError }}
@@ -204,13 +206,13 @@ export const ApkLibraryPageClient = ({
           filters={
             <>
               <ApkLibraryFilter
-                label='Status'
+                label={t('Status')}
                 value={status}
                 options={statusFilters}
                 onChange={value => updateFilters({ status: value })}
               />
               <ApkLibraryFilter
-                label='Usage'
+                label={t('Usage')}
                 value={usage}
                 options={usageFilters}
                 onChange={value => updateFilters({ usage: value })}
@@ -297,8 +299,8 @@ export const ApkLibraryPageClient = ({
               <DataGridEmptyState
                 artwork='package'
                 artworkSize='page'
-                title='No APKs'
-                description='Uploaded APKs appear here after inspection.'
+                title={t('No APKs')}
+                description={t('Uploaded APKs appear here after inspection.')}
               />
             }
           />

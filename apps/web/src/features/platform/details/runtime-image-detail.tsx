@@ -19,6 +19,7 @@ import { toast } from '@/hooks/use-toast'
 import { getDisplayErrorMessage } from '@/lib/error-utils'
 import { removePlatformImageAction } from '@/server/orchestrator/platform/image-actions'
 import { unwrapActionResult } from '@/shared/actions/action-result'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { imageDisplayName } from '@/shared/model/runtime-image/image-display-name'
 import { DetailFields } from '@/shared/ui/detail-fields'
 import { JsonViewer } from '@/shared/ui/json-viewer'
@@ -42,33 +43,37 @@ const RuntimeImageActions = ({
   isPulling?: boolean
   isRemoving?: boolean
   pullStatus?: string
-}) => (
-  <>
-    <MutationButton
-      type='button'
-      variant='secondary'
-      disabled={!onPull || isRemoving}
-      pending={isPulling}
-      pendingLabel={pullStatus}
-      animate
-      onClick={onPull}
-    >
-      <IconDownload className='size-4' />
-      Pull again
-    </MutationButton>
-    <Button
-      type='button'
-      variant='danger'
-      disabled={!onRemove || isRemoving || isPulling}
-      onClick={onRemove}
-    >
-      <IconTrash className='size-4' />
-      Remove
-    </Button>
-  </>
-)
+}) => {
+  const t = useT()
+  return (
+    <>
+      <MutationButton
+        type='button'
+        variant='secondary'
+        disabled={!onPull || isRemoving}
+        pending={isPulling}
+        pendingLabel={pullStatus}
+        animate
+        onClick={onPull}
+      >
+        <IconDownload className='size-4' />
+        {t('Pull again')}
+      </MutationButton>
+      <Button
+        type='button'
+        variant='danger'
+        disabled={!onRemove || isRemoving || isPulling}
+        onClick={onRemove}
+      >
+        <IconTrash className='size-4' />
+        {t('Remove')}
+      </Button>
+    </>
+  )
+}
 
 export const RuntimeImageDetail = ({ details }: { details: PlatformImageDetails }) => {
+  const t = useT()
   const router = useRouter()
   const [removeDialogOpen, setRemoveDialogOpen] = useState(false)
   const [isRemoving, setIsRemoving] = useState(false)
@@ -133,10 +138,12 @@ export const RuntimeImageDetail = ({ details }: { details: PlatformImageDetails 
       <ConfirmMutationDialog
         open={removeDialogOpen}
         title={`Remove “${imageDisplayName(image)}”?`}
-        description='Permanently remove this image from Docker. Images used by containers may require additional cleanup.'
-        confirmLabel='Remove image'
+        description={t(
+          'Permanently remove this image from Docker. Images used by containers may require additional cleanup.'
+        )}
+        confirmLabel={t('Remove image')}
         pending={isRemoving}
-        pendingLabel='Removing…'
+        pendingLabel={t('Removing…')}
         onConfirm={() => void removeImage()}
         onOpenChange={setRemoveDialogOpen}
       />
@@ -157,6 +164,7 @@ export const RuntimeImagePageContent = ({
   feedback?: ReactNode
   loading?: boolean
 }) => {
+  const t = useT()
   const image = details?.image
   return (
     <>
@@ -173,13 +181,13 @@ export const RuntimeImagePageContent = ({
       <PageContent>
         {feedback}
         <PlatformResourceSection
-          title='Overview'
+          title={t('Overview')}
           surface='plain'
           contentClassName='gap-5'
         >
           <DetailFields
             loading={loading}
-            title='Image'
+            title={t('Image')}
             fields={[
               { label: 'Image ID', value: image?.id, copyValue: image?.id, code: true, fullWidth: true },
               {
@@ -204,7 +212,7 @@ export const RuntimeImagePageContent = ({
 
         <PlatformResourceSection
           surface='plain'
-          title='Related containers'
+          title={t('Related containers')}
           contentClassName='gap-4'
           headingSpacing='compact'
         >
@@ -219,7 +227,7 @@ export const RuntimeImagePageContent = ({
             <StateView
               kind='empty'
               artwork='inventory'
-              title='No local containers reference this image.'
+              title={t('No local containers reference this image.')}
             />
           </Visible>
         </PlatformResourceSection>
@@ -229,7 +237,7 @@ export const RuntimeImagePageContent = ({
           loading={loading}
         />
         <JsonViewer
-          title='Raw inspect'
+          title={t('Raw inspect')}
           value={details?.inspect}
           loading={loading}
         />

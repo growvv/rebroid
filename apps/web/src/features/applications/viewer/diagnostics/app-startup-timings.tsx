@@ -8,6 +8,7 @@ import { editorSectionClassName } from '@/components/ui/surface'
 import { usePollingQuery } from '@/hooks/use-polling-query'
 import { formatDateLocale } from '@/lib/format'
 import { getApplicationLogsAction } from '@/server/orchestrator/applications/actions/runtime/log-actions'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DetailFields } from '@/shared/ui/detail-fields'
 import { StateView } from '@/shared/ui/state-view'
 import { readStartupTimings, startupElapsed } from './startup-timings'
@@ -25,6 +26,7 @@ export const AppStartupTimings = ({
   firstFrameAt?: number
   viewerStartup?: ViewerStartupDurations
 }) => {
+  const t = useT()
   const { data, error, isLoading, isValidating, mutate } = usePollingQuery<ApplicationLog>(
     ['applications', app.id, 'logs', 'orchestrator'],
     () => getApplicationLogsAction(app.id, 'orchestrator', 500),
@@ -50,10 +52,10 @@ export const AppStartupTimings = ({
           variant='ghost'
           size='sm'
           pending={isValidating}
-          pendingLabel='Refreshing…'
+          pendingLabel={t('Refreshing…')}
           onClick={() => void mutate()}
         >
-          Refresh timings
+          {t('Refresh timings')}
         </MutationButton>
       }
     />
@@ -75,6 +77,7 @@ export const AppStartupTimingsSection = ({
   error?: boolean
   action?: React.ReactNode
 }) => {
+  const t = useT()
   const baseline = timings?.baseline ?? null
   const fields = (timings?.milestones ?? []).map(({ label, at }) => {
     const date = new Date(at)
@@ -105,19 +108,21 @@ export const AppStartupTimingsSection = ({
       : []
   return (
     <Section
-      title='Startup timings'
+      title={t('Startup timings')}
       surface='plain'
       headingSpacing='compact'
       className={editorSectionClassName}
       contentClassName='gap-3'
       actions={action}
-      description='Elapsed times start at container creation or start. The first frame includes any wait before opening the viewer.'
+      description={t(
+        'Elapsed times start at container creation or start. The first frame includes any wait before opening the viewer.'
+      )}
     >
       {error ? (
         <Notice
           tone='warning'
-          title='Startup timings unavailable'
-          description='Refresh to try reading lifecycle events again.'
+          title={t('Startup timings unavailable')}
+          description={t('Refresh to try reading lifecycle events again.')}
         />
       ) : null}
       {loading || fields.length > 0 ? (
@@ -131,8 +136,8 @@ export const AppStartupTimingsSection = ({
         <StateView
           kind='empty'
           artwork='activity'
-          title='No startup events recorded'
-          description='No milestones are available for this startup.'
+          title={t('No startup events recorded')}
+          description={t('No milestones are available for this startup.')}
         />
       ) : null}
     </Section>

@@ -5,6 +5,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Notice } from '@/components/ui/notice'
 import { Section } from '@/components/ui/section'
 import { getBff } from '@/lib/http/bff'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { PlatformPageRefreshButton, type RefreshResult } from '@/shared/ui/actions/platform-page-refresh-button'
 import { AutomationRunStatusBadge } from '@/shared/ui/automation/automation-run-status-badge'
 import { DataGrid } from '@/shared/ui/data-grid/data-grid'
@@ -116,6 +117,7 @@ export function AppWorkflowRunHistory({
   href: (id: string) => string
   onOpen: (id: string) => void
 }) {
+  const t = useT()
   const [searchDraft, setSearchDraft] = useState('')
   const [search, setSearch] = useState('')
   const [page, setPage] = useState(0)
@@ -151,7 +153,7 @@ export function AppWorkflowRunHistory({
 
   return (
     <Section
-      title='Run history'
+      title={t('Run history')}
       surface='plain'
       actions={launch}
     >
@@ -179,7 +181,7 @@ export function AppWorkflowRunHistory({
           error && query.data ? (
             <Notice
               tone='warning'
-              title='Could not refresh workflow runs'
+              title={t('Could not refresh workflow runs')}
             />
           ) : undefined
         }
@@ -198,14 +200,14 @@ export function AppWorkflowRunHistory({
               <StateView
                 scope='grid'
                 kind='error'
-                title='Could not load workflow runs'
+                title={t('Could not load workflow runs')}
                 description={error.message}
               />
             ) : (
               <DataGridEmptyState
                 artwork='workflow'
-                title='No workflow runs yet'
-                description='Run a workflow on this app to see it here.'
+                title={t('No workflow runs yet')}
+                description={t('Run a workflow on this app to see it here.')}
               />
             )
           }

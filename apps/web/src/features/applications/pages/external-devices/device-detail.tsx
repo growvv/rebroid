@@ -22,6 +22,8 @@ import {
   externalDeviceViewerHref,
   externalDeviceViews
 } from '@/shared/model/applications/external-device-links'
+import { useT } from '@/shared/model/i18n/locale-context'
+import { getServerT } from '@/shared/model/i18n/server'
 import { hasPermission } from '@/shared/permissions/permissions'
 import { DateTimeValue } from '@/shared/ui/date-time-value'
 import { DetailFields } from '@/shared/ui/detail-fields'
@@ -50,10 +52,11 @@ const icons = {
 }
 
 function DeviceDetails({ device }: { device?: ExternalDevice }) {
+  const t = useT()
   return (
     <Section
       surface='panel'
-      title='Device details'
+      title={t('Device details')}
     >
       <DetailFields
         loading={!device}
@@ -94,6 +97,7 @@ function DeviceDetailShell({
   actions?: ReactNode
   loading?: boolean
 }) {
+  const t = useT()
   return (
     <StandardPage>
       <PageHeader
@@ -104,7 +108,7 @@ function DeviceDetailShell({
       />
       <PageContent>
         <ResourceNavigation
-          label='Device sections'
+          label={t('Device sections')}
           items={views.map(item => {
             const Icon = icons[item]
             return {
@@ -131,6 +135,7 @@ const loadingPanelTitles = {
 } as const
 
 export function ExternalDeviceDetailLoading({ search }: { search?: AuditSearchParams } = {}) {
+  const t = useT()
   const requested = Array.isArray(search?.view) ? search.view[0] : search?.view
   const view =
     requested && Object.hasOwn(externalDeviceViews, requested) ? (requested as ExternalDeviceView) : undefined
@@ -138,7 +143,7 @@ export function ExternalDeviceDetailLoading({ search }: { search?: AuditSearchPa
   if (view && !views.includes(view)) views.push(view)
   return (
     <DeviceDetailShell
-      title='External device'
+      title={t('External device')}
       views={views}
       view={view}
       loading
@@ -173,6 +178,7 @@ export async function ExternalDeviceDetail({
     }
   ) => ReactNode
 }) {
+  const t = await getServerT()
   if (!z.uuid().safeParse(id).success) notFound()
   const user = await getCurrentUserContext()
   const manifestPromise = loadFeatureFlags()
@@ -208,17 +214,17 @@ export async function ExternalDeviceDetail({
   const connectionHref = externalDeviceHref(id, 'connection')
   const requiresConnection = (
     <Notice
-      title='Verified connection required'
+      title={t('Verified connection required')}
       actions={
         <Button
           asChild
           variant='outline'
         >
-          <Link href={connectionHref}>Open Connection</Link>
+          <Link href={connectionHref}>{t('Open Connection')}</Link>
         </Button>
       }
     >
-      Connect and verify this device to use this tool.
+      {t('Connect and verify this device to use this tool.')}
     </Notice>
   )
 
@@ -274,7 +280,7 @@ export async function ExternalDeviceDetail({
               workflows={workflows}
             />
           ) : (
-            <Notice>Create a saved workflow to run it on this device.</Notice>
+            <Notice>{t('Create a saved workflow to run it on this device.')}</Notice>
           )
         ) : (
           requiresConnection
@@ -323,7 +329,7 @@ export async function ExternalDeviceDetail({
     >
       {canUse || canEnroll || user.isPlatformAdmin ? <RememberExternalDevice id={id} /> : null}
       {requested && requested !== view ? (
-        <Notice>This view is unavailable for this device. Showing Overview.</Notice>
+        <Notice>{t('This view is unavailable for this device. Showing Overview.')}</Notice>
       ) : null}
       {content}
     </DeviceDetailShell>

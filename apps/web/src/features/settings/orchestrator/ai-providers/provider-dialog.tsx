@@ -1,3 +1,5 @@
+'use client'
+
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -13,6 +15,7 @@ import { MutationButton } from '@/components/ui/mutation-button'
 import { Notice } from '@/components/ui/notice'
 import { Switch } from '@/components/ui/switch'
 import { useDialogPayload } from '@/hooks/use-dialog-payload'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { ProviderConnectionFields } from './provider-connection-fields'
 import { createProviderDraft, openAiStarterModel, type ProviderFormState } from './provider-form-model'
 
@@ -33,6 +36,7 @@ export const ProviderDialog = ({
   onClose: () => void
   onSave: () => void
 }) => {
+  const t = useT()
   const { payload: provider, onOpenChangeComplete } = useDialogPayload(currentProvider)
   const openAi = provider?.kind === 'openai'
 
@@ -49,8 +53,8 @@ export const ProviderDialog = ({
         className='max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-lg'
       >
         <DialogHeader>
-          <DialogTitle>Add AI provider</DialogTitle>
-          <DialogDescription>Connect a provider to draft workflows and use AI in automations.</DialogDescription>
+          <DialogTitle>{t('Add AI provider')}</DialogTitle>
+          <DialogDescription>{t('Connect a provider to draft workflows and use AI in automations.')}</DialogDescription>
         </DialogHeader>
         <form
           className='grid min-w-0 gap-5'
@@ -73,8 +77,10 @@ export const ProviderDialog = ({
               {openAi ? (
                 <FormField
                   controlId='provider-create-starter-model'
-                  label='Add GPT-5.6 Luna'
-                  description='Use Luna for workflow drafts. Turn this off to choose a different model after connecting.'
+                  label={t('Add GPT-5.6 Luna')}
+                  description={t(
+                    'Use Luna for workflow drafts. Turn this off to choose a different model after connecting.'
+                  )}
                   layout='horizontal'
                 >
                   <Switch
@@ -83,14 +89,14 @@ export const ProviderDialog = ({
                   />
                 </FormField>
               ) : (
-                <p className='text-sm text-foreground-muted'>Choose a model after connecting to your server.</p>
+                <p className='text-sm text-foreground-muted'>{t('Choose a model after connecting to your server.')}</p>
               )}
             </fieldset>
           ) : null}
           {error ? (
             <Notice
               tone='danger'
-              title='Could not connect provider'
+              title={t('Could not connect provider')}
               description={error}
             />
           ) : null}
@@ -101,13 +107,13 @@ export const ProviderDialog = ({
                 variant='secondary'
                 disabled={isSaving}
               >
-                Cancel
+                {t('Cancel')}
               </Button>
             </DialogClose>
             <MutationButton
               type='submit'
               pending={isSaving}
-              pendingLabel='Connecting…'
+              pendingLabel={t('Connecting…')}
               disabled={!provider?.id.trim() || !provider.baseUrl.trim() || (openAi && !provider.apiKey?.trim())}
             >
               {openAi ? 'Connect OpenAI' : 'Connect provider'}

@@ -10,6 +10,7 @@ import { toast } from '@/hooks/use-toast'
 import { getDisplayErrorMessage } from '@/lib/error-utils'
 import { updateCurrentProfileAction } from '@/server/users/actions/update-current-profile-action'
 import { unwrapActionResult } from '@/shared/actions/action-result'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { UnsavedChangesGuard } from '@/shared/ui/unsaved-changes-dialog'
 import { UserAvatarInput } from '@/shared/ui/user-avatar/user-avatar-input'
 
@@ -24,6 +25,7 @@ export const ProfilePhotoSettings = ({
   onSaved: () => void
   loading?: boolean
 }) => {
+  const t = useT()
   const [savedAvatar, setSavedAvatar] = useState(avatar)
   const [draftAvatar, setDraftAvatar] = useState(avatar)
   const [preparing, setPreparing] = useState(false)
@@ -57,7 +59,7 @@ export const ProfilePhotoSettings = ({
     >
       <Section
         surface='plain'
-        title='Profile'
+        title={t('Profile')}
       >
         <UserAvatarInput
           field='avatarDataUrl'
@@ -74,18 +76,18 @@ export const ProfilePhotoSettings = ({
             disabled={!dirty || busy}
             onClick={() => setDraftAvatar(savedAvatar)}
           >
-            Discard changes
+            {t('Discard changes')}
           </Button>
           <MutationButton
             type='button'
             disabled={!dirty || loading || preparing}
             pending={saving}
             animate
-            pendingLabel='Saving…'
+            pendingLabel={t('Saving…')}
             success={saveFeedback.saved}
             onClick={() => void savePhoto()}
           >
-            Save photo
+            {t('Save photo')}
           </MutationButton>
         </div>
       </Section>

@@ -13,12 +13,14 @@ import {
   DialogTrigger
 } from '@/components/ui/dialog'
 import { Notice } from '@/components/ui/notice'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DateTimeValue } from '@/shared/ui/date-time-value'
 import { DetailFields } from '@/shared/ui/detail-fields'
 import { useScheduledTasksControllerContext } from './scheduled-tasks-context'
 import type { ScheduledTask } from '@/shared/contracts/scheduled-task'
 
 export const ScheduledTaskLastRun = ({ task }: { task: ScheduledTask }) => {
+  const t = useT()
   const { runningTaskId } = useScheduledTasksControllerContext()
   if (runningTaskId === task.id) {
     return (
@@ -31,11 +33,11 @@ export const ScheduledTaskLastRun = ({ task }: { task: ScheduledTask }) => {
           aria-hidden
           className='size-4 motion-safe:animate-spin'
         />
-        Running…
+        {t('Running…')}
       </span>
     )
   }
-  if (task.lastStatus === 'never_run') return <span className='text-foreground-muted'>Never run</span>
+  if (task.lastStatus === 'never_run') return <span className='text-foreground-muted'>{t('Never run')}</span>
   return (
     <div className='grid justify-items-start gap-1'>
       {task.lastStatus === 'failed' ? (
@@ -51,7 +53,7 @@ export const ScheduledTaskLastRun = ({ task }: { task: ScheduledTask }) => {
                 aria-hidden='true'
                 className='size-4'
               />
-              Failed
+              {t('Failed')}
               <IconChevronRight
                 aria-hidden='true'
                 className='size-3'
@@ -60,7 +62,7 @@ export const ScheduledTaskLastRun = ({ task }: { task: ScheduledTask }) => {
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Last run failed</DialogTitle>
+              <DialogTitle>{t('Last run failed')}</DialogTitle>
               <DialogDescription>{task.name}</DialogDescription>
             </DialogHeader>
             <DetailFields
@@ -68,13 +70,13 @@ export const ScheduledTaskLastRun = ({ task }: { task: ScheduledTask }) => {
             />
             <Notice
               tone='danger'
-              title='Failure details'
+              title={t('Failure details')}
               description={task.lastError ?? 'No error details were recorded.'}
               live='off'
             />
             <DialogFooter>
               <DialogClose asChild>
-                <Button variant='secondary'>Close</Button>
+                <Button variant='secondary'>{t('Close')}</Button>
               </DialogClose>
             </DialogFooter>
           </DialogContent>
@@ -85,7 +87,7 @@ export const ScheduledTaskLastRun = ({ task }: { task: ScheduledTask }) => {
             aria-hidden='true'
             className='size-4'
           />
-          Success
+          {t('Success')}
         </span>
       )}
       <DateTimeValue

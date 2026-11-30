@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { useDesktopViewport } from '@/hooks/use-desktop-viewport'
 import { usePollingQuery } from '@/hooks/use-polling-query'
 import { getBff } from '@/lib/http/bff'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { recentAppsUpdatedEvent } from '@/shared/model/recent-apps/recent-apps'
 import { sidebarCollapsedCookie } from '@/shared/model/settings/sidebar-preference'
 import { MobileNavigation } from './mobile-navigation'
@@ -28,6 +29,7 @@ export const ProtectedShell = ({
   initialSidebarCollapsed?: boolean
   pollNavigation?: boolean
 }) => {
+  const t = useT()
   const [sidebarCollapsed, setSidebarCollapsed] = useState(initialSidebarCollapsed)
   const [animateSidebar, setAnimateSidebar] = useState(false)
   const isDesktop = useDesktopViewport()
@@ -80,7 +82,7 @@ export const ProtectedShell = ({
         href='#main-content'
         className='sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-control focus:bg-surface-editor focus:px-4 focus:py-2 focus:text-primary focus:outline-2 focus:outline-ring'
       >
-        Skip to main content
+        {t('Skip to main content')}
       </a>
       {user.isPlatformAdmin ? (
         <PlatformHealthProvider polling={pollNavigation && isDesktop !== null}>{navigation}</PlatformHealthProvider>

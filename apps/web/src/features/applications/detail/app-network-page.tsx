@@ -6,6 +6,7 @@ import { AppManageNetworkPolicySettings } from '@/features/applications/manage/a
 import { mergeAppConfiguration } from '@/features/applications/manage/use-app-manage-draft'
 import { AppViewerHeading } from '@/features/applications/viewer/components/heading'
 import { useFeatureFlags } from '@/shared/model/features/feature-flags-context'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { hasPermission } from '@/shared/permissions/permissions'
 import { EditorPage } from '@/shared/ui/page/editor-page'
 import { AppResourceLayout } from './app-resource-layout'
@@ -13,6 +14,7 @@ import { AppResourceNavigation } from './app-resource-navigation'
 import { useApplicationViewerApp } from './application-viewer-context'
 
 export const AppNetworkPage = () => {
+  const t = useT()
   const { app, permissions, isForeignOwnedApp, canViewAuditActivity, setApp } = useApplicationViewerApp()
   const { isFeatureEnabled, isLoading, manifest } = useFeatureFlags()
   const firewallEnabled = isFeatureEnabled('feature.firewall')
@@ -23,7 +25,7 @@ export const AppNetworkPage = () => {
 
   let settings = (
     <Notice
-      title='Network access settings unavailable'
+      title={t('Network access settings unavailable')}
       description={unavailableDescription}
     />
   )
@@ -61,7 +63,9 @@ export const AppNetworkPage = () => {
         }
         status={
           isForeignOwnedApp ? (
-            <Badge variant='outline'>Owner: {app.ownerDisplayName ?? app.ownerUserId ?? 'Unknown'}</Badge>
+            <Badge variant='outline'>
+              {t('Owner:')} {app.ownerDisplayName ?? app.ownerUserId ?? 'Unknown'}
+            </Badge>
           ) : null
         }
       >

@@ -1,7 +1,10 @@
+'use client'
+
 import { FormField } from '@/components/ui/form-field'
 import { Input } from '@/components/ui/input'
 import { Section } from '@/components/ui/section'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { providerConnectionDefaults, type ProviderFormState } from './provider-form-model'
 
 export const ProviderConnectionFields = ({
@@ -15,6 +18,7 @@ export const ProviderConnectionFields = ({
   onChange: (patch: Partial<ProviderFormState>) => void
   onKindChange?: (kind: ProviderFormState['kind']) => void
 }) => {
+  const t = useT()
   const idPrefix = `provider-${mode}`
   const openAi = provider.kind === 'openai'
   const defaults = providerConnectionDefaults[provider.kind]
@@ -36,7 +40,7 @@ export const ProviderConnectionFields = ({
     <div className='grid gap-5'>
       <FormField
         controlId={`${idPrefix}-kind`}
-        label='Provider'
+        label={t('Provider')}
         field='kind'
         layout='vertical'
       >
@@ -51,15 +55,15 @@ export const ProviderConnectionFields = ({
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value='openai'>OpenAI</SelectItem>
-            <SelectItem value='ollama'>Ollama</SelectItem>
-            <SelectItem value='openai-compatible'>OpenAI-compatible server</SelectItem>
+            <SelectItem value='openai'>{t('OpenAI')}</SelectItem>
+            <SelectItem value='ollama'>{t('Ollama')}</SelectItem>
+            <SelectItem value='openai-compatible'>{t('OpenAI-compatible server')}</SelectItem>
           </SelectContent>
         </Select>
       </FormField>
       <FormField
         controlId={`${idPrefix}-api-key`}
-        label='API key'
+        label={t('API key')}
         field='apiKey'
         description={
           mode === 'edit' && provider.apiKey
@@ -81,7 +85,7 @@ export const ProviderConnectionFields = ({
       </FormField>
       <FormField
         controlId={`${idPrefix}-base-url`}
-        label='Base URL'
+        label={t('Base URL')}
         field='baseUrl'
         description={
           openAi ? undefined : 'Use an address reachable by the orchestrator. Compatible servers usually end in /v1.'
@@ -99,14 +103,14 @@ export const ProviderConnectionFields = ({
       </FormField>
       <Section
         surface='plain'
-        title='Advanced connection settings'
+        title={t('Advanced connection settings')}
         headingSpacing='compact'
         collapsible
       >
         <div className='grid gap-x-form-column gap-y-5 sm:grid-cols-2'>
           <FormField
             controlId={`${idPrefix}-label`}
-            label='Display name'
+            label={t('Display name')}
             field='label'
             layout='vertical'
           >
@@ -118,7 +122,7 @@ export const ProviderConnectionFields = ({
           </FormField>
           <FormField
             controlId={`${idPrefix}-id`}
-            label='Provider ID'
+            label={t('Provider ID')}
             description={mode === 'edit' ? 'Used by existing workflows.' : 'Stable identifier used by workflows.'}
             layout='vertical'
           >
@@ -134,7 +138,7 @@ export const ProviderConnectionFields = ({
             <>
               <FormField
                 controlId={`${idPrefix}-protocol`}
-                label='Transport protocol'
+                label={t('Transport protocol')}
                 field='protocol'
                 layout='vertical'
               >
@@ -149,14 +153,14 @@ export const ProviderConnectionFields = ({
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value='openai-chat-completions'>OpenAI Chat Completions</SelectItem>
-                    <SelectItem value='ollama-native-chat'>Ollama native chat</SelectItem>
+                    <SelectItem value='openai-chat-completions'>{t('OpenAI Chat Completions')}</SelectItem>
+                    <SelectItem value='ollama-native-chat'>{t('Ollama native chat')}</SelectItem>
                   </SelectContent>
                 </Select>
               </FormField>
               <FormField
                 controlId={`${idPrefix}-flavor`}
-                label='Server flavor'
+                label={t('Server flavor')}
                 field='serverFlavor'
                 layout='vertical'
               >
@@ -171,11 +175,11 @@ export const ProviderConnectionFields = ({
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value='auto'>Auto-detect</SelectItem>
-                    <SelectItem value='lemonade'>Lemonade</SelectItem>
+                    <SelectItem value='auto'>{t('Auto-detect')}</SelectItem>
+                    <SelectItem value='lemonade'>{t('Lemonade')}</SelectItem>
                     <SelectItem value='llama-cpp'>llama.cpp</SelectItem>
-                    <SelectItem value='ollama'>Ollama</SelectItem>
-                    <SelectItem value='openai'>OpenAI</SelectItem>
+                    <SelectItem value='ollama'>{t('Ollama')}</SelectItem>
+                    <SelectItem value='openai'>{t('OpenAI')}</SelectItem>
                   </SelectContent>
                 </Select>
               </FormField>

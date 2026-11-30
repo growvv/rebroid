@@ -6,9 +6,11 @@ import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { runtimeActionLabels } from '@/features/applications/viewer/actions/app-viewer-power-action/runtime/runtime-view-state'
 import { useRuntimePowerActionContext } from '@/features/applications/viewer/actions/app-viewer-power-action/runtime-power-action-context'
+import { useT } from '@/shared/model/i18n/locale-context'
 import motion from '@/components/ui/action-motion.module.css'
 
 export const RuntimePowerControls = () => {
+  const t = useT()
   const {
     app,
     canRunPrimary,
@@ -72,7 +74,7 @@ export const RuntimePowerControls = () => {
             size='icon-md'
             disabled={menuDisabled}
             className='aria-expanded:bg-control-border aria-expanded:hover:bg-control-border'
-            aria-label='Runtime actions'
+            aria-label={t('Runtime actions')}
           >
             <IconDots
               aria-hidden

@@ -4,6 +4,7 @@ import { useMemo } from 'react'
 import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from '@/components/ui/drawer'
 import { Notice } from '@/components/ui/notice'
 import { Surface } from '@/components/ui/surface'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { getActionUiStateFromInput, getDefaultActionInput } from '../../actions/action-registry'
 import { AutomationReplaceBlockMenu } from '../catalog/automation-replace-block-menu'
 import { AutomationStepBlockSettingsEditor } from '../editors/automation-step-block-settings-editor'
@@ -41,12 +42,13 @@ export function AutomationStepInspector({
   onChange: (step: AutomationStepForm) => void
   onClose: () => void
 }) {
+  const t = useT()
   const isDesktop = useMediaQuery('(min-width: 1280px)')
 
   return (
     <>
       <aside
-        aria-label='Step configuration'
+        aria-label={t('Step configuration')}
         className='hidden min-w-0 xl:block'
       >
         <Surface
@@ -66,8 +68,8 @@ export function AutomationStepInspector({
             />
           ) : (
             <div className='grid content-center gap-2 px-6 py-10 text-center text-sm text-foreground-muted'>
-              <span className='font-medium text-foreground'>Step configuration</span>
-              <span>Select a step from the sequence to edit its action and settings.</span>
+              <span className='font-medium text-foreground'>{t('Step configuration')}</span>
+              <span>{t('Select a step from the sequence to edit its action and settings.')}</span>
             </div>
           )}
         </Surface>
@@ -85,7 +87,7 @@ export function AutomationStepInspector({
             finalFocus={returnFocus}
           >
             <DrawerTitle className='sr-only'>{step ? 'Edit step' : 'No step selected'}</DrawerTitle>
-            <DrawerDescription className='sr-only'>Edit the selected workflow step.</DrawerDescription>
+            <DrawerDescription className='sr-only'>{t('Edit the selected workflow step.')}</DrawerDescription>
             {step ? (
               <AutomationStepInspectorContent
                 step={step}
@@ -127,6 +129,7 @@ function AutomationStepInspectorContent({
   onChange: (step: AutomationStepForm) => void
   onClose?: () => void
 }) {
+  const t = useT()
   const command = step.kind === 'action' ? commandByUses.get(step.uses) : undefined
   const stepOptions = useMemo(
     () => collectStepReferenceOptions(rootSteps, step.clientKey, commandByUses),
@@ -171,7 +174,7 @@ function AutomationStepInspectorContent({
             <Notice
               tone='warning'
               className='mb-4'
-              title='Add a step to this block'
+              title={t('Add a step to this block')}
             >
               {step.kind === 'condition'
                 ? 'The Then branch needs at least one step.'
@@ -184,7 +187,7 @@ function AutomationStepInspectorContent({
             <Notice
               tone='warning'
               className='mb-4'
-              title='Broken step references'
+              title={t('Broken step references')}
             >
               <ul className='grid list-disc gap-1 pl-4 [overflow-wrap:anywhere]'>
                 {referenceIssues.issues.map(({ field, reference }) => (

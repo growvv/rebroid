@@ -14,12 +14,14 @@ import {
   getApplicationClipboardAction,
   setApplicationClipboardAction
 } from '@/server/orchestrator/applications/actions/runtime/clipboard-actions'
+import { useT } from '@/shared/model/i18n/locale-context'
 import {
   MobileViewerActionRows,
   mobileViewerActionRowClassName
 } from '../../viewer-control-bar/mobile/mobile-viewer-action-rows'
 
 export const ViewerClipboard = ({ appId }: { appId: string }) => {
+  const t = useT()
   const mobileRow = useContext(MobileViewerActionRows)
   const [text, setText] = useState('')
   const [operation, setOperation] = useState<'read' | 'send'>('read')
@@ -52,8 +54,8 @@ export const ViewerClipboard = ({ appId }: { appId: string }) => {
           size={mobileRow ? 'md' : 'icon-md'}
           variant={mobileRow ? 'ghost' : 'secondary'}
           className={mobileRow ? mobileViewerActionRowClassName : 'size-6'}
-          aria-label='Device clipboard'
-          title='Device clipboard'
+          aria-label={t('Device clipboard')}
+          title={t('Device clipboard')}
         >
           <IconClipboard className='size-3.5' />
           {mobileRow ? 'Device clipboard' : null}
@@ -61,10 +63,10 @@ export const ViewerClipboard = ({ appId }: { appId: string }) => {
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Device clipboard</DialogTitle>
+          <DialogTitle>{t('Device clipboard')}</DialogTitle>
         </DialogHeader>
         <FormField
-          label='Clipboard text'
+          label={t('Clipboard text')}
           layout='vertical'
         >
           <Textarea
@@ -79,25 +81,25 @@ export const ViewerClipboard = ({ appId }: { appId: string }) => {
             variant='secondary'
             disabled={pending}
             pending={pending && operation === 'read'}
-            pendingLabel='Reading…'
+            pendingLabel={t('Reading…')}
             onClick={() => run('read')}
           >
-            Read from device
+            {t('Read from device')}
           </MutationButton>
           <CopyButton
             size='md'
             variant='secondary'
             value={text}
-            label='Copy text'
+            label={t('Copy text')}
             disabled={pending || !text}
           />
           <MutationButton
             disabled={pending}
             pending={pending && operation === 'send'}
-            pendingLabel='Sending…'
+            pendingLabel={t('Sending…')}
             onClick={() => run('send')}
           >
-            Send to device
+            {t('Send to device')}
           </MutationButton>
         </DialogFooter>
       </DialogContent>

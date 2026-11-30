@@ -13,6 +13,7 @@ import { toast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
 import { requestApplicationStartAction } from '@/server/orchestrator/applications/actions/lifecycle/lifecycle-actions'
 import { unwrapActionResult } from '@/shared/actions/action-result'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { hasPermission } from '@/shared/permissions/permissions'
 import { StateView } from '@/shared/ui/state-view'
 import { AppViewerStreamingSettings } from './app-viewer-streaming-settings'
@@ -22,6 +23,7 @@ import type { ObservedStreamIssue } from './viewer-stream-issue'
 import type { ViewerOrientation } from '@/features/applications/viewer/player/android-viewer'
 
 export const AppViewerPane = ({ placement = 'side' }: { placement?: 'side' | 'top' }) => {
+  const t = useT()
   const {
     app,
     canAttach,
@@ -125,7 +127,7 @@ export const AppViewerPane = ({ placement = 'side' }: { placement?: 'side' | 'to
                 <StateView
                   kind='unavailable'
                   scope='grid'
-                  title='Live display is private'
+                  title={t('Live display is private')}
                   description={
                     canCopyApp
                       ? 'Use Copy to my apps to create a separate app with its own live display.'

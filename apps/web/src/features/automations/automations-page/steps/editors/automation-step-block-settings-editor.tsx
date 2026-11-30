@@ -6,6 +6,7 @@ import { FormField } from '@/components/ui/form-field'
 import { Input } from '@/components/ui/input'
 import { Section } from '@/components/ui/section'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { useT } from '@/shared/model/i18n/locale-context'
 import {
   type AutomationConditionStepForm,
   type AutomationRepeatStepForm,
@@ -70,10 +71,11 @@ function ConditionBlockSettings({
   stepOptions: AutomationStepReferenceOption[]
   onChange: (step: AutomationStepForm) => void
 }) {
+  const t = useT()
   return (
     <AutomationConditionBuilder
       id={`${step.clientKey}-condition`}
-      label='Condition'
+      label={t('Condition')}
       value={step.condition}
       stepOptions={stepOptions}
       onChange={condition => onChange({ ...step, condition })}
@@ -90,6 +92,7 @@ function SwitchBlockSettings({
   stepOptions: AutomationStepReferenceOption[]
   onChange: (step: AutomationStepForm) => void
 }) {
+  const t = useT()
   const valueType = typeForValueRef(step.value, stepOptions)
   const newCaseValue = valueType === 'number' || valueType === 'boolean' ? defaultLiteralValue(valueType) : ''
   const updateCase = (clientKey: string, patch: Partial<AutomationSwitchCaseForm>) => {
@@ -103,15 +106,17 @@ function SwitchBlockSettings({
     <div className='grid gap-5'>
       <AutomationReferencePicker
         id={`${step.clientKey}-switch-value`}
-        label='Value to match'
+        label={t('Value to match')}
         value={step.value}
         stepOptions={stepOptions}
         onChange={value => onChange({ ...step, value })}
       />
       <Section
         surface='plain'
-        title='Cases'
-        description='Runs the first exact match. Otherwise, the workflow uses the Otherwise branch when it has steps.'
+        title={t('Cases')}
+        description={t(
+          'Runs the first exact match. Otherwise, the workflow uses the Otherwise branch when it has steps.'
+        )}
         contentClassName='gap-3'
       >
         <Button
@@ -122,7 +127,7 @@ function SwitchBlockSettings({
           onClick={() => onChange({ ...step, cases: [...step.cases, createCase(newCaseValue)] })}
         >
           <IconPlus className='size-4' />
-          Add case
+          {t('Add case')}
         </Button>
         {step.cases.map((item, index) => (
           <div
@@ -172,10 +177,11 @@ function RepeatBlockSettings({
   stepOptions: AutomationStepReferenceOption[]
   onChange: (step: AutomationStepForm) => void
 }) {
+  const t = useT()
   return (
     <div className='grid gap-5'>
       <FormField
-        label='Mode'
+        label={t('Mode')}
         layout='vertical'
       >
         <Select
@@ -186,22 +192,22 @@ function RepeatBlockSettings({
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value='count'>Repeat a fixed number of times</SelectItem>
-            <SelectItem value='while'>While condition is true</SelectItem>
+            <SelectItem value='count'>{t('Repeat a fixed number of times')}</SelectItem>
+            <SelectItem value='while'>{t('While condition is true')}</SelectItem>
           </SelectContent>
         </Select>
       </FormField>
       {step.mode === 'count' ? (
         <NumberField
           id={`${step.clientKey}-count`}
-          label='Number of times'
+          label={t('Number of times')}
           value={step.count}
           onChange={count => onChange({ ...step, count, maxIterations: Math.max(step.maxIterations, count) })}
         />
       ) : (
         <AutomationConditionBuilder
           id={`${step.clientKey}-while`}
-          label='While condition is true'
+          label={t('While condition is true')}
           value={step.while}
           stepOptions={stepOptions}
           onChange={whilePredicate => onChange({ ...step, while: whilePredicate })}
@@ -210,7 +216,7 @@ function RepeatBlockSettings({
       {step.mode === 'while' || step.maxIterations < step.count ? (
         <NumberField
           id={`${step.clientKey}-max`}
-          label='Maximum iterations'
+          label={t('Maximum iterations')}
           description={
             step.mode === 'while'
               ? 'The condition is checked before each iteration. The body may run zero times.'

@@ -1,3 +1,6 @@
+'use client'
+
+import { useT } from '@/shared/model/i18n/locale-context'
 import { SelectField, TextField } from '../shared/action-fields'
 import { AdvancedActionFields } from '../shared/advanced-action-fields'
 import { DurationField } from '../shared/duration-field'
@@ -14,17 +17,18 @@ export const normalizeUiTextInput = (input: Record<string, unknown>) => ({
 })
 
 export function UiTextActionFields({ input, patchInput }: Pick<AutomationActionEditorProps, 'input' | 'patchInput'>) {
+  const t = useT()
   return (
     <div className='grid gap-3'>
       <TextField
         field='text'
-        label='Text or accessibility label'
+        label={t('Text or accessibility label')}
         value={stringInputValue(input, 'text')}
         onChange={value => patchInput({ text: value })}
       />
       <SelectField
         field='match'
-        label='Label match'
+        label={t('Label match')}
         value={stringInputValue(input, 'match', 'exact')}
         options={[
           { value: 'exact', label: 'Exact label' },
@@ -35,14 +39,14 @@ export function UiTextActionFields({ input, patchInput }: Pick<AutomationActionE
       <DurationField
         input={input}
         field='timeoutMs'
-        label='Wait up to'
+        label={t('Wait up to')}
         fallback={10000}
         min={100}
         presets={[5, 10, 15, 30]}
         patchInput={patchInput}
       />
       <AdvancedActionFields
-        label='Polling interval'
+        label={t('Polling interval')}
         summary={
           typeof input.intervalMs === 'number' && input.intervalMs !== 1000
             ? `Check every ${input.intervalMs / 1000} s`
@@ -53,7 +57,7 @@ export function UiTextActionFields({ input, patchInput }: Pick<AutomationActionE
         <DurationField
           input={input}
           field='intervalMs'
-          label='Check every'
+          label={t('Check every')}
           fallback={1000}
           min={250}
           max={10000}

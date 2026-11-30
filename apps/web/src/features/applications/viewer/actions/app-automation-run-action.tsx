@@ -24,6 +24,7 @@ import { toast } from '@/hooks/use-toast'
 import { getDisplayErrorMessage } from '@/lib/error-utils'
 import { getBff } from '@/lib/http/bff'
 import { runAutomationAction } from '@/server/orchestrator/automations/automation-run-actions'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { hasPermission } from '@/shared/permissions/permissions'
 import { ApplicationProfileSelect } from '@/shared/ui/application-profile/application-profile-select'
 import type { ApplicationProfileMode } from '@/shared/contracts/application'
@@ -37,6 +38,7 @@ export const AppAutomationRunAction = ({
 }: {
   onRunStarted?: (run: AutomationRun, workflowName: string | null) => void
 }) => {
+  const t = useT()
   const { app, permissions } = useApplicationViewerContext()
   const removeProfile = useRemoveApplicationProfile()
   const mutationPending = useRef(false)
@@ -118,10 +120,10 @@ export const AppAutomationRunAction = ({
             onClick={() => setOpen(true)}
           >
             <IconRobot className='size-4' />
-            Run workflow
+            {t('Run workflow')}
           </Button>
         </TooltipTrigger>
-        <TooltipContent>Run workflow</TooltipContent>
+        <TooltipContent>{t('Run workflow')}</TooltipContent>
       </Tooltip>
       <Dialog
         open={open}
@@ -136,22 +138,22 @@ export const AppAutomationRunAction = ({
           showCloseButton={!running}
         >
           <DialogHeader>
-            <DialogTitle>Run workflow</DialogTitle>
-            <DialogDescription>Select a workflow and runtime profile for this app.</DialogDescription>
+            <DialogTitle>{t('Run workflow')}</DialogTitle>
+            <DialogDescription>{t('Select a workflow and runtime profile for this app.')}</DialogDescription>
           </DialogHeader>
           <fieldset
             disabled={running}
             className='grid min-w-0 gap-4'
           >
             <FormField
-              label='Workflow'
+              label={t('Workflow')}
               layout='vertical'
             >
               <SingleSelectCombobox
                 value={selectedWorkflow?.id ?? ''}
                 disabled={running || !automations?.length}
                 onValueChange={setAutomationId}
-                placeholder='Search workflows'
+                placeholder={t('Search workflows')}
                 options={automations?.map(workflow => ({ value: workflow.id, label: workflow.name })) ?? []}
               />
             </FormField>
@@ -163,12 +165,12 @@ export const AppAutomationRunAction = ({
                 role='status'
                 className='text-sm text-foreground-muted'
               >
-                Loading workflows…
+                {t('Loading workflows…')}
               </p>
             ) : null}
             {!loading && !loadError && automations?.length === 0 ? (
               <p className='text-sm text-foreground-muted'>
-                No workflows are available. Create a workflow or ask its owner for access.
+                {t('No workflows are available. Create a workflow or ask its owner for access.')}
               </p>
             ) : null}
             <ApplicationProfileSelect
@@ -183,8 +185,10 @@ export const AppAutomationRunAction = ({
               onNameChange={setProfileName}
             />
             <FormField
-              label='Start app if needed'
-              description='Start a stopped app before running the workflow. Otherwise, the app must already be running.'
+              label={t('Start app if needed')}
+              description={t(
+                'Start a stopped app before running the workflow. Otherwise, the app must already be running.'
+              )}
               layout='vertical'
             >
               <Switch
@@ -202,7 +206,7 @@ export const AppAutomationRunAction = ({
                 onClick={retry}
                 disabled={loading || running}
               >
-                Retry
+                {t('Retry')}
               </Button>
             ) : null}
             <Button
@@ -212,17 +216,17 @@ export const AppAutomationRunAction = ({
               disabled={running}
               onClick={() => setOpen(false)}
             >
-              Cancel
+              {t('Cancel')}
             </Button>
             <MutationButton
               animate
               disabled={!selectedWorkflow}
               pending={running}
-              pendingLabel='Queuing…'
+              pendingLabel={t('Queuing…')}
               onClick={() => void run()}
             >
               <IconPlayerPlay className='size-4' />
-              Run workflow
+              {t('Run workflow')}
             </MutationButton>
           </DialogFooter>
         </DialogContent>

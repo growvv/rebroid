@@ -1,3 +1,6 @@
+'use client'
+
+import { useT } from '@/shared/model/i18n/locale-context'
 import { StateView, type StateViewAction } from '@/shared/ui/state-view'
 import type { ViewerStreamStatus } from '@rebroid/android-application-core/viewer-stream'
 
@@ -10,6 +13,7 @@ export const ViewerStreamOverlay = ({
   retryError?: string | null
   retryAction: StateViewAction
 }) => {
+  const t = useT()
   if (!status?.blocking) return null
 
   return (
@@ -20,8 +24,8 @@ export const ViewerStreamOverlay = ({
           kind='loading'
           scope='immersive'
           headingLevel={2}
-          title='Reconnecting…'
-          description='The live display will resume when the connection returns.'
+          title={t('Reconnecting…')}
+          description={t('The live display will resume when the connection returns.')}
         />
       ) : (
         <StateView
@@ -30,8 +34,8 @@ export const ViewerStreamOverlay = ({
           artworkSize='panel'
           scope='immersive'
           headingLevel={2}
-          title='Live display paused'
-          description='The connection to the app screen was interrupted.'
+          title={t('Live display paused')}
+          description={t('The connection to the app screen was interrupted.')}
           detail={retryError ?? undefined}
           actions={[retryAction]}
         />

@@ -9,6 +9,7 @@ import { CopyButton } from '@/components/ui/copy-button'
 import { Section } from '@/components/ui/section'
 import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 
 export const CodeViewer = ({
   output,
@@ -29,6 +30,7 @@ export const CodeViewer = ({
   className?: string
   loading?: boolean
 }) => {
+  const t = useT()
   const [wrap, setWrap] = useState(true)
 
   return (
@@ -49,7 +51,7 @@ export const CodeViewer = ({
             disabled={loading}
             onClick={() => setWrap(current => !current)}
           >
-            <IconTextWrap className='size-4' /> Wrap
+            <IconTextWrap className='size-4' /> {t('Wrap')}
           </Button>
           <CopyButton
             value={output}

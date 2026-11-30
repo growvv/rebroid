@@ -6,6 +6,7 @@ import { Disclosure, DisclosureSummary, DisclosureChevron } from '@/components/u
 import { Notice } from '@/components/ui/notice'
 import { cn } from '@/lib/utils'
 import { isActiveRunStatus } from '@/shared/model/automation-run-status'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { workflowAuthorizationFailure, workflowRunFailureMessage } from '@/shared/model/workflow-run-failure'
 import { WorkflowOcrExchangeDetails } from '@/shared/ui/automation/workflow-ocr-exchange-details'
 import { DateTimeValue } from '@/shared/ui/date-time-value'
@@ -32,6 +33,7 @@ const eventLabel = (event: AutomationRunEvent) => {
 }
 
 const ExpandableRunEvent = ({ event, startedAt }: { event: AutomationRunEvent; startedAt: string | null }) => {
+  const t = useT()
   const [open, setOpen] = useState(false)
   const failed = event.type === 'run.failed'
   const authorizationFailure = failed ? workflowAuthorizationFailure(event.data.code) : undefined
@@ -64,7 +66,11 @@ const ExpandableRunEvent = ({ event, startedAt }: { event: AutomationRunEvent; s
         <div className='grid gap-2 px-4 pb-3'>
           <div className='flex flex-wrap items-center gap-2 text-xs text-foreground-muted'>
             <code>{event.type}</code>
-            {event.stepId ? <span>Step {event.stepId}</span> : null}
+            {event.stepId ? (
+              <span>
+                {t('Step')} {event.stepId}
+              </span>
+            ) : null}
             <span className='sm:hidden'>
               <DateTimeValue
                 value={event.createdAt}
@@ -78,7 +84,7 @@ const ExpandableRunEvent = ({ event, startedAt }: { event: AutomationRunEvent; s
               <p>{authorizationFailure.description}</p>
               {typeof event.data.requestId === 'string' ? (
                 <p className='text-xs'>
-                  Request ID <code className='break-all'>{event.data.requestId}</code>
+                  {t('Request ID')} <code className='break-all'>{event.data.requestId}</code>
                 </p>
               ) : null}
             </div>
@@ -87,7 +93,7 @@ const ExpandableRunEvent = ({ event, startedAt }: { event: AutomationRunEvent; s
           ) : Object.keys(event.data).length ? (
             <JsonViewer
               value={event.data}
-              title='Event data'
+              title={t('Event data')}
             />
           ) : null}
         </div>
@@ -107,6 +113,7 @@ export function AutomationRunEventsPanel({
   ocrStep?: { stepId: string; path?: string | null }
   onClearOcrStep?: () => void
 }) {
+  const t = useT()
   const { events, status, streamError, hasLoadedEvents } = feed
   const visibleEvents = useMemo(
     () =>
@@ -132,13 +139,15 @@ export function AutomationRunEventsPanel({
     <div className='grid min-h-0'>
       {ocrStep ? (
         <div className='flex flex-wrap items-center justify-between gap-2 pb-2'>
-          <span className='text-sm font-medium'>OCR events for {ocrStep.stepId}</span>
+          <span className='text-sm font-medium'>
+            {t('OCR events for')} {ocrStep.stepId}
+          </span>
           <Button
             variant='ghost'
             size='sm'
             onClick={onClearOcrStep}
           >
-            Show all events
+            {t('Show all events')}
           </Button>
         </div>
       ) : null}

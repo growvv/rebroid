@@ -1,3 +1,4 @@
+import { getServerT } from '@/shared/model/i18n/server'
 import { PageHeader } from '@/shared/ui/page/page-header'
 import { PageContent, StandardPage } from '@/shared/ui/page/page-layout'
 import { StateView } from '@/shared/ui/state-view'
@@ -9,6 +10,7 @@ type GroupDetailPageEntryProps = {
 }
 
 export default async function GroupDetailPageEntry({ params }: GroupDetailPageEntryProps) {
+  const t = await getServerT()
   const { id } = await params
   const { group } = await getGroupDetailPageData(id)
 
@@ -18,14 +20,14 @@ export default async function GroupDetailPageEntry({ params }: GroupDetailPageEn
         <PageHeader
           section={{ label: 'Users & groups' }}
           trail={[{ label: 'Groups', href: '/security/groups' }]}
-          title='Group'
+          title={t('Group')}
         />
         <PageContent>
           <StateView
             scope='page'
             kind='not-found'
-            title='Group not found'
-            description='The group may have been removed or the link may be stale.'
+            title={t('Group not found')}
+            description={t('The group may have been removed or the link may be stale.')}
             actions={[
               {
                 label: 'Back to groups',

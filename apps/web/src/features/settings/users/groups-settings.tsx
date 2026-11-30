@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { CompactPageHeader } from '@/shared/ui/page/page-header'
 import { PageContent, StandardPage } from '@/shared/ui/page/page-layout'
 import { CreateGroupDialog } from './components/create-group-dialog'
@@ -14,6 +15,7 @@ export const GroupsSettings = ({
   initialGroups: UserGroup[]
   loading?: boolean
 }) => {
+  const t = useT()
   const [groups, setGroups] = useState(initialGroups)
 
   return (
@@ -23,8 +25,8 @@ export const GroupsSettings = ({
     >
       <CompactPageHeader
         section={{ label: 'Users & groups' }}
-        title='Groups'
-        description='Groups provide the permissions and quotas that members inherit.'
+        title={t('Groups')}
+        description={t('Groups provide the permissions and quotas that members inherit.')}
         actions={
           <CreateGroupDialog
             disabled={loading}

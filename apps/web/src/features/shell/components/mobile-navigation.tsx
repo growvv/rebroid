@@ -11,6 +11,7 @@ import { useBackLayer } from '@/hooks/use-back-layer'
 import { afterClosingBackEntry } from '@/lib/navigation/back-layers'
 import { cn } from '@/lib/utils'
 import { useFeatureFlags } from '@/shared/model/features/feature-flags-context'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { AccountAvatar } from './navigation-controls/account-details'
 import { MobileAccount } from './navigation-controls/mobile-account'
 import { ProtectedNavigation, type RecentAppsQuery } from './protected-navigation'
@@ -47,6 +48,7 @@ export const MobileNavigation = ({
   pollNavigation: boolean
   recentAppsQuery: RecentAppsQuery
 }) => {
+  const t = useT()
   const [open, setOpen] = useState(false)
   const [showAccount, setShowAccount] = useState(false)
   const [reserveRecentApps, setReserveRecentApps] = useState(false)
@@ -90,7 +92,7 @@ export const MobileNavigation = ({
   return (
     <nav
       data-mobile-shell-chrome
-      aria-label='Mobile navigation'
+      aria-label={t('Mobile navigation')}
       className='fixed inset-x-3 bottom-[calc(0.5rem+env(safe-area-inset-bottom))] z-40 mx-auto grid h-13 max-w-md auto-cols-fr grid-flow-col gap-1 rounded-overlay bg-surface-floating-control p-1 shadow-floating-control lg:hidden'
     >
       {isNavigating && pendingDestination ? (
@@ -103,7 +105,9 @@ export const MobileNavigation = ({
             aria-hidden='true'
             className='size-4 shrink-0 motion-safe:animate-spin'
           />
-          <span className='truncate'>Opening {pendingDestination}…</span>
+          <span className='truncate'>
+            {t('Opening')} {pendingDestination}…
+          </span>
         </Surface>
       ) : null}
       {destinations.map(({ href, Icon, name }) => {
@@ -155,7 +159,7 @@ export const MobileNavigation = ({
           >
             <IconDots className='size-5' />
           </span>
-          More
+          {t('More')}
         </DrawerTrigger>
         <DrawerContent className='max-h-[85dvh] border-0 bg-surface-navigation lg:hidden'>
           <div className='flex min-h-0 flex-col'>
@@ -167,7 +171,7 @@ export const MobileNavigation = ({
                   variant='ghost'
                   size='icon-md'
                   className='size-11'
-                  aria-label='Back to More'
+                  aria-label={t('Back to More')}
                   onClick={() => setShowAccount(false)}
                 >
                   <IconArrowLeft
@@ -192,7 +196,7 @@ export const MobileNavigation = ({
                 variant='ghost'
                 size='icon-md'
                 className='ml-auto size-11'
-                aria-label='Close navigation'
+                aria-label={t('Close navigation')}
                 onClick={close}
               >
                 <IconX
@@ -218,7 +222,7 @@ export const MobileNavigation = ({
                     <AccountAvatar user={user} />
                     <span className='flex min-w-0 flex-1 flex-col'>
                       {user.name ? <span className='truncate'>{user.name}</span> : null}
-                      <span className={cn(user.name && 'text-xs text-foreground-muted')}>Account</span>
+                      <span className={cn(user.name && 'text-xs text-foreground-muted')}>{t('Account')}</span>
                     </span>
                     <IconChevronRight
                       className='size-4 text-foreground-muted'

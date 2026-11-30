@@ -1,16 +1,20 @@
+'use client'
+
 import { useState } from 'react'
 import { Switch } from '@/components/ui/switch'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { LogsConsole } from '@/shared/ui/logs/logs-console'
 import { PlatformResourceSection } from '@/shared/ui/platform/platform-resource-section'
 import type { ContainerImageBuildJob } from '@/shared/contracts/platform'
 
 export const BuildLogs = ({ job, running }: { job: ContainerImageBuildJob; running: boolean }) => {
+  const t = useT()
   const [follow, setFollow] = useState(true)
   return (
     <PlatformResourceSection
       surface='plain'
-      title='Build logs'
-      description='Latest output from this build.'
+      title={t('Build logs')}
+      description={t('Latest output from this build.')}
     >
       <LogsConsole
         log={{ output: job.logTail, collectedAt: job.updatedAt }}
@@ -30,7 +34,7 @@ export const BuildLogs = ({ job, running }: { job: ContainerImageBuildJob; runni
                 checked={follow}
                 onCheckedChange={setFollow}
               />
-              Follow latest output
+              {t('Follow latest output')}
             </label>
           ) : undefined
         }

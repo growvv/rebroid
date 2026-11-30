@@ -1,4 +1,5 @@
 'use client'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { AppGalleryGrid } from '@/shared/ui/app-icon/app-gallery-grid'
 import { PageHeader } from '@/shared/ui/page/page-header'
 import { PageContent } from '@/shared/ui/page/page-layout'
@@ -59,6 +60,7 @@ const AppsListContent = ({
   currentOwnerUserId,
   initialSettings
 }: Omit<AppsListProps, 'orchestratorError'>) => {
+  const t = useT()
   const {
     visibleApps,
     search,
@@ -115,8 +117,8 @@ const AppsListContent = ({
               scope='grid'
               artworkSize='page'
               headingLevel={2}
-              title='No matching apps'
-              description='Try a different search or clear the filters.'
+              title={t('No matching apps')}
+              description={t('Try a different search or clear the filters.')}
               actions={[
                 {
                   label: 'Clear search and filters',

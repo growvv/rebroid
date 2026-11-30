@@ -1,7 +1,10 @@
+'use client'
+
 import { IconColumns3 } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { useT } from '@/shared/model/i18n/locale-context'
 import type { Table } from '@tanstack/react-table'
 
 export const DataGridColumnVisibilityMenu = <TData,>({
@@ -12,6 +15,7 @@ export const DataGridColumnVisibilityMenu = <TData,>({
   disabled?: boolean
 }) => {
   'use no memo'
+  const t = useT()
 
   return (
     <DropdownMenu>
@@ -21,7 +25,7 @@ export const DataGridColumnVisibilityMenu = <TData,>({
           variant='ghost'
           size='icon-md'
           className='size-8'
-          aria-label='Toggle columns'
+          aria-label={t('Toggle columns')}
           disabled={disabled}
         >
           <IconColumns3 className='size-4' />

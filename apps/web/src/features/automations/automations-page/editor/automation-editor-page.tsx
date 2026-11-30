@@ -20,6 +20,7 @@ import {
   readPendingAutomationDraft,
   type PendingAutomationDraft
 } from '@/shared/model/automation-draft/pending-automation-draft'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { workflowTraceHref } from '@/shared/model/workflow-trace-href'
 import { UnsavedChangesDialog } from '@/shared/ui/unsaved-changes-dialog'
 import { AutomationStepsList } from '../steps/list/automation-steps-list'
@@ -53,6 +54,7 @@ export function AutomationEditorPage({
   canUseAi,
   canManageAi
 }: AutomationEditorPageProps) {
+  const t = useT()
   const router = useRouter()
   const [automation, setAutomation] = useState<Automation | null>(initialAutomation ?? null)
   const [initialForm] = useState(() =>
@@ -378,9 +380,9 @@ export function AutomationEditorPage({
       <ConfirmMutationDialog
         open={deleteOpen}
         title={`Delete ${automation?.name ?? 'workflow'}?`}
-        description='Rebroid deletes the workflow and its triggers and keeps past runs.'
-        confirmLabel='Delete workflow'
-        pendingLabel='Deleting…'
+        description={t('Rebroid deletes the workflow and its triggers and keeps past runs.')}
+        confirmLabel={t('Delete workflow')}
+        pendingLabel={t('Deleting…')}
         pending={busy}
         onConfirm={() => void remove()}
         onOpenChange={setDeleteOpen}
@@ -388,7 +390,7 @@ export function AutomationEditorPage({
 
       <UnsavedChangesDialog
         navigation={navigation}
-        description='This workflow has unsaved changes.'
+        description={t('This workflow has unsaved changes.')}
       />
     </>
   )

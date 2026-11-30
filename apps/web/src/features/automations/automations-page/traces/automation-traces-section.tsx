@@ -6,6 +6,7 @@ import { FormField } from '@/components/ui/form-field'
 import { Section } from '@/components/ui/section'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { externalDeviceHref } from '@/shared/model/applications/external-device-links'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { workflowTraceHref } from '@/shared/model/workflow-trace-href'
 import { DataGrid } from '@/shared/ui/data-grid/data-grid'
 import { DataGridEmptyState } from '@/shared/ui/data-grid/data-grid-empty-state'
@@ -78,6 +79,7 @@ export function AutomationTracesSection({
   runs: AutomationRunHistoryRow[]
   workflowId?: string
 }) {
+  const t = useT()
   const [sorting, setSorting] = useState<SortingState>([{ id: 'startedAt', desc: true }])
   const [searchDraft, setSearchDraft] = useState('')
   const [search, setSearch] = useState('')
@@ -203,8 +205,8 @@ export function AutomationTracesSection({
   return (
     <Section
       surface='plain'
-      aria-label='Workflow executions'
-      description='Select a run to inspect its steps, errors, and recorded events.'
+      aria-label={t('Workflow executions')}
+      description={t('Select a run to inspect its steps, errors, and recorded events.')}
     >
       <DataGridWorkspace
         disabled={loading}
@@ -215,7 +217,7 @@ export function AutomationTracesSection({
         filters={
           <>
             <FormField
-              label='Status'
+              label={t('Status')}
               layout='vertical'
             >
               <Select
@@ -226,7 +228,7 @@ export function AutomationTracesSection({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value='all'>Any status</SelectItem>
+                  <SelectItem value='all'>{t('Any status')}</SelectItem>
                   {['queued', 'running', 'success', 'failed', 'canceled'].map(value => (
                     <SelectItem
                       key={value}
@@ -239,7 +241,7 @@ export function AutomationTracesSection({
               </Select>
             </FormField>
             <FormField
-              label='Source'
+              label={t('Source')}
               layout='vertical'
             >
               <Select
@@ -250,7 +252,7 @@ export function AutomationTracesSection({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value='all'>Any source</SelectItem>
+                  <SelectItem value='all'>{t('Any source')}</SelectItem>
                   {['manual', 'schedule'].map(value => (
                     <SelectItem
                       key={value}
@@ -263,7 +265,7 @@ export function AutomationTracesSection({
               </Select>
             </FormField>
             <FormField
-              label='Target'
+              label={t('Target')}
               layout='vertical'
             >
               <Select
@@ -274,7 +276,7 @@ export function AutomationTracesSection({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value='all'>Any target</SelectItem>
+                  <SelectItem value='all'>{t('Any target')}</SelectItem>
                   {applications.map(application => (
                     <SelectItem
                       key={application.id}
@@ -328,8 +330,8 @@ export function AutomationTracesSection({
           emptyState={
             <DataGridEmptyState
               artwork='activity'
-              title='No runs yet'
-              description='Run this workflow from an app or trigger to record an execution.'
+              title={t('No runs yet')}
+              description={t('Run this workflow from an app or trigger to record an execution.')}
             />
           }
         />

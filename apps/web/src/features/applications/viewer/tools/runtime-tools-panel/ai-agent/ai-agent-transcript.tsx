@@ -1,7 +1,10 @@
+'use client'
+
 import type { ReactNode, RefObject } from 'react'
 import { IconArrowDown } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
 import { Notice } from '@/components/ui/notice'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { StateIllustration } from '@/shared/ui/state-illustration'
 import { ChatTurnView } from './ai-agent-chat-events'
 import { AiAgentTranscriptLayout, AiAgentTranscriptSkeleton } from './ai-agent-transcript-layout'
@@ -57,66 +60,69 @@ export const AiAgentTranscript = ({
   isAtBottom?: boolean
   onScrollToLatest?: () => void
   onRetryHistory?: () => void
-}) => (
-  <AiAgentTranscriptLayout
-    transcriptRef={transcriptRef}
-    onTranscriptScroll={onTranscriptScroll}
-    scrollAction={
-      !isAtBottom && onScrollToLatest ? (
-        <div className='pointer-events-none absolute inset-x-0 bottom-2 flex justify-center'>
-          <Button
-            variant='secondary'
-            size='sm'
-            className='pointer-events-auto shadow-panel'
-            onClick={onScrollToLatest}
-          >
-            <IconArrowDown className='size-4' />
-            Latest messages
-          </Button>
-        </div>
-      ) : null
-    }
-  >
-    {isLoadingHistory ? <AiAgentTranscriptSkeleton /> : null}
-    {historyLoadFailed ? (
-      <Notice
-        tone='warning'
-        title='Chat history could not be loaded'
-        description={turns.length > 0 ? 'Your pending messages are still here.' : undefined}
-        actions={
-          onRetryHistory ? (
+}) => {
+  const t = useT()
+  return (
+    <AiAgentTranscriptLayout
+      transcriptRef={transcriptRef}
+      onTranscriptScroll={onTranscriptScroll}
+      scrollAction={
+        !isAtBottom && onScrollToLatest ? (
+          <div className='pointer-events-none absolute inset-x-0 bottom-2 flex justify-center'>
             <Button
               variant='secondary'
               size='sm'
-              onClick={onRetryHistory}
+              className='pointer-events-auto shadow-panel'
+              onClick={onScrollToLatest}
             >
-              Retry history
+              <IconArrowDown className='size-4' />
+              {t('Latest messages')}
             </Button>
-          ) : null
-        }
-      />
-    ) : null}
-    {!isLoadingHistory && !historyLoadFailed && turns.length === 0 ? (
-      <AiAgentEmptyTranscript suggestions={suggestions} />
-    ) : null}
-    {turns.map(turn => {
-      let queueMessage = 'Queued behind earlier tasks.'
-      if (turn.id === nextQueuedId) {
-        if (activeTask) queueMessage = 'Queued behind the current task.'
-        else if (canRunQueuedTurn) queueMessage = 'Ready to run. Choose Run next task when you’re ready.'
-        else queueMessage = 'This task is next in the queue.'
+          </div>
+        ) : null
       }
-      return (
-        <ChatTurnView
-          key={turn.id}
-          turn={turn}
-          queueMessage={queueMessage}
-          canSaveWorkflow={canSaveWorkflow}
-          isSavingWorkflow={draftingRunId === turn.run?.id}
-          onApproveEscalation={onApproveEscalation}
-          onSaveWorkflow={onSaveWorkflow}
+    >
+      {isLoadingHistory ? <AiAgentTranscriptSkeleton /> : null}
+      {historyLoadFailed ? (
+        <Notice
+          tone='warning'
+          title='Chat history could not be loaded'
+          description={turns.length > 0 ? 'Your pending messages are still here.' : undefined}
+          actions={
+            onRetryHistory ? (
+              <Button
+                variant='secondary'
+                size='sm'
+                onClick={onRetryHistory}
+              >
+                {t('Retry history')}
+              </Button>
+            ) : null
+          }
         />
-      )
-    })}
-  </AiAgentTranscriptLayout>
-)
+      ) : null}
+      {!isLoadingHistory && !historyLoadFailed && turns.length === 0 ? (
+        <AiAgentEmptyTranscript suggestions={suggestions} />
+      ) : null}
+      {turns.map(turn => {
+        let queueMessage = 'Queued behind earlier tasks.'
+        if (turn.id === nextQueuedId) {
+          if (activeTask) queueMessage = 'Queued behind the current task.'
+          else if (canRunQueuedTurn) queueMessage = 'Ready to run. Choose Run next task when you’re ready.'
+          else queueMessage = 'This task is next in the queue.'
+        }
+        return (
+          <ChatTurnView
+            key={turn.id}
+            turn={turn}
+            queueMessage={queueMessage}
+            canSaveWorkflow={canSaveWorkflow}
+            isSavingWorkflow={draftingRunId === turn.run?.id}
+            onApproveEscalation={onApproveEscalation}
+            onSaveWorkflow={onSaveWorkflow}
+          />
+        )
+      })}
+    </AiAgentTranscriptLayout>
+  )
+}

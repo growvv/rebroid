@@ -1,6 +1,9 @@
+'use client'
+
 import { IconAlertTriangle, IconCheck, IconLoader2, IconTool } from '@tabler/icons-react'
 import { Disclosure, DisclosureSummary, DisclosureChevron } from '@/components/ui/disclosure'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { AiToolDetails } from '@/shared/ui/ai/ai-message'
 import type { ToolTimelineItem } from '../ai-agent-chat-event-utils'
 
@@ -38,6 +41,7 @@ export const ToolEventRow = ({ item }: { item: ToolEventRowValue }) => {
 }
 
 export const ToolEventView = ({ item }: { item: ToolTimelineItem }) => {
+  const t = useT()
   const label = item.status === 'failed' ? 'Tool failed' : item.status === 'used' ? 'Tool completed' : 'Using tool'
   const hasArguments = item.arguments.length > 0
   const hasOutput = item.output.length > 0
@@ -82,7 +86,9 @@ export const ToolEventView = ({ item }: { item: ToolTimelineItem }) => {
         <div className='grid gap-2 px-3 pb-3'>
           {hasArguments ? (
             <div className='grid gap-1'>
-              <span className='text-xs font-medium uppercase tracking-[0.12em] text-foreground-muted'>Input</span>
+              <span className='text-xs font-medium uppercase tracking-[0.12em] text-foreground-muted'>
+                {t('Input')}
+              </span>
               <AiToolDetails>
                 {item.arguments.map(argument => (
                   <ToolEventRow
@@ -95,7 +101,9 @@ export const ToolEventView = ({ item }: { item: ToolTimelineItem }) => {
           ) : null}
           {hasOutput ? (
             <div className='grid gap-1'>
-              <span className='text-xs font-medium uppercase tracking-[0.12em] text-foreground-muted'>Result</span>
+              <span className='text-xs font-medium uppercase tracking-[0.12em] text-foreground-muted'>
+                {t('Result')}
+              </span>
               <AiToolDetails>
                 {item.output.map(output => (
                   <ToolEventRow

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { MutationButton } from '@/components/ui/mutation-button'
 import { Notice } from '@/components/ui/notice'
+import { useT } from '@/shared/model/i18n/locale-context'
 import type { ServiceContainers } from '@/shared/contracts/diagnostics'
 
 export const useServiceContainerLinks = (pending?: Promise<ServiceContainers | null>) => {
@@ -39,13 +40,14 @@ export const ServiceContainerLinksStatus = ({
   refreshing,
   onRetry
 }: ReturnType<typeof useServiceContainerLinks> & { refreshing: boolean; onRetry: () => void }) => {
+  const t = useT()
   if (loading)
     return (
       <p
         role='status'
         className='text-sm text-foreground-muted'
       >
-        Looking up Docker log links…
+        {t('Looking up Docker log links…')}
       </p>
     )
   if (!failed) return null
@@ -53,16 +55,16 @@ export const ServiceContainerLinksStatus = ({
   return (
     <Notice
       tone='warning'
-      title='Docker log links could not be loaded'
+      title={t('Docker log links could not be loaded')}
       description={containers ? 'Previously matched containers are still shown.' : undefined}
       actions={
         <MutationButton
           variant='ghost'
           pending={refreshing}
-          pendingLabel='Retrying…'
+          pendingLabel={t('Retrying…')}
           onClick={onRetry}
         >
-          Try again
+          {t('Try again')}
         </MutationButton>
       }
     />

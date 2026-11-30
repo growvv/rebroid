@@ -26,6 +26,7 @@ import {
 import { ViewerPlaceholderScreen } from '@/features/applications/viewer/player/viewer-placeholder-screen'
 import { getScrcpySessionAction } from '@/server/orchestrator/applications/actions/runtime/viewer-actions'
 import { appResourceHref } from '@/shared/model/applications/app-resource-links'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { StateView, type StateViewAction } from '@/shared/ui/state-view'
 import { ViewerActivityKeepalive } from './viewer-activity-keepalive'
 import type { AppDefinition } from '@/features/applications/domain/app-definition'
@@ -77,6 +78,7 @@ const EmbeddedViewerFallback = ({
   error?: EmbeddedViewerError
   onRetry: () => void
 }) => {
+  const t = useT()
   const layout = getViewerFrameLayout(app, viewerOrientation(app))
   let action: StateViewAction = { label: 'Try again', onClick: onRetry }
   if (error?.recovery === 'app') action = { label: 'Open app', href: appResourceHref(app.id) }
@@ -87,7 +89,7 @@ const EmbeddedViewerFallback = ({
       <div
         data-viewer-frame
         role='region'
-        aria-label='Android display'
+        aria-label={t('Android display')}
         className={getViewerFrameClassName(false)}
         style={getViewerFrameStyle(layout, false)}
       >
@@ -96,7 +98,7 @@ const EmbeddedViewerFallback = ({
             <StateView
               kind='error'
               scope='grid'
-              title='Viewer unavailable'
+              title={t('Viewer unavailable')}
               description={error.description}
               requestId={error.requestId}
               actions={[action]}
@@ -147,6 +149,7 @@ export const DisplayViewerEmbed = ({
   onStreamIssue?: (surfaceId: string, status: ViewerStreamStatus) => void
   onFirstFrame?: (observation?: ViewerFrameObservation, requestAt?: number) => void
 }) => {
+  const t = useT()
   const pinnedViewer = usePinnedViewer()
   const mainDisplayPinned = pinnedViewer?.isDesktop === true && pinnedViewer.pinnedAppId === app.id
   const startedAt = app.lastStartedAt?.getTime() ?? null
@@ -328,7 +331,7 @@ export const DisplayViewerEmbed = ({
   const pinButton =
     pinnedViewer?.isDesktop && !mainDisplayPinned && surfaces.some(surface => surface.kind === 'main') ? (
       <IconActionButton
-        label='Minimize player'
+        label={t('Minimize player')}
         keyShortcut='i'
         onClick={() => pinnedViewer.minimize(app.id)}
       >
@@ -346,7 +349,7 @@ export const DisplayViewerEmbed = ({
       )}
       <Visible when={!session.viewerTargetConnected}>
         <div className='pointer-events-none absolute left-3 right-3 top-10 z-20 rounded-control border border-warning/(--feedback-border-opacity) bg-warning/10 px-3 py-2 text-xs text-warning backdrop-blur-md'>
-          Viewer connection could not be confirmed yet.
+          {t('Viewer connection could not be confirmed yet.')}
         </div>
       </Visible>
       <DisplayViewerProvider

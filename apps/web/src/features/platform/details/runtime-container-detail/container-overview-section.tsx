@@ -1,6 +1,7 @@
 'use client'
 
 import { formatContainerPorts } from '@/features/platform/details/runtime-container-detail/container-detail-utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DetailFields } from '@/shared/ui/detail-fields'
 import { OverflowText } from '@/shared/ui/overflow-text'
 import { formatPlatformDate } from '@/shared/ui/platform/platform-detail-parts'
@@ -33,11 +34,12 @@ const ContainerRuntimeDetails = ({
   container?: PlatformContainerDetails['container']
   loading?: boolean
 }) => {
+  const t = useT()
   const ports = formatContainerPorts(container?.ports ?? [])
   return (
     <DetailFields
       loading={loading}
-      title='Configuration'
+      title={t('Configuration')}
       fields={[
         { label: 'Component', value: container?.component ?? 'None' },
         {
@@ -65,10 +67,11 @@ export const ContainerOverviewContent = ({
   container?: PlatformContainerDetails['container']
   loading?: boolean
 }) => {
+  const t = useT()
   return (
     <PlatformResourceSection
       surface='plain'
-      title='Overview'
+      title={t('Overview')}
       contentClassName='gap-6'
     >
       <div className='grid min-w-0 gap-8 xl:grid-cols-2'>

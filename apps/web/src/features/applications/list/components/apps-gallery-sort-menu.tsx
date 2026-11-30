@@ -13,6 +13,7 @@ import {
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { useT } from '@/shared/model/i18n/locale-context'
 import type { AppsListSortMode } from '@/shared/model/applications/app-sort'
 
 const sortOptions = [
@@ -30,6 +31,7 @@ export const AppsGallerySortMenu = ({
   onChange: (value: AppsListSortMode) => void
   disabled: boolean
 }) => {
+  const t = useT()
   const trigger = useRef<HTMLButtonElement>(null)
   return (
     <DropdownMenu modal={false}>
@@ -43,7 +45,7 @@ export const AppsGallerySortMenu = ({
               type='button'
               size='icon-md'
               variant='ghost'
-              aria-label='Sort apps'
+              aria-label={t('Sort apps')}
               disabled={disabled}
             >
               <IconArrowsSort
@@ -57,15 +59,15 @@ export const AppsGallerySortMenu = ({
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
-        <TooltipContent side='bottom'>Sort apps</TooltipContent>
+        <TooltipContent side='bottom'>{t('Sort apps')}</TooltipContent>
       </Tooltip>
       <DropdownMenuContent
         align='end'
-        aria-label='Sort apps'
+        aria-label={t('Sort apps')}
         finalFocus={trigger}
       >
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Sort by</DropdownMenuLabel>
+          <DropdownMenuLabel>{t('Sort by')}</DropdownMenuLabel>
           <DropdownMenuRadioGroup
             value={mode}
             onValueChange={value => {

@@ -1,6 +1,9 @@
+'use client'
+
 import { useId } from 'react'
 import { Checkbox } from '@/components/ui/checkbox'
 import { DraftFieldLabel } from '@/components/ui/modified-indicator'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { modelPurposes, normalizeModelRoles } from './provider-model-usage'
 import type { AutomationAiProviderModelRole } from './provider-form-model'
 
@@ -13,6 +16,7 @@ export const ProviderModelPurposes = ({
   onChange: (roles: AutomationAiProviderModelRole[]) => void
   disabled?: boolean
 }) => {
+  const t = useT()
   const id = useId()
   return (
     <fieldset
@@ -20,7 +24,7 @@ export const ProviderModelPurposes = ({
       disabled={disabled}
     >
       <legend className='mb-3 text-sm font-medium'>
-        <DraftFieldLabel field='roles'>Use this model for</DraftFieldLabel>
+        <DraftFieldLabel field='roles'>{t('Use this model for')}</DraftFieldLabel>
       </legend>
       {modelPurposes.map(({ role, label, description }) => (
         <label
@@ -48,7 +52,7 @@ export const ProviderModelPurposes = ({
         </label>
       ))}
       <p className='text-xs text-foreground-muted'>
-        Assign purposes supported by the model. These assignments do not add model capabilities.
+        {t('Assign purposes supported by the model. These assignments do not add model capabilities.')}
       </p>
     </fieldset>
   )

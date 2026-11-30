@@ -2,6 +2,7 @@
 
 import { useCallback, useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { PlatformPageRefreshButton } from '@/shared/ui/actions/platform-page-refresh-button'
 import { ServiceDetailLayout } from '@/shared/ui/platform/service-detail-layout'
 import { CastingSessionsSection } from './casting-sessions-section'
@@ -25,6 +26,7 @@ export const CastingSettingsPageClient = ({
   applications: CastingApplication[]
   owners: Array<{ id: string; name: string }>
 }) => {
+  const t = useT()
   const [refreshKey, setRefreshKey] = useState(0)
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [isRefreshingPage, startRefresh] = useTransition()
@@ -51,7 +53,7 @@ export const CastingSettingsPageClient = ({
 
   return (
     <ServiceDetailLayout
-      title='Casting'
+      title={t('Casting')}
       navigation={{ section: { label: 'Administration' } }}
       health={controller.health}
       loading={loading}

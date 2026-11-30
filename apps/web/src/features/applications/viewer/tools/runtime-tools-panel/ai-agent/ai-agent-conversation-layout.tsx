@@ -1,8 +1,11 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { IconDownload, IconDots, IconTrash } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 
 export const AiAgentConversationLayout = ({
   toolbar,
@@ -43,38 +46,41 @@ export const AiAgentConversationToolbar = ({
   isClearing?: boolean
   onExport?: () => void
   onClear?: () => void
-}) => (
-  <div
-    className='flex h-9 shrink-0 items-center justify-between gap-3'
-    aria-busy={loading || isClearing}
-  >
-    <h2 className={cn('text-xs text-foreground-muted', !hasTurns && 'sr-only')}>Conversation</h2>
-    {hasTurns ? (
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button
-            variant='ghost'
-            size='icon-sm'
-            aria-label='Conversation actions'
-            disabled={loading || isClearing}
-          >
-            <IconDots className='size-4' />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align='end'>
-          <DropdownMenuItem onClick={onExport}>
-            <IconDownload className='size-4' />
-            Export conversation
-          </DropdownMenuItem>
-          <DropdownMenuItem onClick={onClear}>
-            <IconTrash className='size-4' />
-            Clear conversation
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-    ) : null}
-  </div>
-)
+}) => {
+  const t = useT()
+  return (
+    <div
+      className='flex h-9 shrink-0 items-center justify-between gap-3'
+      aria-busy={loading || isClearing}
+    >
+      <h2 className={cn('text-xs text-foreground-muted', !hasTurns && 'sr-only')}>Conversation</h2>
+      {hasTurns ? (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              variant='ghost'
+              size='icon-sm'
+              aria-label='Conversation actions'
+              disabled={loading || isClearing}
+            >
+              <IconDots className='size-4' />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align='end'>
+            <DropdownMenuItem onClick={onExport}>
+              <IconDownload className='size-4' />
+              {t('Export conversation')}
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={onClear}>
+              <IconTrash className='size-4' />
+              {t('Clear conversation')}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      ) : null}
+    </div>
+  )
+}
 
 export const AiAgentPromptSuggestions = ({
   suggestions,

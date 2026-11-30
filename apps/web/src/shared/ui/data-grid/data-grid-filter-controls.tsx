@@ -1,8 +1,11 @@
+'use client'
+
 import type { ReactNode, Ref } from 'react'
 import { IconFilter, IconRestore } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
 import { SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 
 export const DataGridFilterTrigger = ({
   filterCount,
@@ -15,6 +18,7 @@ export const DataGridFilterTrigger = ({
   disabled: boolean
   triggerRef: Ref<HTMLButtonElement>
 }) => {
+  const t = useT()
   const hasActiveFilters = filterCount > 0
 
   return (
@@ -49,7 +53,7 @@ export const DataGridFilterTrigger = ({
           </span>
         ) : null}
       </span>
-      <span className={compact ? 'max-sm:sr-only' : undefined}>Filters</span>
+      <span className={compact ? 'max-sm:sr-only' : undefined}>{t('Filters')}</span>
       {compact && hasActiveFilters ? (
         <span
           aria-hidden

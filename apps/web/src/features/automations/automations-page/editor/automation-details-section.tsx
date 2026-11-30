@@ -3,6 +3,7 @@
 import { FormField } from '@/components/ui/form-field'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { AutomationTagsInput } from '../shared/automation-tags-input'
 import type { AutomationFormState } from './builder-utils'
 
@@ -13,11 +14,12 @@ export function AutomationDetailsSection({
   form: AutomationFormState
   onChange: (patch: Partial<AutomationFormState>) => void
 }) {
+  const t = useT()
   return (
     <div className='grid min-w-0 gap-4'>
       <FormField
         controlId='automation-name'
-        label='Name'
+        label={t('Name')}
         field='name'
         layout='vertical'
         required
@@ -35,7 +37,7 @@ export function AutomationDetailsSection({
       />
       <FormField
         controlId='automation-description'
-        label='Description'
+        label={t('Description')}
         field='description'
         layout='vertical'
       >

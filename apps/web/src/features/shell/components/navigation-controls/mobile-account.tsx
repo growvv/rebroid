@@ -7,6 +7,7 @@ import { signOut } from 'next-auth/react'
 import { useTheme } from 'next-themes'
 import { focusRingClassName } from '@/components/ui/surface'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { variantStyles } from '../protected-navigation-config'
 import { handleShellLink, type ShellNavigationHandler } from '../shell-navigation-handler'
 import { AccountAvatar, accountDestinations } from './account-details'
@@ -24,12 +25,13 @@ export const MobileAccount = ({
   pathname: string
   onNavigate: ShellNavigationHandler
 }) => {
+  const t = useT()
   const { setTheme, theme } = useTheme()
   const themeInputName = useId()
 
   return (
     <section
-      aria-label='Account'
+      aria-label={t('Account')}
       className='px-4 pt-1 pb-4'
     >
       <p className='flex min-h-12 min-w-0 items-center gap-2 px-2 pb-1 text-sm font-medium'>
@@ -63,7 +65,7 @@ export const MobileAccount = ({
         ))}
         <li className='px-1 pt-2 pb-3'>
           <fieldset className='min-w-0'>
-            <legend className='px-1 pb-2 text-sm font-medium'>Theme</legend>
+            <legend className='px-1 pb-2 text-sm font-medium'>{t('Theme')}</legend>
             <div className='grid grid-cols-2 gap-1'>
               {accountThemeOptions.map(({ value, label }) => (
                 <label
@@ -101,7 +103,7 @@ export const MobileAccount = ({
                 className={styles.icon}
               />
             </span>
-            Log out
+            {t('Log out')}
           </button>
         </li>
       </ul>

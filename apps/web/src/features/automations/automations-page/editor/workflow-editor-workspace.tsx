@@ -5,6 +5,7 @@ import { IconArrowBackUp, IconArrowForwardUp, IconChevronLeft } from '@tabler/ic
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { pageBackButtonClassName } from '@/shared/ui/page/page-breadcrumbs'
 import { PageContent } from '@/shared/ui/page/page-layout'
 import { handleEditorHistoryShortcut, type useAutomationEditorHistory } from './use-automation-editor-history'
@@ -30,6 +31,7 @@ export const WorkflowEditorWorkspace = ({
   onRename?: (name: string) => void
   onToggleYaml: () => void
 }) => {
+  const t = useT()
   const workspaceRef = useRef<HTMLDivElement>(null)
   const toolbarRef = useRef<HTMLElement>(null)
 
@@ -77,8 +79,8 @@ export const WorkflowEditorWorkspace = ({
           >
             <Link
               href='/automations'
-              aria-label='Back to workflows'
-              title='Back to workflows'
+              aria-label={t('Back to workflows')}
+              title={t('Back to workflows')}
             >
               <IconChevronLeft aria-hidden />
             </Link>
@@ -100,7 +102,7 @@ export const WorkflowEditorWorkspace = ({
           <div className={cn('flex items-center gap-1', styles.controls)}>
             <div
               role='group'
-              aria-label='Editor mode'
+              aria-label={t('Editor mode')}
               className='hidden items-center gap-1 lg:flex'
             >
               <Button
@@ -111,7 +113,7 @@ export const WorkflowEditorWorkspace = ({
                 disabled={disabled}
                 onClick={yamlOpen ? onToggleYaml : undefined}
               >
-                Visual editor
+                {t('Visual editor')}
               </Button>
               <Button
                 type='button'
@@ -126,15 +128,15 @@ export const WorkflowEditorWorkspace = ({
             </div>
             <div
               role='group'
-              aria-label='Workflow edit history'
+              aria-label={t('Workflow edit history')}
               className={cn('flex items-center', styles.historyControls)}
             >
               <Button
                 type='button'
                 size='icon-sm'
                 variant='ghost'
-                aria-label='Undo'
-                title='Undo (Ctrl/⌘+Z)'
+                aria-label={t('Undo')}
+                title={t('Undo (Ctrl/⌘+Z)')}
                 className='max-lg:size-11'
                 disabled={disabled || !history?.canUndo}
                 onClick={history?.undo}
@@ -145,8 +147,8 @@ export const WorkflowEditorWorkspace = ({
                 type='button'
                 size='icon-sm'
                 variant='ghost'
-                aria-label='Redo'
-                title='Redo (Ctrl/⌘+Shift+Z)'
+                aria-label={t('Redo')}
+                title={t('Redo (Ctrl/⌘+Shift+Z)')}
                 className='max-lg:size-11'
                 disabled={disabled || !history?.canRedo}
                 onClick={history?.redo}
@@ -165,7 +167,7 @@ export const WorkflowEditorWorkspace = ({
         )}
       >
         <fieldset
-          aria-label='Workflow editor'
+          aria-label={t('Workflow editor')}
           disabled={disabled}
           inert={disabled || undefined}
           className={cn('relative z-0 min-w-0', yamlOpen && 'flex min-h-0 flex-1 flex-col')}

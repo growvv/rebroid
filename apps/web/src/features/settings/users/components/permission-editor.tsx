@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import { FormField } from '@/components/ui/form-field'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Skeleton } from '@/components/ui/skeleton'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { permissionCategories, permissionDefinitions, type PermissionMap } from '@/shared/permissions/permissions'
 import { DataGrid } from '@/shared/ui/data-grid/data-grid'
 import { DataGridEmptyState } from '@/shared/ui/data-grid/data-grid-empty-state'
@@ -33,6 +34,7 @@ export const PermissionEditor = ({
   disabled?: boolean
   loading?: boolean
 }) => {
+  const t = useT()
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('all')
   const editable = onChange !== undefined
@@ -126,7 +128,7 @@ export const PermissionEditor = ({
           disabled={loading || disabled}
           actions={
             <FormField
-              label='Permission category'
+              label={t('Permission category')}
               className='w-52 max-w-full'
               layout='vertical'
             >
@@ -139,7 +141,7 @@ export const PermissionEditor = ({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value='all'>All categories</SelectItem>
+                  <SelectItem value='all'>{t('All categories')}</SelectItem>
                   {Object.entries(permissionCategories).map(([id, name]) => (
                     <SelectItem
                       key={id}
@@ -165,14 +167,14 @@ export const PermissionEditor = ({
             emptyState={
               <DataGridEmptyState
                 artwork='search'
-                title='No matching permissions'
+                title={t('No matching permissions')}
                 filtered={Boolean(search.trim()) || category !== 'all'}
                 onReset={category !== 'all' ? () => setCategory('all') : undefined}
               />
             }
           />
         </DataGridWorkspace>
-        {editable ? <p className='text-xs text-foreground-muted'>Changes apply when you save.</p> : null}
+        {editable ? <p className='text-xs text-foreground-muted'>{t('Changes apply when you save.')}</p> : null}
       </div>
     </PermissionEditorContext.Provider>
   )

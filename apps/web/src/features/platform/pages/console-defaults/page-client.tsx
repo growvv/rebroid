@@ -8,6 +8,7 @@ import { MutationButton } from '@/components/ui/mutation-button'
 import { useSaveFeedback } from '@/hooks/use-save-feedback'
 import { toast } from '@/hooks/use-toast'
 import { getDisplayErrorMessage } from '@/lib/error-utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { pickGeneralUiSettings, type GeneralUiSettings } from '@/shared/model/settings/orchestrator-ui-settings'
 import { resetGeneralUiSettings, saveGeneralUiSettings } from '@/shared/model/settings/use-orchestrator-ui-settings'
 import { EditorPage } from '@/shared/ui/page/editor-page'
@@ -23,6 +24,7 @@ export const ConsoleDefaultsPageClient = ({
   initialSettings: GeneralUiSettings
   loading?: boolean
 }) => {
+  const t = useT()
   const [settings, setSettings] = useState(initialSettings)
   const [committed, setCommitted] = useState(initialSettings)
   const [isSaving, setIsSaving] = useState(false)
@@ -82,31 +84,33 @@ export const ConsoleDefaultsPageClient = ({
           inlineActions
           section={{ label: 'Administration' }}
           trail={[{ label: 'General', href: '/platform/runtime' }]}
-          title='Console defaults'
-          description='Default list refresh and streaming settings for all users.'
+          title={t('Console defaults')}
+          description={t('Default list refresh and streaming settings for all users.')}
           actions={
             <>
               <Button
                 variant='ghost'
-                aria-label='Restore defaults'
+                aria-label={t('Restore defaults')}
                 className='max-sm:px-2'
                 disabled={loading || isSaving}
                 ref={resetTrigger}
                 onClick={() => setResetOpen(true)}
               >
                 <span>
-                  Restore<span className='max-sm:hidden'> defaults</span>
+                  {t('Restore')}
+                  <span className='max-sm:hidden'> defaults</span>
                 </span>
               </Button>
               <MutationButton
                 disabled={loading || !dirty}
                 pending={isSaving}
-                pendingLabel='Saving…'
+                pendingLabel={t('Saving…')}
                 success={saveFeedback.saved}
                 onClick={() => void saveSettings()}
               >
                 <span>
-                  Save<span className='max-sm:sr-only'> defaults</span>
+                  {t('Save')}
+                  <span className='max-sm:sr-only'> defaults</span>
                 </span>
               </MutationButton>
             </>
@@ -128,10 +132,10 @@ export const ConsoleDefaultsPageClient = ({
           open={resetOpen}
           onOpenChange={setResetOpen}
           finalFocus={resetTrigger}
-          title='Restore console defaults?'
-          description='This restores the default app list refresh interval and streaming settings for everyone.'
-          confirmLabel='Restore defaults'
-          pendingLabel='Restoring…'
+          title={t('Restore console defaults?')}
+          description={t('This restores the default app list refresh interval and streaming settings for everyone.')}
+          confirmLabel={t('Restore defaults')}
+          pendingLabel={t('Restoring…')}
           pending={resetOpen && isSaving}
           tone='warning'
           onConfirm={() => void resetSettings()}

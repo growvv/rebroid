@@ -11,6 +11,7 @@ import { useSaveFeedback } from '@/hooks/use-save-feedback'
 import { toast } from '@/hooks/use-toast'
 import { getDisplayErrorMessage } from '@/lib/error-utils'
 import { androidRenderingSettingsSchema } from '@/shared/contracts/android-rendering-settings'
+import { useT } from '@/shared/model/i18n/locale-context'
 import {
   resetOrchestratorUiSettings,
   saveOrchestratorUiSettings
@@ -49,6 +50,7 @@ export const PlatformRuntimeForm = ({
   appliedRenderingSettings: (RenderingSettings | null)[] | null
   unavailable?: boolean
 }) => {
+  const t = useT()
   const router = useRouter()
   const [refreshing, startRefresh] = useTransition()
   const [form, setForm] = useState({ settings: initialSettings, savedSettings: initialSettings })
@@ -125,16 +127,18 @@ export const PlatformRuntimeForm = ({
       {unavailable ? (
         <Notice
           tone='warning'
-          title='Runtime defaults could not be refreshed'
-          description='Your draft is kept. Settings and maintenance will be available when the runtime service responds.'
+          title={t('Runtime defaults could not be refreshed')}
+          description={t(
+            'Your draft is kept. Settings and maintenance will be available when the runtime service responds.'
+          )}
           actions={
             <MutationButton
               variant='ghost'
               pending={refreshing}
-              pendingLabel='Retrying…'
+              pendingLabel={t('Retrying…')}
               onClick={() => startRefresh(() => router.refresh())}
             >
-              Try again
+              {t('Try again')}
             </MutationButton>
           }
         />
@@ -166,30 +170,34 @@ export const PlatformRuntimeForm = ({
       <ConfirmMutationDialog
         open={renderingSaveOpen}
         onOpenChange={setRenderingSaveOpen}
-        title='Save Android rendering changes?'
-        description='Stop and start affected Redroid apps to apply the new setting. Replacing a container can clear temporary data. Persistent profiles are kept.'
+        title={t('Save Android rendering changes?')}
+        description={t(
+          'Stop and start affected Redroid apps to apply the new setting. Replacing a container can clear temporary data. Persistent profiles are kept.'
+        )}
         details={{
           label: 'ADB recovery steps',
           content:
             'If an app cannot connect to ADB after starting, use Restart sidecar in Administration → Casting, then retry the app. Restarting the sidecar interrupts active display sessions.'
         }}
-        confirmLabel='Save changes'
+        confirmLabel={t('Save changes')}
         confirmDisabled={isBusy || !patch.androidRendering || !renderingValid}
         tone='warning'
         pending={operation === 'save'}
-        pendingLabel='Saving…'
+        pendingLabel={t('Saving…')}
         onConfirm={() => void saveSettings()}
       />
       <ConfirmMutationDialog
         open={restoreOpen}
         onOpenChange={setRestoreOpen}
-        title='Restore runtime defaults?'
-        description='Replace unsaved edits and immediately restore defaults for new apps, APK uploads, and service connections. Existing app definitions and the app data deletion policy are kept.'
-        confirmLabel='Restore defaults'
+        title={t('Restore runtime defaults?')}
+        description={t(
+          'Replace unsaved edits and immediately restore defaults for new apps, APK uploads, and service connections. Existing app definitions and the app data deletion policy are kept.'
+        )}
+        confirmLabel={t('Restore defaults')}
         confirmDisabled={unavailable}
         tone='warning'
         pending={operation === 'restore'}
-        pendingLabel='Restoring…'
+        pendingLabel={t('Restoring…')}
         onConfirm={() => void restoreSettings()}
       />
     </PlatformRuntimePageLayout>

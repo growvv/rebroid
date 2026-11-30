@@ -3,6 +3,7 @@
 import { Notice } from '@/components/ui/notice'
 import { ServiceSettingsPage } from '@/features/platform/services/service-settings-page'
 import { useFeatureFlags } from '@/shared/model/features/feature-flags-context'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { FirewallSettings } from './sections/firewall-settings'
 import type { FirewallPolicyApplication } from '@/shared/contracts/application'
 import type { ServiceContainer, ServiceHealth } from '@/shared/contracts/diagnostics'
@@ -25,6 +26,7 @@ export const FirewallPageClient = ({
   policyFailure?: { requestId?: string }
   loading?: boolean
 }) => {
+  const t = useT()
   const { isFeatureEnabled } = useFeatureFlags()
   const firewallEnabled = isFeatureEnabled('feature.firewall')
 
@@ -46,11 +48,13 @@ export const FirewallPageClient = ({
       {policyFailure ? (
         <Notice
           tone='warning'
-          title='Network policies unavailable'
-          description='Refresh to load the application policies.'
+          title={t('Network policies unavailable')}
+          description={t('Refresh to load the application policies.')}
         >
           {policyFailure.requestId ? (
-            <p className='text-xs text-foreground-muted'>Reference: {policyFailure.requestId}</p>
+            <p className='text-xs text-foreground-muted'>
+              {t('Reference:')} {policyFailure.requestId}
+            </p>
           ) : null}
         </Notice>
       ) : null}

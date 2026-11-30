@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useState } from 'react'
 import { IconCheck, IconRefresh } from '@tabler/icons-react'
 import { Badge } from '@/components/ui/badge'
@@ -19,6 +21,7 @@ import { Section } from '@/components/ui/section'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { SingleSelectCombobox } from '@/components/ui/single-select-combobox'
 import { StateTransition } from '@/components/ui/state-transition'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { ProviderModelPurposes } from './provider-model-purposes'
 import type { AutomationAiProviderModelRole } from './provider-form-model'
 import type { AutomationAiProviderModelDownload, AutomationAiProviderRemoteModel } from '@/shared/contracts/ai-provider'
@@ -54,6 +57,7 @@ export const ProviderModelAddDialog = ({
   ) => boolean | Promise<boolean>
   onDownload: (modelId: string, label?: string) => Promise<void>
 }) => {
+  const t = useT()
   const [source, setSource] = useState<ModelSource>('available')
   const [modelId, setModelId] = useState('')
   const [label, setLabel] = useState('')
@@ -91,8 +95,8 @@ export const ProviderModelAddDialog = ({
     <div className='grid gap-5'>
       <FormField
         controlId='provider-model-label'
-        label='Display name'
-        description='Optional name shown in model pickers.'
+        label={t('Display name')}
+        description={t('Optional name shown in model pickers.')}
         layout='vertical'
       >
         <Input
@@ -121,7 +125,7 @@ export const ProviderModelAddDialog = ({
         className='max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-2xl'
       >
         <DialogHeader>
-          <DialogTitle>Add model</DialogTitle>
+          <DialogTitle>{t('Add model')}</DialogTitle>
           <DialogDescription>
             {openAi
               ? 'Choose a model from your OpenAI project. Adding saves immediately.'
@@ -134,7 +138,7 @@ export const ProviderModelAddDialog = ({
         >
           <FormField
             controlId='provider-model-source'
-            label='Model source'
+            label={t('Model source')}
             layout='vertical'
           >
             <Select
@@ -150,9 +154,11 @@ export const ProviderModelAddDialog = ({
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value='available'>Available on provider</SelectItem>
-                <SelectItem value='manual'>Enter model ID</SelectItem>
-                {providerKind === 'ollama' ? <SelectItem value='download'>Download with Ollama</SelectItem> : null}
+                <SelectItem value='available'>{t('Available on provider')}</SelectItem>
+                <SelectItem value='manual'>{t('Enter model ID')}</SelectItem>
+                {providerKind === 'ollama' ? (
+                  <SelectItem value='download'>{t('Download with Ollama')}</SelectItem>
+                ) : null}
               </SelectContent>
             </Select>
           </FormField>
@@ -160,9 +166,11 @@ export const ProviderModelAddDialog = ({
             <div className='grid gap-3'>
               <FormField
                 controlId='provider-model-available'
-                label='Available model'
+                label={t('Available model')}
                 layout='vertical'
-                description='Search models reported by the saved provider connection. Configured models are excluded.'
+                description={t(
+                  'Search models reported by the saved provider connection. Configured models are excluded.'
+                )}
                 error={remoteModelsError ?? undefined}
               >
                 <SingleSelectCombobox
@@ -187,11 +195,11 @@ export const ProviderModelAddDialog = ({
                 disabled={busy || isLoadingRemoteModels}
                 onClick={() => void onLoadRemoteModels()}
               >
-                <IconRefresh className='size-4' /> Refresh available models
+                <IconRefresh className='size-4' /> {t('Refresh available models')}
               </Button>
               {!isLoadingRemoteModels && !remoteModelsError && availableModels.length === 0 ? (
                 <p className='text-sm text-foreground-muted'>
-                  No unconfigured models found. Enter an exact model ID
+                  {t('No unconfigured models found. Enter an exact model ID')}
                   {providerKind === 'ollama' ? ' or download a model' : ''} instead.
                 </p>
               ) : null}
@@ -199,7 +207,7 @@ export const ProviderModelAddDialog = ({
           ) : (
             <FormField
               controlId='provider-model-id'
-              label='Model ID'
+              label={t('Model ID')}
               layout='vertical'
               error={duplicate ? 'This model is already configured.' : undefined}
               description={
@@ -210,7 +218,7 @@ export const ProviderModelAddDialog = ({
             >
               <Input
                 value={modelId}
-                placeholder='Model ID, including any tag'
+                placeholder={t('Model ID, including any tag')}
                 onChange={event => setModelId(event.target.value)}
               />
             </FormField>
@@ -219,7 +227,7 @@ export const ProviderModelAddDialog = ({
             <>
               <FormField
                 controlId='provider-model-label'
-                label='Display name (optional)'
+                label={t('Display name (optional)')}
                 layout='vertical'
               >
                 <Input
@@ -228,13 +236,17 @@ export const ProviderModelAddDialog = ({
                   placeholder={modelId || undefined}
                 />
               </FormField>
-              <Notice description='Ollama adds this model for planning and device control. Download progress appears in the model list.' />
+              <Notice
+                description={t(
+                  'Ollama adds this model for planning and device control. Download progress appears in the model list.'
+                )}
+              />
             </>
           ) : openAi ? (
             <Section
               surface='plain'
-              title='Model options'
-              description='Available for planning and device control by default.'
+              title={t('Model options')}
+              description={t('Available for planning and device control by default.')}
               collapsible
               headingSpacing='compact'
             >
@@ -251,7 +263,7 @@ export const ProviderModelAddDialog = ({
             disabled={busy}
             onClick={() => onOpenChange(false)}
           >
-            Cancel
+            {t('Cancel')}
           </Button>
           <MutationButton
             type='button'

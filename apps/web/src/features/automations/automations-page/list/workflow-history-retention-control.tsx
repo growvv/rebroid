@@ -20,11 +20,13 @@ import { NumericUnitInput } from '@/components/ui/numeric-unit-input'
 import { toast } from '@/hooks/use-toast'
 import { saveWorkflowHistoryRetentionAction } from '@/server/orchestrator/scheduled-tasks/actions'
 import { defaultWorkflowHistoryRetentionDays } from '@/shared/contracts/scheduled-task'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { SettingsActionButton } from '@/shared/ui/actions/settings-action-button'
 import type { ActionResult } from '@/shared/actions/action-result'
 import type { WorkflowHistoryRetention } from '@/shared/contracts/scheduled-task'
 
 export const WorkflowHistoryRetentionControl = ({ initial }: { initial: ActionResult<WorkflowHistoryRetention> }) => {
+  const t = useT()
   const [open, setOpen] = useState(false)
   const [days, setDays] = useState('')
   const [saveError, setSaveError] = useState<string>()
@@ -62,7 +64,7 @@ export const WorkflowHistoryRetentionControl = ({ initial }: { initial: ActionRe
     >
       <DialogTrigger asChild>
         <SettingsActionButton
-          label='Run history retention'
+          label={t('Run history retention')}
           desktopIcon={IconHistory}
           size='md'
         />
@@ -72,9 +74,11 @@ export const WorkflowHistoryRetentionControl = ({ initial }: { initial: ActionRe
         showCloseButton={!saving}
       >
         <DialogHeader>
-          <DialogTitle>Workflow run history retention</DialogTitle>
+          <DialogTitle>{t('Workflow run history retention')}</DialogTitle>
           <DialogDescription>
-            The built-in maintenance task removes older completed workflow runs across the platform on its schedule.
+            {t(
+              'The built-in maintenance task removes older completed workflow runs across the platform on its schedule.'
+            )}
           </DialogDescription>
         </DialogHeader>
         {initial.ok ? (
@@ -87,7 +91,7 @@ export const WorkflowHistoryRetentionControl = ({ initial }: { initial: ActionRe
           >
             <FormField
               modified={Number(days) !== initial.data.retentionDays}
-              label='Retention days'
+              label={t('Retention days')}
               description={`Keep runs for 1–3,650 days. The default is ${defaultWorkflowHistoryRetentionDays} days.`}
               layout='vertical'
             >
@@ -103,7 +107,7 @@ export const WorkflowHistoryRetentionControl = ({ initial }: { initial: ActionRe
                 onChange={event => setDays(event.target.value)}
               />
             </FormField>
-            {initial.data.enabled ? null : <Notice>Automatic cleanup is paused in Maintenance tasks.</Notice>}
+            {initial.data.enabled ? null : <Notice>{t('Automatic cleanup is paused in Maintenance tasks.')}</Notice>}
             {saveError ? <Notice tone='danger'>{saveError}</Notice> : null}
             <DialogFooter>
               <DialogClose asChild>
@@ -112,22 +116,22 @@ export const WorkflowHistoryRetentionControl = ({ initial }: { initial: ActionRe
                   variant='secondary'
                   disabled={saving}
                 >
-                  Cancel
+                  {t('Cancel')}
                 </Button>
               </DialogClose>
               <MutationButton
                 type='submit'
                 pending={saving}
                 animate
-                pendingLabel='Saving…'
+                pendingLabel={t('Saving…')}
               >
-                Save retention
+                {t('Save retention')}
               </MutationButton>
             </DialogFooter>
           </form>
         ) : (
           <Notice tone='danger'>
-            {initial.error.message} Request ID {initial.requestId}.
+            {initial.error.message} {t('Request ID')} {initial.requestId}.
           </Notice>
         )}
       </DialogContent>

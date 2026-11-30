@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { IconCheck } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { useT } from '@/shared/model/i18n/locale-context'
 import type { AutomationAiModelCatalogProvider } from '@/shared/contracts/ai-provider'
 
 export const AiModelMenu = ({
@@ -17,6 +18,7 @@ export const AiModelMenu = ({
   modelId?: string
   onSelect: (providerId: string, modelId: string) => void
 }) => {
+  const t = useT()
   const [query, setQuery] = useState('')
   const count = catalog.reduce((total, provider) => total + provider.models.length, 0)
   const groups = catalog
@@ -31,15 +33,15 @@ export const AiModelMenu = ({
     <div className='grid gap-2'>
       {count > 6 ? (
         <Input
-          aria-label='Search models'
-          placeholder='Search models'
+          aria-label={t('Search models')}
+          placeholder={t('Search models')}
           value={query}
           onChange={event => setQuery(event.target.value)}
         />
       ) : null}
       <div
         className='grid max-h-60 gap-3 overflow-y-auto transform-gpu overscroll-contain'
-        aria-label='Available models'
+        aria-label={t('Available models')}
       >
         {groups.map(provider => (
           <div

@@ -5,6 +5,7 @@ import { IconLoader2, IconSearch, IconX } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 
 type SearchFieldProps = {
   id?: string
@@ -35,6 +36,7 @@ export const SearchField = ({
   'aria-describedby': describedBy,
   'aria-invalid': invalid
 }: SearchFieldProps) => {
+  const t = useT()
   const [isSearching, startSearch] = useTransition()
   const [showPending, setShowPending] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -125,7 +127,7 @@ export const SearchField = ({
           variant='ghost'
           size='icon-sm'
           className='absolute right-1 top-1/2 size-7 -translate-y-1/2'
-          aria-label='Clear search'
+          aria-label={t('Clear search')}
           disabled={disabled}
           onClick={() => {
             inputRef.current?.focus()

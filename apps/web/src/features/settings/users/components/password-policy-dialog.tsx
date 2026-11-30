@@ -11,6 +11,7 @@ import { toast } from '@/hooks/use-toast'
 import { getDisplayErrorMessage } from '@/lib/error-utils'
 import { saveWebSettingsAction } from '@/server/web-settings/actions/save-web-settings-action'
 import { unwrapActionResult } from '@/shared/actions/action-result'
+import { useT } from '@/shared/model/i18n/locale-context'
 import {
   isPasswordMinimumLength,
   passwordMinimumLengthError,
@@ -27,6 +28,7 @@ export const PasswordPolicyDialog = ({
   onSaved?: (passwordMinimumLength: number) => void
   disabled?: boolean
 }) => {
+  const t = useT()
   const [open, setOpen] = useState(false)
   const [draft, setDraft] = useState(String(initialPasswordMinimumLength))
   const [savedPasswordMinimumLength, setSavedPasswordMinimumLength] = useState(initialPasswordMinimumLength)
@@ -70,7 +72,7 @@ export const PasswordPolicyDialog = ({
     >
       <DialogTrigger asChild>
         <SettingsActionButton
-          label='Password policy'
+          label={t('Password policy')}
           desktopIcon={IconKey}
           disabled={disabled}
         />
@@ -80,13 +82,13 @@ export const PasswordPolicyDialog = ({
         className='sm:max-w-lg'
       >
         <DialogHeader>
-          <DialogTitle>Password policy</DialogTitle>
+          <DialogTitle>{t('Password policy')}</DialogTitle>
         </DialogHeader>
         <FormField
           modified={passwordMinimumLength !== savedPasswordMinimumLength}
           controlId='password-policy-minimum-length'
-          label='Minimum password length'
-          description='Applies to new passwords and resets. Set to 0 to allow passwords as short as one character.'
+          label={t('Minimum password length')}
+          description={t('Applies to new passwords and resets. Set to 0 to allow passwords as short as one character.')}
           error={hasValue && !isValid ? passwordMinimumLengthError : undefined}
           layout='vertical'
         >
@@ -109,18 +111,18 @@ export const PasswordPolicyDialog = ({
             disabled={isSaving}
             onClick={() => setDialogOpen(false)}
           >
-            Cancel
+            {t('Cancel')}
           </Button>
           <MutationButton
             type='button'
             pending={isSaving}
             animate
-            pendingLabel='Saving…'
+            pendingLabel={t('Saving…')}
             disabled={!canSave}
             onClick={() => void savePasswordPolicy()}
           >
             <IconDeviceFloppy className='size-4' />
-            Save policy
+            {t('Save policy')}
           </MutationButton>
         </DialogFooter>
       </DialogContent>

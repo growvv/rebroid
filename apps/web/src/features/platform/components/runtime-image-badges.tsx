@@ -1,4 +1,7 @@
+'use client'
+
 import { Badge } from '@/components/ui/badge'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { resolvePlatformImageRuntimeMetadata } from '@/shared/model/runtime-image/runtime-image-metadata'
 import type { PlatformImage } from '@/shared/contracts/platform'
 
@@ -17,16 +20,21 @@ const spoofingVariant = {
 } as const
 
 export const RuntimeImageBadges = ({ image }: { image: PlatformImage }) => {
+  const t = useT()
   const { metadata } = resolvePlatformImageRuntimeMetadata(image)
   const isRedroid = metadata.runtimeKind === 'redroid'
 
   return (
     <div className='flex flex-wrap items-center gap-1.5'>
       <Badge variant={isRedroid ? 'info' : 'neutral'}>{isRedroid ? 'Redroid' : 'Generic'}</Badge>
-      {metadata.androidVersion ? <Badge variant='neutral'>Android {metadata.androidVersion}</Badge> : null}
+      {metadata.androidVersion ? (
+        <Badge variant='neutral'>
+          {t('Android')} {metadata.androidVersion}
+        </Badge>
+      ) : null}
       {metadata.architecture ? <Badge variant='neutral'>{metadata.architecture}</Badge> : null}
       {metadata.gmsMode === 'microg' ? <Badge variant='success'>microG</Badge> : null}
-      {metadata.gmsMode === 'gapps' ? <Badge variant='success'>Google Play</Badge> : null}
+      {metadata.gmsMode === 'gapps' ? <Badge variant='success'>{t('Google Play')}</Badge> : null}
       <Badge variant={spoofingVariant[metadata.signatureSpoofing]}>{spoofingLabel[metadata.signatureSpoofing]}</Badge>
     </div>
   )

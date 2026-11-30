@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { IconCheck, IconLock, IconShieldCheck, IconX } from '@tabler/icons-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { approvalRequestFromEvent } from '../ai-agent-chat-presentation'
 import type { AutomationRunEvent } from '@/shared/contracts/automation'
 
@@ -14,6 +15,7 @@ export const ApprovalEventView = ({
   event: AutomationRunEvent
   onApprove?: (program: string) => void
 }) => {
+  const t = useT()
   const approval = approvalRequestFromEvent(event)
   const [decision, setDecision] = useState<'approved' | 'rejected' | null>(null)
   if (!approval) return null
@@ -25,7 +27,7 @@ export const ApprovalEventView = ({
 
   return (
     <section
-      aria-label='Approval required'
+      aria-label={t('Approval required')}
       className='overflow-hidden rounded-panel border border-warning/(--feedback-border-opacity) bg-warning/8 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-1'
     >
       <div className='flex items-start gap-3 p-3'>
@@ -34,7 +36,7 @@ export const ApprovalEventView = ({
         </span>
         <div className='min-w-0 flex-1'>
           <div className='flex flex-wrap items-center gap-2'>
-            <h4 className='text-xs font-medium text-foreground'>Approval required</h4>
+            <h4 className='text-xs font-medium text-foreground'>{t('Approval required')}</h4>
             <Badge
               variant='warning'
               className='font-mono text-xs font-medium'
@@ -45,7 +47,7 @@ export const ApprovalEventView = ({
           <p className='mt-1 text-xs leading-5 text-foreground-muted'>{approval.reason}</p>
           <p className='mt-1 flex items-center gap-1.5 text-xs text-foreground-muted/80'>
             <IconLock className='size-3' />
-            Approval applies to one follow-up run and the read-only command allowlist.
+            {t('Approval applies to one follow-up run and the read-only command allowlist.')}
           </p>
         </div>
       </div>
@@ -65,7 +67,7 @@ export const ApprovalEventView = ({
             variant='ghost'
             onClick={() => setDecision('rejected')}
           >
-            Keep blocked
+            {t('Keep blocked')}
           </Button>
           <Button
             type='button'
@@ -75,7 +77,7 @@ export const ApprovalEventView = ({
             onClick={approve}
           >
             <IconShieldCheck className='size-4' />
-            Allow once
+            {t('Allow once')}
           </Button>
         </div>
       )}

@@ -27,6 +27,7 @@ import {
 import { FormLoadingContext } from '@/components/ui/form-loading-boundary'
 import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { AutomationCommandIcon } from '../catalog/automation-command-catalog'
 import { AutomationStepSettingsDialog } from '../editors/automation-step-dialogs'
 import { getStepDraggableId, getStepRowDropId } from '../list/automation-step-drop-target'
@@ -53,6 +54,7 @@ export function AutomationStepOutlineRow({
   onDuplicate: () => void
   onDelete: () => void
 }) {
+  const t = useT()
   const {
     attributes,
     listeners,
@@ -117,7 +119,7 @@ export function AutomationStepOutlineRow({
             ref={setActivatorNodeRef}
             className='flex size-8 touch-none cursor-grab items-center justify-center rounded-control text-foreground-muted hover:bg-surface-band/60 active:cursor-grabbing'
             data-reorder-focus='drag'
-            aria-label='Drag step'
+            aria-label={t('Drag step')}
             {...attributes}
             {...listeners}
           >
@@ -167,7 +169,7 @@ export function AutomationStepOutlineRow({
                     aria-hidden='true'
                     className='size-3.5 shrink-0'
                   />
-                  Broken reference
+                  {t('Broken reference')}
                 </span>
               ) : null}
             </span>
@@ -198,7 +200,7 @@ export function AutomationStepOutlineRow({
               variant='ghost'
               size='icon-md'
               data-reorder-focus='up'
-              aria-label='Move step up'
+              aria-label={t('Move step up')}
               disabled={!canMoveUp}
               className='max-sm:hidden'
               onClick={event => {
@@ -213,7 +215,7 @@ export function AutomationStepOutlineRow({
               variant='ghost'
               size='icon-md'
               data-reorder-focus='down'
-              aria-label='Move step down'
+              aria-label={t('Move step down')}
               disabled={!canMoveDown}
               className='max-sm:hidden'
               onClick={event => {
@@ -237,7 +239,7 @@ export function AutomationStepOutlineRow({
                   size='icon-md'
                   ref={menuTriggerRef}
                   data-reorder-focus='menu'
-                  aria-label='Step menu'
+                  aria-label={t('Step menu')}
                   onClick={event => event.stopPropagation()}
                   onKeyDown={event => event.stopPropagation()}
                 >
@@ -254,7 +256,7 @@ export function AutomationStepOutlineRow({
                   onSelect={() => setStepSettingsOpen(true)}
                 >
                   <IconSettings className='size-4' />
-                  Step settings
+                  {t('Step settings')}
                 </DropdownMenuItem>
                 {step.kind === 'action' ? (
                   <DropdownMenuItem
@@ -265,7 +267,7 @@ export function AutomationStepOutlineRow({
                     }}
                   >
                     <IconFileCode className='size-4' />
-                    Edit YAML
+                    {t('Edit YAML')}
                   </DropdownMenuItem>
                 ) : null}
                 <DropdownMenuItem
@@ -276,7 +278,7 @@ export function AutomationStepOutlineRow({
                   }}
                 >
                   <IconArrowUp className='size-4' />
-                  Move step up
+                  {t('Move step up')}
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   className='gap-2 px-3 py-2 sm:hidden'
@@ -286,7 +288,7 @@ export function AutomationStepOutlineRow({
                   }}
                 >
                   <IconArrowDown className='size-4' />
-                  Move step down
+                  {t('Move step down')}
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
@@ -294,21 +296,21 @@ export function AutomationStepOutlineRow({
                   onSelect={onCopy}
                 >
                   <IconCopy className='size-4' />
-                  Copy
+                  {t('Copy')}
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   className='gap-2 px-3 py-2'
                   onSelect={onDuplicate}
                 >
                   <IconCopyCheck className='size-4' />
-                  Duplicate
+                  {t('Duplicate')}
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   className='gap-2 px-3 py-2 text-danger'
                   onSelect={onDelete}
                 >
                   <IconTrash className='size-4' />
-                  Delete
+                  {t('Delete')}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>

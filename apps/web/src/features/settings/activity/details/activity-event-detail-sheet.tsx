@@ -1,3 +1,5 @@
+'use client'
+
 import { Badge } from '@/components/ui/badge'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import {
@@ -6,6 +8,7 @@ import {
   auditValueLabel,
   auditTargetLabel
 } from '@/shared/model/audit-event-presentation'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DateTimeValue } from '@/shared/ui/date-time-value'
 import { DetailFields } from '@/shared/ui/detail-fields'
 import { JsonViewer } from '@/shared/ui/json-viewer'
@@ -90,6 +93,7 @@ const ActivityEventDetailContent = ({ event }: { event: AuditEvent }) => (
 )
 
 export const ActivityEventDetailSheet = () => {
+  const t = useT()
   const { selectedEvent, setSelectedEvent } = useActivityController()
 
   return (
@@ -102,7 +106,7 @@ export const ActivityEventDetailSheet = () => {
       <SheetContent className='w-full overflow-y-auto transform-gpu sm:w-[42rem] sm:max-w-[calc(100vw-2rem)]'>
         <SheetHeader className='pr-6 text-left'>
           <SheetTitle>{selectedEvent ? auditActionLabel(selectedEvent.action) : 'Activity details'}</SheetTitle>
-          <SheetDescription>Audit event metadata and recorded request data.</SheetDescription>
+          <SheetDescription>{t('Audit event metadata and recorded request data.')}</SheetDescription>
         </SheetHeader>
         {selectedEvent && <ActivityEventDetailContent event={selectedEvent} />}
       </SheetContent>

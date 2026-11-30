@@ -1,5 +1,8 @@
+'use client'
+
 import { Section } from '@/components/ui/section'
 import { Visible } from '@/components/ui/visible'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { AppInfoRow } from './app-info-row'
 import type { AppDefinition } from '@/features/applications/domain/app-definition'
 
@@ -107,10 +110,11 @@ export const AppInfoRuntimeSection = ({
   app?: AppDefinition
   canViewBackendDetails: boolean
 }) => {
+  const t = useT()
   return (
     <Section
       surface='plain'
-      title='Runtime'
+      title={t('Runtime')}
       headingSpacing='default'
       contentClassName='flex-col'
     >
@@ -118,18 +122,18 @@ export const AppInfoRuntimeSection = ({
         <RuntimeBackendRows app={app} />
       </Visible>
       <AppInfoRow
-        label='Profile'
+        label={t('Profile')}
         value={getProfileValue(app)}
       />
       <AppInfoRow
-        label='Resources'
+        label={t('Resources')}
         value={getResourcesValue(app)}
       />
       <Visible when={canViewBackendDetails && app?.containerArgs}>
         <ContainerArgsRow containerArgs={getContainerArgs(app)} />
       </Visible>
       <AppInfoRow
-        label='Idle timeout'
+        label={t('Idle timeout')}
         value={getIdleTimeoutValue(app)}
       />
     </Section>

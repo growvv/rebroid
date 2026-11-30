@@ -14,6 +14,7 @@ import { ViewerStreamOverlay } from '@/features/applications/viewer/display/disp
 import { DisplayViewerVisibility } from '@/features/applications/viewer/display/display-viewer-visibility'
 import { ViewerControlBar } from '@/features/applications/viewer/display/viewer-control-bar/viewer-control-bar'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { StateView } from '@/shared/ui/state-view'
 import type { DisplayViewerSurface } from '@/features/applications/viewer/display/display-viewer-surfaces'
 
@@ -28,6 +29,7 @@ export const SurfacePanel = ({
   chromeActions?: ReactNode
   onDockMiniPlayer?: () => void
 }) => {
+  const t = useT()
   const viewer = useDisplayViewerSurface(surface)
   const {
     applicationId,
@@ -111,7 +113,7 @@ export const SurfacePanel = ({
                 !isActive && 'invisible'
               )}
             >
-              Active
+              {t('Active')}
             </span>
           </Button>
         ) : null}
@@ -156,8 +158,8 @@ export const SurfacePanel = ({
                       scope='immersive'
                       headingLevel={2}
                       icon={<IconPictureInPicture />}
-                      title='Main display is minimized'
-                      description='The mini-player is showing the main display.'
+                      title={t('Main display is minimized')}
+                      description={t('The mini-player is showing the main display.')}
                       actions={[{ label: 'Return to app viewer', onClick: () => pinnedViewer?.restore(applicationId) }]}
                     />
                   )
@@ -192,7 +194,7 @@ export const SurfacePanel = ({
             {miniPlayer ? (
               <div className='absolute top-2 right-2'>
                 <IconActionButton
-                  label='Close mini player'
+                  label={t('Close mini player')}
                   onClick={miniPlayer}
                 >
                   <IconX className='size-4' />

@@ -1,3 +1,4 @@
+import { getServerT } from '@/shared/model/i18n/server'
 import { PageHeader } from '@/shared/ui/page/page-header'
 import { PageContent, StandardPage } from '@/shared/ui/page/page-layout'
 import { StateView } from '@/shared/ui/state-view'
@@ -10,6 +11,7 @@ type UserDetailPageEntryProps = {
 }
 
 export default async function UserDetailPageEntry({ params }: UserDetailPageEntryProps) {
+  const t = await getServerT()
   const { id } = await params
   const { user, groups, sessions } = await getUserDetailPageData(id)
 
@@ -19,14 +21,14 @@ export default async function UserDetailPageEntry({ params }: UserDetailPageEntr
         <PageHeader
           section={{ label: 'Users & groups' }}
           trail={[{ label: 'Users', href: '/security/users' }]}
-          title='User'
+          title={t('User')}
         />
         <PageContent>
           <StateView
             scope='page'
             kind='not-found'
-            title='User not found'
-            description='The account may have been removed or the link may be stale.'
+            title={t('User not found')}
+            description={t('The account may have been removed or the link may be stale.')}
             actions={[
               {
                 label: 'Back to users',

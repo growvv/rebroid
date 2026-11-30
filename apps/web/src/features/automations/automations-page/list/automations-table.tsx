@@ -11,6 +11,7 @@ import { RowActionButton } from '@/components/ui/row-actions'
 import { toast } from '@/hooks/use-toast'
 import { deleteAutomationAction } from '@/server/orchestrator/automations/automation-management-actions'
 import { successfulBulkIds, summarizeBulkResults } from '@/shared/actions/bulk-action-results'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DataGrid } from '@/shared/ui/data-grid/data-grid'
 import { DataGridEmptyState } from '@/shared/ui/data-grid/data-grid-empty-state'
 import { DataGridPagination } from '@/shared/ui/data-grid/data-grid-pagination'
@@ -56,6 +57,7 @@ export function AutomationsTable({
   automationsPage: AutomationsGridPage
   gridQuery: AutomationsGridQuery
 }) {
+  const t = useT()
   const router = useRouter()
   const grid = useResourceGridController({
     items: automationsPage.items,
@@ -249,8 +251,8 @@ export function AutomationsTable({
               headingLevel={2}
               artwork='workflow'
               artworkSize='page'
-              title='No workflows yet'
-              description='Create a workflow to reuse a sequence of device actions.'
+              title={t('No workflows yet')}
+              description={t('Create a workflow to reuse a sequence of device actions.')}
             />
           }
           rowContextMenu={row => {
@@ -264,7 +266,8 @@ export function AutomationsTable({
                     onSelect={() => setBulkDeleteOpen(true)}
                   >
                     <IconTrash className='size-4' />
-                    Delete selected ({selectedAutomations.length})
+                    {t('Delete selected (')}
+                    {selectedAutomations.length})
                   </ContextMenuItem>
                 ) : null}
                 <ContextMenuItem
@@ -272,7 +275,7 @@ export function AutomationsTable({
                   onSelect={() => router.push(`/automations/${encodeURIComponent(row.original.id)}/traces`)}
                 >
                   <IconActivityHeartbeat className='size-4' />
-                  Run history
+                  {t('Run history')}
                 </ContextMenuItem>
                 <ContextMenuItem
                   className='text-danger focus:text-danger'
@@ -280,7 +283,7 @@ export function AutomationsTable({
                   onSelect={() => setPendingDelete(row.original)}
                 >
                   <IconTrash className='size-4' />
-                  Delete
+                  {t('Delete')}
                 </ContextMenuItem>
               </>
             )
@@ -310,9 +313,9 @@ export function AutomationsTable({
       <ConfirmMutationDialog
         open={Boolean(pendingDelete)}
         title={`Delete ${pendingDelete?.name ?? 'workflow'}?`}
-        description='Rebroid deletes the workflow and its triggers and keeps past runs.'
-        confirmLabel='Delete workflow'
-        pendingLabel='Deleting…'
+        description={t('Rebroid deletes the workflow and its triggers and keeps past runs.')}
+        confirmLabel={t('Delete workflow')}
+        pendingLabel={t('Deleting…')}
         pending={busy}
         onOpenChange={open => !open && setPendingDelete(null)}
         onConfirm={() => {
@@ -322,9 +325,9 @@ export function AutomationsTable({
       <ConfirmMutationDialog
         open={bulkDeleteOpen}
         title={`Delete ${selectedAutomations.length} selected workflows?`}
-        description='Rebroid deletes the selected workflows and their triggers and keeps past runs.'
-        confirmLabel='Delete workflows'
-        pendingLabel='Deleting…'
+        description={t('Rebroid deletes the selected workflows and their triggers and keeps past runs.')}
+        confirmLabel={t('Delete workflows')}
+        pendingLabel={t('Deleting…')}
         pending={busy}
         onOpenChange={open => !open && setBulkDeleteOpen(false)}
         onConfirm={() => {

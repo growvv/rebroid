@@ -1,9 +1,12 @@
+'use client'
+
 import { useMemo, useState } from 'react'
 import { IconPencil, IconTrash } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
 import { ContextMenuItem } from '@/components/ui/context-menu'
 import { Section } from '@/components/ui/section'
 import { aiProviderKindLabel } from '@/shared/model/ai-model-catalog'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DataGrid } from '@/shared/ui/data-grid/data-grid'
 import { DataGridEmptyState } from '@/shared/ui/data-grid/data-grid-empty-state'
 import { DataGridWorkspace } from '@/shared/ui/data-grid/data-grid-workspace'
@@ -40,6 +43,7 @@ export const ProvidersGrid = ({
   onEdit: (provider: AutomationAiProvider) => void
   onDelete: (provider: AutomationAiProvider) => void
 }) => {
+  const t = useT()
   const [searchDraft, setSearchDraft] = useState('')
   const [search, setSearch] = useState('')
   const columns = useMemo<ColumnDef<AutomationAiProvider>[]>(
@@ -136,8 +140,8 @@ export const ProvidersGrid = ({
   return (
     <Section
       surface='plain'
-      title='Providers'
-      description='Manage connections, registered models, and defaults for each provider.'
+      title={t('Providers')}
+      description={t('Manage connections, registered models, and defaults for each provider.')}
       contentClassName='gap-4'
     >
       <DataGridWorkspace
@@ -155,7 +159,7 @@ export const ProvidersGrid = ({
               disabled={busyId === 'bulk'}
               onClick={onEnableSelected}
             >
-              Enable selected
+              {t('Enable selected')}
             </Button>
             <Button
               type='button'
@@ -163,7 +167,7 @@ export const ProvidersGrid = ({
               disabled={busyId === 'bulk'}
               onClick={onDisableSelected}
             >
-              Disable selected
+              {t('Disable selected')}
             </Button>
             <Button
               type='button'
@@ -171,7 +175,7 @@ export const ProvidersGrid = ({
               disabled={busyId === 'bulk'}
               onClick={onDeleteSelected}
             >
-              Delete selected
+              {t('Delete selected')}
             </Button>
           </>
         }
@@ -190,8 +194,8 @@ export const ProvidersGrid = ({
             <DataGridEmptyState
               artwork='models'
               artworkSize='page'
-              title='No providers configured'
-              description='Add a provider to connect your models.'
+              title={t('No providers configured')}
+              description={t('Add a provider to connect your models.')}
             />
           }
           rowContextMenu={row => {
@@ -200,7 +204,7 @@ export const ProvidersGrid = ({
               <>
                 <ContextMenuItem onSelect={() => onEdit(provider)}>
                   <IconPencil className='size-4' />
-                  Edit
+                  {t('Edit')}
                 </ContextMenuItem>
                 <ContextMenuItem
                   className='text-danger focus:text-danger'
@@ -208,7 +212,7 @@ export const ProvidersGrid = ({
                   onSelect={() => onDelete(provider)}
                 >
                   <IconTrash className='size-4' />
-                  Delete
+                  {t('Delete')}
                 </ContextMenuItem>
               </>
             )

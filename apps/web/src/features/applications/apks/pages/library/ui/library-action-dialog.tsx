@@ -5,6 +5,7 @@ import { FormField } from '@/components/ui/form-field'
 import { RadioGroup, RadioOption } from '@/components/ui/radio-group'
 import { Textarea } from '@/components/ui/textarea'
 import { formatBytes } from '@/lib/format-bytes'
+import { useT } from '@/shared/model/i18n/locale-context'
 import {
   availableBlockScopes,
   blockRuleValue,
@@ -39,6 +40,7 @@ export const ApkLibraryActionDialog = ({
   close: () => void
   confirm: () => void
 }) => {
+  const t = useT()
   const action = pendingAction?.action ?? 'delete'
   const selected = pendingAction?.entries ?? []
   const skipped = selected.flatMap(entry => {
@@ -64,7 +66,7 @@ export const ApkLibraryActionDialog = ({
       title={`${label}?`}
       description={description}
       confirmLabel={label}
-      pendingLabel='Applying…'
+      pendingLabel={t('Applying…')}
       pending={pending}
       tone={action === 'unblock' ? 'warning' : 'danger'}
       confirmDisabled={!eligible.length || (action === 'block' && !reason.trim())}
@@ -76,7 +78,7 @@ export const ApkLibraryActionDialog = ({
     >
       {action !== 'delete' ? (
         <RadioGroup
-          aria-label='Block scope'
+          aria-label={t('Block scope')}
           value={scope}
           onValueChange={setScope}
           disabled={pending}
@@ -88,7 +90,7 @@ export const ApkLibraryActionDialog = ({
           >
             <span className='grid gap-1 py-2'>
               <span>{scopeLabels.sha256}</span>
-              <span className='text-xs text-foreground-muted'>Matches only the selected file checksum.</span>
+              <span className='text-xs text-foreground-muted'>{t('Matches only the selected file checksum.')}</span>
             </span>
           </RadioOption>
           <RadioOption
@@ -97,14 +99,16 @@ export const ApkLibraryActionDialog = ({
           >
             <span className='grid gap-1 py-2'>
               <span>{scopeLabels.package}</span>
-              <span className='text-xs text-foreground-muted'>Matches every version and signer of that package.</span>
+              <span className='text-xs text-foreground-muted'>
+                {t('Matches every version and signer of that package.')}
+              </span>
             </span>
           </RadioOption>
         </RadioGroup>
       ) : null}
       {action === 'block' ? (
         <FormField
-          label='Reason'
+          label={t('Reason')}
           layout='vertical'
           required
         >
@@ -132,7 +136,7 @@ export const ApkLibraryActionDialog = ({
       ) : null}
       {action === 'block' && apps.size ? (
         <p className='text-sm text-foreground-muted [overflow-wrap:anywhere]'>
-          Apps that will need a replacement for future installs: {Array.from(apps.values()).join(', ')}.
+          {t('Apps that will need a replacement for future installs:')} {Array.from(apps.values()).join(', ')}.
         </p>
       ) : null}
       {action === 'delete' && eligible.length ? (
@@ -149,7 +153,7 @@ export const ApkLibraryActionDialog = ({
       ) : null}
       {skipped.length ? (
         <div className='grid gap-1 text-sm [overflow-wrap:anywhere]'>
-          <p className='font-medium'>Will be skipped</p>
+          <p className='font-medium'>{t('Will be skipped')}</p>
           <ul className='grid gap-1 pl-4 list-disc text-foreground-muted'>
             {skipped.map(({ entry, exclusion }) => (
               <li key={entry.id}>

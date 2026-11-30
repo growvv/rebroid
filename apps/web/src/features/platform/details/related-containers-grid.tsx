@@ -5,6 +5,7 @@ import { IconEye } from '@tabler/icons-react'
 import Link from 'next/link'
 import { ContextMenuItem } from '@/components/ui/context-menu'
 import { ContainerStateBadge } from '@/features/platform/components/runtime-containers-table-parts'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { ApplicationReference } from '@/shared/ui/application-reference'
 import { DataGrid } from '@/shared/ui/data-grid/data-grid'
 import { DataGridEmptyState } from '@/shared/ui/data-grid/data-grid-empty-state'
@@ -23,6 +24,7 @@ export const RelatedContainersGrid = ({
   relation: 'application' | 'image'
   loading?: boolean
 }) => {
+  const t = useT()
   const [searchDraft, setSearchDraft] = useState('')
   const [search, setSearch] = useState('')
   const visibleContainers = useMemo(() => {
@@ -127,15 +129,15 @@ export const RelatedContainersGrid = ({
         emptyState={
           <DataGridEmptyState
             artwork='inventory'
-            title='No related containers'
-            description='No containers currently use this resource.'
+            title={t('No related containers')}
+            description={t('No containers currently use this resource.')}
           />
         }
         rowContextMenu={row => (
           <ContextMenuItem asChild>
             <Link href={`/runtime/containers/${row.original.id}`}>
               <IconEye className='size-4' />
-              Details
+              {t('Details')}
             </Link>
           </ContextMenuItem>
         )}

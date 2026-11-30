@@ -10,6 +10,7 @@ import { toast } from '@/hooks/use-toast'
 import { getDisplayErrorMessage } from '@/lib/error-utils'
 import { updateUserGroupAction } from '@/server/users/actions/update-user-group-action'
 import { unwrapActionResult } from '@/shared/actions/action-result'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { useResourceLimitBounds } from '@/shared/model/settings/use-resource-limit-bounds'
 import { administratorsGroupId, resolveEffectiveAccess } from '@/shared/permissions/effective-access'
 import { EditorPage } from '@/shared/ui/page/editor-page'
@@ -25,6 +26,7 @@ import { buildGroupUpdateInput, toGroupDraft, type GroupDraft } from './group-ed
 import type { UserGroup } from '@/shared/contracts/auth-user'
 
 export const GroupEditPage = ({ group }: { group: UserGroup }) => {
+  const t = useT()
   const router = useRouter()
   const [draft, setDraft] = useState(() => toGroupDraft(group))
   const [savedDraft, setSavedDraft] = useState(() => toGroupDraft(group))
@@ -70,16 +72,16 @@ export const GroupEditPage = ({ group }: { group: UserGroup }) => {
           trail={[{ label: 'Groups', href: '/security/groups' }]}
           breadcrumbLabel={group.name}
           title={draft.name || group.name}
-          description='Default permissions and quotas for group members.'
+          description={t('Default permissions and quotas for group members.')}
           actions={
             <MutationButton
               pending={isSaving}
-              pendingLabel='Saving…'
+              pendingLabel={t('Saving…')}
               success={saveFeedback.saved}
               onClick={() => void saveGroup()}
             >
               <IconDeviceFloppy className='size-4' />
-              Save Group
+              {t('Save Group')}
             </MutationButton>
           }
         />
@@ -118,8 +120,10 @@ export const GroupEditPage = ({ group }: { group: UserGroup }) => {
                 group.id === administratorsGroupId ? (
                   <StateView
                     kind='not-applicable'
-                    title='Unlimited quotas'
-                    description='Administrators have unlimited quotas. Group resource limits do not restrict administrator users.'
+                    title={t('Unlimited quotas')}
+                    description={t(
+                      'Administrators have unlimited quotas. Group resource limits do not restrict administrator users.'
+                    )}
                   />
                 ) : (
                   <QuotaFields

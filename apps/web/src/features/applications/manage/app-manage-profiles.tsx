@@ -14,6 +14,7 @@ import { useApplicationViewerContext } from '@/features/applications/detail/appl
 import { useRemoveApplicationProfile } from '@/features/applications/manage/use-remove-application-profile'
 import { AppViewerHeading } from '@/features/applications/viewer/components/heading'
 import { getDisplayErrorMessage } from '@/lib/error-utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { hasPermission } from '@/shared/permissions/permissions'
 import { EditorPage } from '@/shared/ui/page/editor-page'
 import { PageContent } from '@/shared/ui/page/page-layout'
@@ -21,6 +22,7 @@ import { StateView } from '@/shared/ui/state-view'
 import type { AppDefinition } from '@/features/applications/domain/app-definition'
 
 export const AppManageProfiles = () => {
+  const t = useT()
   const { app, permissions } = useApplicationViewerContext()
   const removeProfile = useRemoveApplicationProfile()
   const [deleteError, setDeleteError] = useState<string | null>(null)
@@ -68,10 +70,10 @@ export const AppManageProfiles = () => {
       <ConfirmMutationDialog
         open={Boolean(profileToDelete)}
         onOpenChange={open => !open && setProfileToDelete(null)}
-        title='Remove profile?'
+        title={t('Remove profile?')}
         description={`Permanently delete “${profileToDelete}” and its saved data.`}
-        confirmLabel='Remove profile'
-        pendingLabel='Removing…'
+        confirmLabel={t('Remove profile')}
+        pendingLabel={t('Removing…')}
         error={deleteError}
         pending={deleting}
         onConfirm={() => void deleteProfile()}

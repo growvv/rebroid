@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 import { IconDeviceFloppy } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
@@ -6,6 +8,7 @@ import { Input } from '@/components/ui/input'
 import { MutationButton } from '@/components/ui/mutation-button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Skeleton } from '@/components/ui/skeleton'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { PlatformResourceSection } from '@/shared/ui/platform/platform-resource-section'
 import { RuntimeImagePicker } from '@/shared/ui/runtime-image/runtime-image-picker'
 import type { BuilderValues } from '../model/builder-values'
@@ -35,18 +38,19 @@ export const RecipeSection = ({
   disabled = false,
   loading = false
 }: RecipeSectionProps) => {
+  const t = useT()
   const [template, setTemplate] = useState('14')
   return (
     <PlatformResourceSection
       surface='plain'
-      title='Image recipe'
-      description='Name the output image and configure its runtime metadata.'
+      title={t('Image recipe')}
+      description={t('Name the output image and configure its runtime metadata.')}
       contentClassName='gap-6'
     >
       <FormField
         controlId='builder-template'
-        label='Starter template'
-        description='Applying a template replaces the recipe fields and Dockerfile.'
+        label={t('Starter template')}
+        description={t('Applying a template replaces the recipe fields and Dockerfile.')}
         layout='vertical'
       >
         <Select
@@ -58,8 +62,8 @@ export const RecipeSection = ({
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value='14'>Android 14 · microG overlay</SelectItem>
-            <SelectItem value='13'>Android 13 · microG overlay</SelectItem>
+            <SelectItem value='14'>{t('Android 14 · microG overlay')}</SelectItem>
+            <SelectItem value='13'>{t('Android 13 · microG overlay')}</SelectItem>
           </SelectContent>
         </Select>
       </FormField>
@@ -70,13 +74,13 @@ export const RecipeSection = ({
         disabled={disabled || loading}
         onClick={() => onApplyTemplate(template)}
       >
-        Apply template
+        {t('Apply template')}
       </Button>
       {recipes.length > 0 ? (
         <FormField
           controlId='builder-saved-recipe'
-          label='Load saved recipe'
-          description='Replaces the current recipe and selected files.'
+          label={t('Load saved recipe')}
+          description={t('Replaces the current recipe and selected files.')}
           layout='vertical'
         >
           <Select
@@ -84,7 +88,7 @@ export const RecipeSection = ({
             onValueChange={onSelectRecipe}
           >
             <SelectTrigger className='w-full'>
-              <SelectValue placeholder='Choose a saved recipe' />
+              <SelectValue placeholder={t('Choose a saved recipe')} />
             </SelectTrigger>
             <SelectContent>
               {recipes.map(recipe => (
@@ -101,8 +105,8 @@ export const RecipeSection = ({
       ) : null}
       <FormField
         controlId='builder-name'
-        label='Recipe name'
-        description='A recognizable name for reusing this configuration.'
+        label={t('Recipe name')}
+        description={t('A recognizable name for reusing this configuration.')}
         layout='vertical'
       >
         {loading ? (
@@ -117,8 +121,8 @@ export const RecipeSection = ({
       </FormField>
       <FormField
         controlId='builder-target-image'
-        label='Target image'
-        description='Local image name and tag to create.'
+        label={t('Target image')}
+        description={t('Local image name and tag to create.')}
         layout='vertical'
       >
         {loading ? (
@@ -133,8 +137,8 @@ export const RecipeSection = ({
       </FormField>
       <FormField
         controlId='builder-base-image'
-        label='Base image'
-        description='Keep the Dockerfile FROM instruction aligned with this metadata.'
+        label={t('Base image')}
+        description={t('Keep the Dockerfile FROM instruction aligned with this metadata.')}
         layout='vertical'
       >
         {loading ? (
@@ -151,7 +155,7 @@ export const RecipeSection = ({
       <div className='grid gap-x-form-column gap-y-4 sm:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2'>
         <FormField
           controlId='builder-android-version'
-          label='Android version'
+          label={t('Android version')}
           layout='vertical'
         >
           <Input
@@ -162,7 +166,7 @@ export const RecipeSection = ({
         </FormField>
         <FormField
           controlId='builder-architecture'
-          label='Architecture'
+          label={t('Architecture')}
           layout='vertical'
         >
           <Input
@@ -174,8 +178,8 @@ export const RecipeSection = ({
       </div>
       <FormField
         controlId='builder-signature-spoofing'
-        label='Signature spoofing'
-        description='Describes support in the base image. An overlay cannot add framework support.'
+        label={t('Signature spoofing')}
+        description={t('Describes support in the base image. An overlay cannot add framework support.')}
         layout='vertical'
       >
         <Select
@@ -187,10 +191,10 @@ export const RecipeSection = ({
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value='external_required'>Required in base image</SelectItem>
-            <SelectItem value='present_unverified'>Present · not verified</SelectItem>
-            <SelectItem value='verified'>Verified</SelectItem>
-            <SelectItem value='not_applicable'>Not applicable</SelectItem>
+            <SelectItem value='external_required'>{t('Required in base image')}</SelectItem>
+            <SelectItem value='present_unverified'>{t('Present · not verified')}</SelectItem>
+            <SelectItem value='verified'>{t('Verified')}</SelectItem>
+            <SelectItem value='not_applicable'>{t('Not applicable')}</SelectItem>
           </SelectContent>
         </Select>
       </FormField>
@@ -200,10 +204,10 @@ export const RecipeSection = ({
         className='self-start'
         disabled={disabled || loading}
         pending={isSavingRecipe}
-        pendingLabel='Saving recipe…'
+        pendingLabel={t('Saving recipe…')}
         onClick={onSaveRecipe}
       >
-        <IconDeviceFloppy className='size-4' /> Save recipe
+        <IconDeviceFloppy className='size-4' /> {t('Save recipe')}
       </MutationButton>
     </PlatformResourceSection>
   )

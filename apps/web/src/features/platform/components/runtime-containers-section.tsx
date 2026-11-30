@@ -8,6 +8,7 @@ import { ConfirmMutationDialog } from '@/components/ui/confirm-mutation-dialog'
 import { ContextMenuItem } from '@/components/ui/context-menu'
 import { Section } from '@/components/ui/section'
 import { Visible } from '@/components/ui/visible'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { parsePlatformInventorySort } from '@/shared/model/platform-inventory-sort'
 import { DataGrid } from '@/shared/ui/data-grid/data-grid'
 import { DataGridEmptyState } from '@/shared/ui/data-grid/data-grid-empty-state'
@@ -31,6 +32,7 @@ export const RuntimeContainersSection = ({
   containersPage: PlatformContainersGridPage
   gridQuery: PlatformContainersGridQuery
 }) => {
+  const t = useT()
   const {
     search,
     setSearch,
@@ -150,7 +152,7 @@ export const RuntimeContainersSection = ({
               disabled={busyId === 'bulk'}
               onClick={selectVisibleOrphaned}
             >
-              Select visible orphaned
+              {t('Select visible orphaned')}
             </Button>
           </div>
         </Visible>
@@ -183,7 +185,7 @@ export const RuntimeContainersSection = ({
                 disabled={busyId === 'bulk' || !canRunBulkContainerAction(selectedContainers)}
                 onClick={() => setPendingBulkAction('stop')}
               >
-                Stop selected
+                {t('Stop selected')}
               </Button>
               <Button
                 type='button'
@@ -191,7 +193,7 @@ export const RuntimeContainersSection = ({
                 disabled={busyId === 'bulk' || !canRunBulkContainerAction(selectedContainers)}
                 onClick={() => setPendingBulkAction('remove')}
               >
-                Remove selected
+                {t('Remove selected')}
               </Button>
             </>
           }
@@ -213,8 +215,8 @@ export const RuntimeContainersSection = ({
               <DataGridEmptyState
                 artwork='inventory'
                 artworkSize='page'
-                title='No containers'
-                description='No containers are available in the current Docker inventory.'
+                title={t('No containers')}
+                description={t('No containers are available in the current Docker inventory.')}
               />
             }
             rowContextMenu={row => {
@@ -228,7 +230,8 @@ export const RuntimeContainersSection = ({
                         onSelect={() => setPendingBulkAction('stop')}
                       >
                         <IconPlayerStopFilled className='size-4' />
-                        Stop selected ({selectedContainers.length})
+                        {t('Stop selected (')}
+                        {selectedContainers.length})
                       </ContextMenuItem>
                       <ContextMenuItem
                         className='text-danger focus:text-danger'
@@ -236,21 +239,22 @@ export const RuntimeContainersSection = ({
                         onSelect={() => setPendingBulkAction('remove')}
                       >
                         <IconTrash className='size-4' />
-                        Remove selected ({selectedContainers.length})
+                        {t('Remove selected (')}
+                        {selectedContainers.length})
                       </ContextMenuItem>
                     </>
                   ) : null}
                   <ContextMenuItem asChild>
                     <Link href={`/runtime/containers/${row.original.id}`}>
                       <IconEye className='size-4' />
-                      Details
+                      {t('Details')}
                     </Link>
                   </ContextMenuItem>
                   {row.original.applicationId && !row.original.orphaned ? (
                     <ContextMenuItem asChild>
                       <Link href={`/apps/${row.original.applicationId}?logs=1`}>
                         <IconTerminal2 className='size-4' />
-                        Logs
+                        {t('Logs')}
                       </Link>
                     </ContextMenuItem>
                   ) : null}
@@ -259,14 +263,14 @@ export const RuntimeContainersSection = ({
                     onSelect={() => setPendingAction({ type: 'stop', container: row.original })}
                   >
                     <IconPlayerStopFilled className='size-4' />
-                    Stop
+                    {t('Stop')}
                   </ContextMenuItem>
                   <ContextMenuItem
                     className='text-danger focus:text-danger'
                     onSelect={() => setPendingAction({ type: 'remove', container: row.original })}
                   >
                     <IconTrash className='size-4' />
-                    Remove
+                    {t('Remove')}
                   </ContextMenuItem>
                 </>
               )

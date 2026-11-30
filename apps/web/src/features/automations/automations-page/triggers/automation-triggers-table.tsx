@@ -6,6 +6,7 @@ import { ContextMenuItem } from '@/components/ui/context-menu'
 import { MutationSwitch } from '@/components/ui/mutation-switch'
 import { cn } from '@/lib/utils'
 import { externalDeviceHref } from '@/shared/model/applications/external-device-links'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { workflowTraceHref } from '@/shared/model/workflow-trace-href'
 import { AutomationRunStatusBadge } from '@/shared/ui/automation/automation-run-status-badge'
 import { DataGrid } from '@/shared/ui/data-grid/data-grid'
@@ -131,6 +132,7 @@ export function AutomationTriggersTable({
   toggleFeedback?: { pendingId: string | null; savedId: string | null }
   onToggleEnabled: (trigger: AutomationTrigger, enabled: boolean) => Promise<void>
 }) {
+  const t = useT()
   const columns = useMemo<ColumnDef<AutomationTrigger>[]>(
     () => [
       {
@@ -245,7 +247,7 @@ export function AutomationTriggersTable({
                   aria-hidden
                   className='size-4 shrink-0 motion-safe:animate-spin'
                 />
-                Queueing…
+                {t('Queueing…')}
               </span>
             )
           }
@@ -266,7 +268,7 @@ export function AutomationTriggersTable({
                   href={workflowTraceHref(receipt.automationId, receipt.id)}
                   className='text-sm'
                 >
-                  Open run
+                  {t('Open run')}
                 </ResourceLink>
               </div>
             )
@@ -292,7 +294,7 @@ export function AutomationTriggersTable({
         cell: TriggerEnabledCell
       }
     ],
-    [applicationById, automationById, disabled, onEdit, triggerRuns]
+    [applicationById, automationById, disabled, onEdit, triggerRuns, t]
   )
 
   return (
@@ -324,13 +326,15 @@ export function AutomationTriggersTable({
                     disabled={disabled}
                     onSelect={() => void onEnableSelected()}
                   >
-                    Enable selected ({selectedIds.size})
+                    {t('Enable selected (')}
+                    {selectedIds.size})
                   </ContextMenuItem>
                   <ContextMenuItem
                     disabled={disabled}
                     onSelect={() => void onDisableSelected()}
                   >
-                    Disable selected ({selectedIds.size})
+                    {t('Disable selected (')}
+                    {selectedIds.size})
                   </ContextMenuItem>
                   <ContextMenuItem
                     disabled={disabled}
@@ -338,7 +342,8 @@ export function AutomationTriggersTable({
                     onSelect={onDeleteSelected}
                   >
                     <IconTrash className='size-4' />
-                    Delete selected ({selectedIds.size})
+                    {t('Delete selected (')}
+                    {selectedIds.size})
                   </ContextMenuItem>
                 </>
               ) : null}
@@ -347,7 +352,7 @@ export function AutomationTriggersTable({
                 onSelect={() => onEdit(row.original)}
               >
                 <IconEdit className='size-4' />
-                Edit
+                {t('Edit')}
               </ContextMenuItem>
               {onRun ? (
                 <ContextMenuItem
@@ -355,7 +360,7 @@ export function AutomationTriggersTable({
                   onSelect={() => void onRun(row.original)}
                 >
                   <IconPlayerPlayFilled className='size-4' />
-                  Run now
+                  {t('Run now')}
                 </ContextMenuItem>
               ) : null}
               <ContextMenuItem
@@ -364,7 +369,7 @@ export function AutomationTriggersTable({
                 onSelect={() => onDelete(row.original)}
               >
                 <IconTrash className='size-4' />
-                Delete
+                {t('Delete')}
               </ContextMenuItem>
             </>
           )

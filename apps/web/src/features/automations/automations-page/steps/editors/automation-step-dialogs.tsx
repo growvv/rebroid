@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/dialog'
 import { FormField } from '@/components/ui/form-field'
 import { Input } from '@/components/ui/input'
+import { useT } from '@/shared/model/i18n/locale-context'
 import type { AutomationStepForm } from '../../editor/builder-utils'
 
 export function AutomationStepSettingsDialog({
@@ -26,6 +27,7 @@ export function AutomationStepSettingsDialog({
   onOpenChange: (open: boolean) => void
   onApply: (stepId: string) => void
 }) {
+  const t = useT()
   const [stepId, setStepId] = useState('')
 
   useEffect(() => {
@@ -39,19 +41,19 @@ export function AutomationStepSettingsDialog({
     >
       <DialogContent data-editor-dialog=''>
         <DialogHeader>
-          <DialogTitle>Step settings</DialogTitle>
-          <DialogDescription className='sr-only'>Edit selected step settings.</DialogDescription>
+          <DialogTitle>{t('Step settings')}</DialogTitle>
+          <DialogDescription className='sr-only'>{t('Edit selected step settings.')}</DialogDescription>
         </DialogHeader>
         <FormField
           controlId='automation-selected-step-id'
-          label='Step ID'
-          description='Used when referencing this step from other steps.'
+          label={t('Step ID')}
+          description={t('Used when referencing this step from other steps.')}
           layout='vertical'
         >
           <Input
             id='automation-selected-step-id'
             value={stepId}
-            placeholder='Generated when empty'
+            placeholder={t('Generated when empty')}
             onChange={event => setStepId(event.target.value)}
           />
         </FormField>
@@ -60,7 +62,7 @@ export function AutomationStepSettingsDialog({
             variant='secondary'
             onClick={() => onOpenChange(false)}
           >
-            Cancel
+            {t('Cancel')}
           </Button>
           <Button
             onClick={() => {
@@ -69,7 +71,7 @@ export function AutomationStepSettingsDialog({
             }}
           >
             <IconCheck className='size-4' />
-            Apply
+            {t('Apply')}
           </Button>
         </DialogFooter>
       </DialogContent>

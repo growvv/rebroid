@@ -13,6 +13,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { Drawer, DrawerContent, DrawerDescription, DrawerTitle, DrawerTrigger } from '@/components/ui/drawer'
 import { MutationButton } from '@/components/ui/mutation-button'
+import { useT } from '@/shared/model/i18n/locale-context'
 import {
   displayControls,
   IconCommandGroup,
@@ -33,13 +34,14 @@ export const MobileViewerControls = ({
   actions?: ReactNode
   onFullscreen?: () => boolean
 }) => {
+  const t = useT()
   const { canControl, commandDisabled, isCommandPending, controlIcon, fullscreen, onToggleFullscreen, sendControl } =
     useViewerControlContext()
 
   return (
     <div
       role='group'
-      aria-label='Device controls'
+      aria-label={t('Device controls')}
       className='mx-auto mb-2 flex min-h-11 shrink-0 items-center gap-1 rounded-control bg-surface-editor px-1'
     >
       {controlsEnabled && canControl ? (
@@ -73,6 +75,7 @@ export const MobileViewerControls = ({
 }
 
 const MobileControlDrawer = ({ controlsEnabled, children }: { controlsEnabled: boolean; children: ReactNode }) => {
+  const t = useT()
   const [open, setOpen] = useState(false)
   const {
     canCaptureScreenshot,
@@ -100,23 +103,23 @@ const MobileControlDrawer = ({ controlsEnabled, children }: { controlsEnabled: b
           variant='ghost'
           size='icon-md'
           className='size-11'
-          aria-label='More device controls'
+          aria-label={t('More device controls')}
         >
           <IconDots aria-hidden />
         </Button>
       </DrawerTrigger>
       <DrawerContent className='max-h-[85svh]'>
         <div className='flex shrink-0 items-center justify-between gap-2 px-4'>
-          <DrawerTitle>Device controls</DrawerTitle>
+          <DrawerTitle>{t('Device controls')}</DrawerTitle>
           <DrawerDescription className='sr-only'>
-            Commands and viewer settings for the selected display.
+            {t('Commands and viewer settings for the selected display.')}
           </DrawerDescription>
           <Button
             type='button'
             variant='ghost'
             size='icon-md'
             className='size-11'
-            aria-label='Close device controls'
+            aria-label={t('Close device controls')}
             onClick={() => setOpen(false)}
           >
             <IconX aria-hidden />
@@ -148,7 +151,7 @@ const MobileControlDrawer = ({ controlsEnabled, children }: { controlsEnabled: b
                 onClick={onToggleKeyboardCapture}
               >
                 <IconKeyboard aria-hidden />
-                Keyboard capture
+                {t('Keyboard capture')}
               </Button>
             </>
           ) : null}
@@ -158,11 +161,11 @@ const MobileControlDrawer = ({ controlsEnabled, children }: { controlsEnabled: b
               variant='ghost'
               className={mobileViewerActionRowClassName}
               pending={isCapturing}
-              pendingLabel='Capturing screenshot…'
+              pendingLabel={t('Capturing screenshot…')}
               onClick={onCaptureScreenshot}
             >
               <IconPhoto aria-hidden />
-              Capture screenshot
+              {t('Capture screenshot')}
             </MutationButton>
           ) : null}
           <MobileViewerActionRows.Provider value>{children}</MobileViewerActionRows.Provider>
@@ -174,7 +177,7 @@ const MobileControlDrawer = ({ controlsEnabled, children }: { controlsEnabled: b
               onClick={onOpenPopout}
             >
               <IconExternalLink aria-hidden />
-              Open viewer in new window
+              {t('Open viewer in new window')}
             </Button>
           ) : null}
         </div>

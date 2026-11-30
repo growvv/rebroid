@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { externalDeviceHref } from '@/shared/model/applications/external-device-links'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { workflowTraceHref } from '@/shared/model/workflow-trace-href'
 import { AutomationRunStatusBadge } from '@/shared/ui/automation/automation-run-status-badge'
 import { DataGrid } from '@/shared/ui/data-grid/data-grid'
@@ -23,6 +24,7 @@ export const ActiveWorkflowRunsGrid = ({
   targets: Record<string, string>
   loading: boolean
 }) => {
+  const t = useT()
   const [search, setSearch] = useState('')
   const [appliedSearch, setAppliedSearch] = useState('')
   const [pageIndex, setPageIndex] = useState(0)
@@ -121,8 +123,8 @@ export const ActiveWorkflowRunsGrid = ({
           <DataGridEmptyState
             artwork='workflow'
             artworkSize='page'
-            title='No active workflow runs'
-            description='Queued and running workflows appear here.'
+            title={t('No active workflow runs')}
+            description={t('Queued and running workflows appear here.')}
           />
         }
       />

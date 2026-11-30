@@ -1,3 +1,5 @@
+'use client'
+
 import { useMemo } from 'react'
 import { IconEye } from '@tabler/icons-react'
 import { Badge } from '@/components/ui/badge'
@@ -11,6 +13,7 @@ import {
   auditValueLabel,
   auditTargetLabel
 } from '@/shared/model/audit-event-presentation'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DataGrid } from '@/shared/ui/data-grid/data-grid'
 import { DataGridEmptyState } from '@/shared/ui/data-grid/data-grid-empty-state'
 import { DateTimeValue } from '@/shared/ui/date-time-value'
@@ -26,6 +29,7 @@ const EventOutcome = ({ outcome }: { outcome: AuditEvent['outcome'] }) => (
 )
 
 export const ActivityEventsDataTable = () => {
+  const t = useT()
   const { result, sorting, loading, application } = useActivityData()
   const scopedToApp = Boolean(application)
   const controller = useActivityController()
@@ -172,8 +176,8 @@ export const ActivityEventsDataTable = () => {
         <DataGridEmptyState
           artwork='activity'
           artworkSize={scopedToApp ? 'panel' : 'page'}
-          title='No activity yet'
-          description='Recorded events will appear here after actions finish. You can also widen the date range.'
+          title={t('No activity yet')}
+          description={t('Recorded events will appear here after actions finish. You can also widen the date range.')}
         />
       }
       rowActivation={{
@@ -183,7 +187,7 @@ export const ActivityEventsDataTable = () => {
       rowContextMenu={row => (
         <ContextMenuItem onSelect={() => setSelectedEvent(row.original)}>
           <IconEye className='size-4' />
-          Details
+          {t('Details')}
         </ContextMenuItem>
       )}
     />

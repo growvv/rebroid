@@ -1,14 +1,18 @@
+'use client'
+
 import { IconCheck, IconCircle, IconListCheck, IconLoader2 } from '@tabler/icons-react'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import type { AgentPlanStep } from '../ai-agent-chat-presentation'
 
 export const AgentPlanCard = ({ steps, updated }: { steps: AgentPlanStep[]; updated: boolean }) => {
+  const t = useT()
   if (steps.length === 0) return null
   const completed = steps.filter(step => step.status === 'completed').length
   return (
     <section
-      aria-label='Agent task plan'
+      aria-label={t('Agent task plan')}
       className='overflow-hidden rounded-panel bg-surface-editor'
     >
       <div className='flex items-center justify-between gap-3 px-3 py-2.5'>

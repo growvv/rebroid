@@ -21,6 +21,7 @@ import { toast } from '@/hooks/use-toast'
 import { getDisplayErrorMessage } from '@/lib/error-utils'
 import { createUserAction } from '@/server/users/actions/create-user-action'
 import { unwrapActionResult } from '@/shared/actions/action-result'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { defaultUserGroupId } from '@/shared/permissions/effective-access'
 import { GroupMembershipPicker } from './group-membership-picker'
 import { useCreateDialog } from './use-create-dialog'
@@ -39,6 +40,7 @@ export const CreateUserDialog = ({
   onCreated: (user: PublicUser) => void
   passwordMinimumLength: number
 }) => {
+  const t = useT()
   const { open, setOpen } = useCreateDialog(disabled)
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
@@ -93,7 +95,7 @@ export const CreateUserDialog = ({
           disabled={disabled}
         >
           <IconPlus className='size-4' />
-          New user
+          {t('New user')}
         </Button>
       </DialogTrigger>
       <DialogContent
@@ -101,13 +103,13 @@ export const CreateUserDialog = ({
         className='sm:max-w-2xl'
       >
         <DialogHeader>
-          <DialogTitle>Create User</DialogTitle>
-          <DialogDescription>Create a username/password account and assign its groups.</DialogDescription>
+          <DialogTitle>{t('Create User')}</DialogTitle>
+          <DialogDescription>{t('Create a username/password account and assign its groups.')}</DialogDescription>
         </DialogHeader>
         <div className='grid gap-4'>
           <FormField
             controlId='create-user-username'
-            label='Username'
+            label={t('Username')}
             layout='vertical'
             required
           >
@@ -122,13 +124,13 @@ export const CreateUserDialog = ({
           </FormField>
           <FormField
             controlId='create-user-password'
-            label='Temporary Password'
+            label={t('Temporary Password')}
             layout='vertical'
             contentClassName='flex-row flex-wrap items-center gap-2'
             description={
               <span className='flex flex-wrap items-center gap-2'>
-                <Badge variant='warning'>Change required</Badge>
-                The user must set a new password on first login.
+                <Badge variant='warning'>{t('Change required')}</Badge>
+                {t('The user must set a new password on first login.')}
               </span>
             }
             required
@@ -164,23 +166,23 @@ export const CreateUserDialog = ({
               <Button
                 type='button'
                 variant='secondary'
-                aria-label='Generate password'
+                aria-label={t('Generate password')}
                 disabled={isSaving}
                 onClick={generatePassword}
               >
-                Generate
+                {t('Generate')}
               </Button>
               <CopyButton
                 iconOnly
                 size='icon-md'
-                aria-label='Copy temporary password'
+                aria-label={t('Copy temporary password')}
                 value={password}
                 disabled={!password}
               />
             </div>
           </FormField>
           <FormField
-            label='Groups'
+            label={t('Groups')}
             layout='vertical'
             required
           >
@@ -194,11 +196,11 @@ export const CreateUserDialog = ({
         <DialogFooter>
           <MutationButton
             pending={isSaving}
-            pendingLabel='Creating…'
+            pendingLabel={t('Creating…')}
             disabled={!username.trim() || !password || groupIds.length === 0}
             onClick={() => void createUser()}
           >
-            Create User
+            {t('Create User')}
           </MutationButton>
         </DialogFooter>
       </DialogContent>

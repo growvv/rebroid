@@ -11,9 +11,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { useDisplayViewerContext } from '../display-viewer-context'
 
 export const MobileDisplaySelector = ({ canAddDisplay }: { canAddDisplay: boolean }) => {
+  const t = useT()
   const { activeSurface, canControl, orderedSurfaces, setActiveSurfaceId, viewerActions } = useDisplayViewerContext()
   const virtual = canControl ? orderedSurfaces.find(surface => surface.kind === 'virtual') : undefined
   const pending = viewerActions.isAddingDisplay || viewerActions.closingSurfaceId !== null
@@ -49,7 +51,7 @@ export const MobileDisplaySelector = ({ canAddDisplay }: { canAddDisplay: boolea
         <DropdownMenuRadioGroup
           value={activeSurface?.id}
           onValueChange={setActiveSurfaceId}
-          aria-label='Active display'
+          aria-label={t('Active display')}
         >
           {orderedSurfaces.map(surface => (
             <DropdownMenuRadioItem

@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Visible } from '@/components/ui/visible'
 import { getDisplayErrorMessage } from '@/lib/error-utils'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import type { ApplicationProfileMode } from '@/shared/contracts/application'
 import type { SavedApplicationProfile } from '@/shared/model/application-profile/profile-history'
 
@@ -50,6 +51,7 @@ export const ApplicationProfileSelect = ({
   canDeleteProfiles,
   onDeleteProfile
 }: ApplicationProfileSelectProps) => {
+  const t = useT()
   const nameId = useId()
   const [editNewProfileName, setEditNewProfileName] = useState(false)
   const [profileToDelete, setProfileToDelete] = useState<string | null>(null)
@@ -120,7 +122,7 @@ export const ApplicationProfileSelect = ({
   return (
     <div className='grid gap-4'>
       <FormField
-        label='Profile'
+        label={t('Profile')}
         modified={modified}
         layout='vertical'
       >
@@ -135,7 +137,7 @@ export const ApplicationProfileSelect = ({
           <SelectContent align='start'>
             <SelectItem
               value={temporaryValue}
-              label='Temporary'
+              label={t('Temporary')}
               className={profileOptionItemClassName}
             >
               <span className='flex w-full min-w-0 items-center gap-3'>
@@ -143,9 +145,9 @@ export const ApplicationProfileSelect = ({
                   <IconSparkles className='size-4' />
                 </span>
                 <span className='min-w-0 flex-1'>
-                  <span className='block truncate font-medium'>Temporary</span>
+                  <span className='block truncate font-medium'>{t('Temporary')}</span>
                   <span className='block truncate text-xs text-foreground-muted'>
-                    No data will be saved after the session ends
+                    {t('No data will be saved after the session ends')}
                   </span>
                 </span>
               </span>
@@ -204,7 +206,7 @@ export const ApplicationProfileSelect = ({
             <Visible when={allowCustomName}>
               <SelectItem
                 value={newProfileValue}
-                label='New profile'
+                label={t('New profile')}
                 className={profileOptionItemClassName}
               >
                 <span className='flex w-full min-w-0 items-center gap-3'>
@@ -212,9 +214,9 @@ export const ApplicationProfileSelect = ({
                     <IconDatabasePlus className='size-4' />
                   </span>
                   <span className='min-w-0 flex-1'>
-                    <span className='block truncate font-medium'>New profile</span>
+                    <span className='block truncate font-medium'>{t('New profile')}</span>
                     <span className='block truncate text-xs text-foreground-muted'>
-                      Create persistent data on first start
+                      {t('Create persistent data on first start')}
                     </span>
                   </span>
                 </span>
@@ -226,7 +228,7 @@ export const ApplicationProfileSelect = ({
 
       <Visible when={allowCustomName && editNewProfileName}>
         <FormField
-          label='New profile name'
+          label={t('New profile name')}
           modified={modified}
           controlId={nameId}
           layout='vertical'
@@ -243,11 +245,11 @@ export const ApplicationProfileSelect = ({
       <ConfirmMutationDialog
         open={Boolean(profileToDelete)}
         onOpenChange={open => !open && setProfileToDelete(null)}
-        title='Remove profile?'
+        title={t('Remove profile?')}
         description={`Permanently delete “${profileToDelete}” and its saved data.`}
         error={deleteError}
-        confirmLabel='Remove profile'
-        pendingLabel='Removing…'
+        confirmLabel={t('Remove profile')}
+        pendingLabel={t('Removing…')}
         pending={deleting}
         onConfirm={() => void confirmDelete()}
       />

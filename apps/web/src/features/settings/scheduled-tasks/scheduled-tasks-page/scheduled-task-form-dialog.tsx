@@ -28,9 +28,11 @@ import {
   useScheduledTasksContext,
   useScheduledTasksControllerContext
 } from '@/features/settings/scheduled-tasks/scheduled-tasks-page/scheduled-tasks-context'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { ScheduleEditor } from '@/shared/ui/schedule/schedule-editor'
 
 export const ScheduledTaskFormDialog = () => {
+  const t = useT()
   const { initialActions } = useScheduledTasksContext()
   const { actionByType, closeForm, form, baselineForm, isFormOpen, isSaving, setForm, submitForm, updateSchedule } =
     useScheduledTasksControllerContext()
@@ -67,13 +69,13 @@ export const ScheduledTaskFormDialog = () => {
             }}
           >
             <Section
-              title='Task details'
+              title={t('Task details')}
               surface='plain'
               headingSpacing='compact'
             >
               <div className='grid gap-4'>
                 <FormField
-                  label='Name'
+                  label={t('Name')}
                   field='name'
                   layout='vertical'
                   controlId='scheduled-task-name'
@@ -82,12 +84,12 @@ export const ScheduledTaskFormDialog = () => {
                   <Input
                     value={form.name}
                     disabled={isEditingPredefined}
-                    placeholder='Nightly cleanup'
+                    placeholder={t('Nightly cleanup')}
                     onChange={event => setForm(current => ({ ...current, name: event.target.value }))}
                   />
                 </FormField>
                 <FormField
-                  label='Action'
+                  label={t('Action')}
                   field='actionType'
                   layout='vertical'
                   controlId='scheduled-task-action'
@@ -115,10 +117,10 @@ export const ScheduledTaskFormDialog = () => {
                 </FormField>
                 <FormField
                   layout='vertical'
-                  label='Enabled'
+                  label={t('Enabled')}
                   field='enabled'
                   controlId='scheduled-task-enabled'
-                  description='Run automatically on this schedule.'
+                  description={t('Run automatically on this schedule.')}
                 >
                   <Switch
                     checked={form.enabled ?? true}
@@ -134,7 +136,7 @@ export const ScheduledTaskFormDialog = () => {
             <Visible when={actionNeedsDanglingOnly(form.actionType)}>
               <FormField
                 layout='vertical'
-                label='Dangling images only'
+                label={t('Dangling images only')}
                 modified={
                   Boolean(form.id) &&
                   (form.payload?.danglingOnly ?? true) !== (baselineForm.payload?.danglingOnly ?? true)
@@ -190,7 +192,7 @@ export const ScheduledTaskFormDialog = () => {
                 disabled={isSaving}
                 onClick={() => closeForm(false)}
               >
-                Cancel
+                {t('Cancel')}
               </Button>
               <MutationButton
                 type='submit'

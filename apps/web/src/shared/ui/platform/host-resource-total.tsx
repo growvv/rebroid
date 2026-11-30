@@ -1,4 +1,7 @@
+'use client'
+
 import { formatDisplayNumber } from '@/lib/format'
+import { useT } from '@/shared/model/i18n/locale-context'
 import type { SystemResourceCapacity } from '@/shared/contracts/system-resources'
 
 const gibibyte = 1024 ** 3
@@ -17,6 +20,7 @@ export const HostResourceTotal = ({
   resource: 'ram' | 'cpu'
   capacity?: SystemResourceCapacity | null
 }) => {
+  const t = useT()
   const total = resource === 'ram' ? capacity?.hostMemoryBytes : capacity?.hostCpuCores
   if (typeof total !== 'number' || !Number.isFinite(total) || total <= 0) return 'Host total unavailable'
 
@@ -25,7 +29,7 @@ export const HostResourceTotal = ({
 
   return (
     <>
-      Host total <span className='font-medium tabular-nums text-foreground'>{value}</span>
+      {t('Host total')} <span className='font-medium tabular-nums text-foreground'>{value}</span>
     </>
   )
 }

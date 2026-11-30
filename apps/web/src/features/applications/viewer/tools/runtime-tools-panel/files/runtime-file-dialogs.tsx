@@ -15,6 +15,7 @@ import {
 import { FormField } from '@/components/ui/form-field'
 import { Input } from '@/components/ui/input'
 import { MutationButton } from '@/components/ui/mutation-button'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { runtimeFileNameError } from './downloads-tools-section-model'
 import type { ApplicationRuntimeFile } from '@/shared/contracts/application'
 
@@ -39,6 +40,7 @@ const RuntimeFileNameDialog = ({
   submitLabel: string
   title: string
 }) => {
+  const t = useT()
   const [name, setName] = useState(initialName)
   const [pending, setPending] = useState(false)
   const nameError = runtimeFileNameError(name)
@@ -102,7 +104,7 @@ const RuntimeFileNameDialog = ({
               className='max-sm:min-h-11'
               disabled={pending}
             >
-              Cancel
+              {t('Cancel')}
             </Button>
           </DialogClose>
           <MutationButton
@@ -110,7 +112,7 @@ const RuntimeFileNameDialog = ({
             className='max-sm:min-h-11'
             pending={pending}
             animate
-            pendingLabel='Saving…'
+            pendingLabel={t('Saving…')}
             disabled={Boolean(nameError)}
             onClick={() => void submit()}
           >
@@ -145,15 +147,16 @@ export const RuntimeFileDialogs = ({
   onRenameEntryChange: (entry: ApplicationRuntimeFile | null) => void
   renameEntry: ApplicationRuntimeFile | null
 }) => {
+  const t = useT()
   const [deletePending, setDeletePending] = useState(false)
 
   return (
     <>
       <RuntimeFileNameDialog
         open={createOpen}
-        title='Create folder'
-        description='Create a folder in the current runtime directory.'
-        label='Folder name'
+        title={t('Create folder')}
+        description={t('Create a folder in the current runtime directory.')}
+        label={t('Folder name')}
         initialName=''
         submitLabel='Create folder'
         onOpenChange={onCreateOpenChange}
@@ -161,9 +164,9 @@ export const RuntimeFileDialogs = ({
       />
       <RuntimeFileNameDialog
         open={renameEntry !== null}
-        title='Rename item'
-        description='Rename this item without moving it to another directory.'
-        label='New name'
+        title={t('Rename item')}
+        description={t('Rename this item without moving it to another directory.')}
+        label={t('New name')}
         initialName={renameEntry?.name ?? ''}
         submitLabel='Rename'
         onClosed={onActionClosed}
@@ -180,8 +183,8 @@ export const RuntimeFileDialogs = ({
             ? `Permanently delete “${deleteEntry.path}” and everything inside it.`
             : `Permanently delete “${deleteEntry?.path}”.`
         }
-        confirmLabel='Delete permanently'
-        pendingLabel='Deleting…'
+        confirmLabel={t('Delete permanently')}
+        pendingLabel={t('Deleting…')}
         pending={deletePending}
         onClosed={onActionClosed}
         onOpenChange={open => {

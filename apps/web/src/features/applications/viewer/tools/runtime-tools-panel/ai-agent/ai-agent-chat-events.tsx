@@ -1,5 +1,8 @@
+'use client'
+
 import { useId } from 'react'
 import { Disclosure, DisclosureChevron, DisclosureSummary } from '@/components/ui/disclosure'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { AiAssistantBlock, AiAssistantText, AiUserMessage } from '@/shared/ui/ai/ai-message'
 import { buildTimelineItems, verifiedPerceptionItems, type EventTimelineItem } from './ai-agent-chat-event-utils'
 import { nonPlanEvents, planForTurn } from './ai-agent-chat-presentation'
@@ -33,6 +36,7 @@ export const ChatTurnView = ({
   queueMessage?: string
   turn: ChatTurn
 }) => {
+  const t = useT()
   const evidencePrefix = useId()
   const visibleEvents = nonPlanEvents(visibleChatTurnEvents(turn))
   const result = visibleEvents.findLast(event => event.type === 'ai.message.completed')
@@ -92,7 +96,7 @@ export const ChatTurnView = ({
     <article className='grid min-w-0 gap-5 py-1'>
       <AiUserMessage>{turn.prompt}</AiUserMessage>
       <AiAssistantBlock
-        title='Agent'
+        title={t('Agent')}
         meta={
           <ChatStatusBadge
             status={turn.status}
@@ -105,13 +109,13 @@ export const ChatTurnView = ({
         {turn.error ? <div className='text-xs text-danger'>{turn.error}</div> : null}
         {turn.status === 'queued' && queueMessage ? <AiAssistantText muted>{queueMessage}</AiAssistantText> : null}
         {visibleEvents.length === 0 && turn.status === 'starting' ? (
-          <AiAssistantText muted>Starting the task…</AiAssistantText>
+          <AiAssistantText muted>{t('Starting the task…')}</AiAssistantText>
         ) : null}
         {result ? <ChatEventView event={result} /> : null}
         {evidence.length > 0 ? (
           <div className='grid gap-2.5'>
             <div className='flex flex-wrap items-center gap-x-3 gap-y-1 text-xs'>
-              <span className='font-medium'>Verified observations</span>
+              <span className='font-medium'>{t('Verified observations')}</span>
               {evidence.map((item, index) => {
                 const id = `${evidencePrefix}-observation-${index + 1}`
                 return (
@@ -128,7 +132,7 @@ export const ChatTurnView = ({
                       details.scrollIntoView({ block: 'nearest' })
                     }}
                   >
-                    Observation {index + 1}
+                    {t('Observation')} {index + 1}
                   </a>
                 )
               })}
@@ -152,7 +156,7 @@ export const ChatTurnView = ({
                 direction='right'
                 className='size-3.5'
               />
-              Task activity
+              {t('Task activity')}
             </DisclosureSummary>
             <div className='grid gap-2.5 pt-2'>
               {!isWorking ? planCard : null}

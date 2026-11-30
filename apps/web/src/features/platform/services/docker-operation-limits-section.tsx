@@ -11,6 +11,7 @@ import { usePollingQuery } from '@/hooks/use-polling-query'
 import { toast } from '@/hooks/use-toast'
 import { getBff, sendBff } from '@/lib/http/bff'
 import { dockerOperationLimitsSchema, type DockerOperationLimits } from '@/shared/contracts/docker-operation-limits'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { SettingsActionButton } from '@/shared/ui/actions/settings-action-button'
 import { DetailFields } from '@/shared/ui/detail-fields'
 import { dockerOperationLimitFields, formatOperationLimitDuration } from './docker-operation-limit-fields'
@@ -26,6 +27,7 @@ export const DockerOperationLimitsSection = ({
   onSaved: () => void
   loading?: boolean
 }) => {
+  const t = useT()
   const { data, error, isLoading, isValidating, mutate, replaceData } = usePollingQuery(
     'docker:operation-limits',
     loadLimits,
@@ -83,12 +85,12 @@ export const DockerOperationLimitsSection = ({
       >
         <Section
           surface='panel'
-          title='Operation limits'
-          description='Control Docker concurrency and operation timing.'
+          title={t('Operation limits')}
+          description={t('Control Docker concurrency and operation timing.')}
           actions={
             <DialogTrigger asChild>
               <SettingsActionButton
-                label='Edit limits'
+                label={t('Edit limits')}
                 desktopIcon={IconPencil}
                 disabled={!data || loading || isLoading}
               />
@@ -98,17 +100,17 @@ export const DockerOperationLimitsSection = ({
           {!loading && error && !data ? (
             <Notice
               tone='danger'
-              title='Operation limits unavailable'
-              description='Could not load the current settings.'
+              title={t('Operation limits unavailable')}
+              description={t('Could not load the current settings.')}
               actions={
                 <MutationButton
                   type='button'
                   variant='ghost'
                   pending={isValidating}
-                  pendingLabel='Retrying…'
+                  pendingLabel={t('Retrying…')}
                   onClick={() => void mutate()}
                 >
-                  Try again
+                  {t('Try again')}
                 </MutationButton>
               }
             />

@@ -10,6 +10,7 @@ import {
   selectableItemClassName
 } from '@/components/ui/surface'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { popupFadeClassName } from './feedback-motion'
 
 type Option = { value: string; label: string; description?: string; keywords?: string[]; group?: string }
@@ -38,6 +39,7 @@ export const SingleSelectCombobox = ({
   placeholder = 'Search options',
   ...attributes
 }: Props) => {
+  const t = useT()
   const [open, setOpen] = useState(false)
   const [typedValue, setTypedValue] = useState('')
   const optionsByValue = useMemo(() => {
@@ -83,7 +85,7 @@ export const SingleSelectCombobox = ({
   const list = (
     <>
       <Combobox.Empty className='text-sm text-foreground-muted'>
-        <span className='block p-4'>No options found.</span>
+        <span className='block p-4'>{t('No options found.')}</span>
       </Combobox.Empty>
       <Combobox.List className='scrollbar-thin max-h-[min(22rem,50dvh)] overflow-y-auto transform-gpu overscroll-contain p-1'>
         {groups
@@ -145,7 +147,7 @@ export const SingleSelectCombobox = ({
         />
         {!inline ? (
           <Combobox.Trigger
-            aria-label='Show options'
+            aria-label={t('Show options')}
             className='touch-control absolute inset-y-0 right-0 flex w-9 items-center justify-center text-foreground-muted'
           >
             <IconChevronDown className='size-4' />

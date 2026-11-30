@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input'
 import { MutationButton } from '@/components/ui/mutation-button'
 import { Notice } from '@/components/ui/notice'
 import { Skeleton } from '@/components/ui/skeleton'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { PlatformResourceSection } from '@/shared/ui/platform/platform-resource-section'
 import { useContainerTerminal } from './use-container-terminal'
 import type { PlatformContainerSummary } from '@/shared/contracts/platform'
@@ -43,6 +44,7 @@ export const ContainerTerminalContent = ({
   unavailable?: string
   loading?: boolean
 }) => {
+  const t = useT()
   const [user, setUser] = useState('')
   const [invalid, setInvalid] = useState(false)
   const { host, status, message, connect, disconnect } = useContainerTerminal(containerId, startedAt)
@@ -63,7 +65,7 @@ export const ContainerTerminalContent = ({
       }}
     >
       <FormField
-        label='Container user'
+        label={t('Container user')}
         layout='vertical'
         className='sm:w-72'
         error={invalid ? 'Enter a user name or UID, optionally followed by a group.' : undefined}
@@ -74,7 +76,7 @@ export const ContainerTerminalContent = ({
             setUser(event.target.value)
             setInvalid(false)
           }}
-          placeholder='Container default'
+          placeholder={t('Container default')}
           maxLength={128}
           autoComplete='off'
           spellCheck={false}
@@ -87,16 +89,16 @@ export const ContainerTerminalContent = ({
           variant='outline'
           onClick={disconnect}
         >
-          Disconnect
+          {t('Disconnect')}
         </Button>
       ) : (
         <MutationButton
           type='submit'
           pending={pending}
-          pendingLabel='Connecting…'
+          pendingLabel={t('Connecting…')}
           disabled={loading || Boolean(unavailable)}
         >
-          Connect
+          {t('Connect')}
         </MutationButton>
       )}
       {pending ? (
@@ -105,16 +107,16 @@ export const ContainerTerminalContent = ({
           variant='ghost'
           onClick={disconnect}
         >
-          Cancel
+          {t('Cancel')}
         </Button>
       ) : null}
     </form>
   )
   return (
     <PlatformResourceSection
-      title='Terminal'
+      title={t('Terminal')}
       surface='plain'
-      description='Open a shell as a container user. Leave blank to use the container default.'
+      description={t('Open a shell as a container user. Leave blank to use the container default.')}
       className='lg:flex-1'
       contentClassName='gap-4 lg:min-h-0 lg:flex-1'
     >
@@ -132,7 +134,7 @@ export const ContainerTerminalContent = ({
           <div
             ref={host}
             className='absolute inset-0 bg-surface-band px-3 py-2'
-            aria-label='Container terminal'
+            aria-label={t('Container terminal')}
           />
         )}
       </div>

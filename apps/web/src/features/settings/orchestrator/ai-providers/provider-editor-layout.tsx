@@ -1,7 +1,10 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { IconCube, IconPlugConnected } from '@tabler/icons-react'
 import { GradientSparklesIcon } from '@/components/icons/gradient-sparkles-icon'
 import { Skeleton } from '@/components/ui/skeleton'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { EditorPage } from '@/shared/ui/page/editor-page'
 import { CompactPageHeader } from '@/shared/ui/page/page-header'
 import { PageContent } from '@/shared/ui/page/page-layout'
@@ -25,6 +28,7 @@ export const ProviderEditorLayout = ({
   health?: ReactNode
   children: ReactNode
 }) => {
+  const t = useT()
   const availability = provider.enabled ? 'Available for automation' : 'Disabled for automation'
   const href = `/platform/ai/${encodeURIComponent(provider.id)}`
   return (
@@ -41,7 +45,7 @@ export const ProviderEditorLayout = ({
       />
       <PageContent>
         <ResourceNavigation
-          label='AI provider navigation'
+          label={t('AI provider navigation')}
           items={[
             {
               id: 'models',

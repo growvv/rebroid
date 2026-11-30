@@ -6,12 +6,14 @@ import { Notice } from '@/components/ui/notice'
 import { useApplicationViewerApp } from '@/features/applications/detail/application-viewer-context'
 import { appResourceHref } from '@/shared/model/applications/app-resource-links'
 import { useFeatureFlags } from '@/shared/model/features/feature-flags-context'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { RuntimeToolContent } from './runtime-tool-content'
 import { getRuntimeTools, type RuntimeToolId } from './runtime-tool-definitions'
 import { RuntimeToolPanelLayout } from './runtime-tool-panel-layout'
 import { RuntimeToolLoadingContent, RuntimeToolsPanelLoading } from './runtime-tools-panel-loading'
 
 export const RuntimeToolsPanel = ({ toolId }: { toolId: RuntimeToolId }) => {
+  const t = useT()
   const router = useRouter()
   const { app, initialSettings, permissions } = useApplicationViewerApp()
   const { isFeatureEnabled, isLoading } = useFeatureFlags()
@@ -26,8 +28,8 @@ export const RuntimeToolsPanel = ({ toolId }: { toolId: RuntimeToolId }) => {
   if (!available)
     return (
       <Notice
-        title='Tool unavailable'
-        description='This tool is unavailable for your account or disabled by the platform.'
+        title={t('Tool unavailable')}
+        description={t('This tool is unavailable for your account or disabled by the platform.')}
       />
     )
 

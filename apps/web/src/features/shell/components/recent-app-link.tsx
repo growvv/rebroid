@@ -1,3 +1,5 @@
+'use client'
+
 import { useRef, useState } from 'react'
 import {
   IconAppWindow,
@@ -23,6 +25,7 @@ import {
 } from '@/server/orchestrator/applications/actions/lifecycle/lifecycle-actions'
 import { dismissRecentAppAction } from '@/server/recent-apps/actions'
 import { unwrapActionResult } from '@/shared/actions/action-result'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { notifyRecentAppsUpdated } from '@/shared/model/recent-apps/recent-apps'
 import { AppIcon } from '@/shared/ui/app-icon/app-icon'
 import { AppSnapshotPreview } from '@/shared/ui/app-icon/app-snapshot-preview'
@@ -47,6 +50,7 @@ export const RecentAppLink = ({
   onClose?: () => void
   onStarted: () => void
 }) => {
+  const t = useT()
   const styles = variantStyles[variant]
   const router = useRouter()
   const linkRef = useRef<HTMLAnchorElement>(null)
@@ -224,12 +228,12 @@ export const RecentAppLink = ({
               disabled={isStarting}
               onSelect={() => void startAndOpen()}
             >
-              <IconPlayerPlayFilled /> Start app
+              <IconPlayerPlayFilled /> {t('Start app')}
             </ContextMenuItem>
           ) : null}
           {canStop ? (
             <ContextMenuItem onSelect={() => setStopDialogOpen(true)}>
-              <IconPlayerStopFilled /> Stop app…
+              <IconPlayerStopFilled /> {t('Stop app…')}
             </ContextMenuItem>
           ) : null}
           {app.canClone ? (
@@ -237,25 +241,25 @@ export const RecentAppLink = ({
               disabled={isCloning}
               onSelect={() => void openAppAsMe(app.id, onClose)}
             >
-              <IconCopy /> Copy to my apps
+              <IconCopy /> {t('Copy to my apps')}
             </ContextMenuItem>
           ) : null}
           <ContextMenuItem
             disabled={isDismissing}
             onSelect={() => void removeFromRecent()}
           >
-            <IconHistoryOff /> Remove from recent
+            <IconHistoryOff /> {t('Remove from recent')}
           </ContextMenuItem>
         </ContextMenuContent>
       </ContextMenu>
       <ConfirmMutationDialog
         open={stopDialogOpen}
         title={`Stop ${app.name}?`}
-        description='Android stops and active viewers disconnect.'
+        description={t('Android stops and active viewers disconnect.')}
         tone='warning'
-        confirmLabel='Stop app'
+        confirmLabel={t('Stop app')}
         confirmDisabled={!canStop}
-        pendingLabel='Stopping…'
+        pendingLabel={t('Stopping…')}
         pending={isStopping}
         finalFocus={linkRef}
         onOpenChange={setStopDialogOpen}

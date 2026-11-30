@@ -3,6 +3,7 @@
 import { MultiSelectCombobox, type MultiSelectComboboxOption } from '@/components/ui/multi-select-combobox'
 import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import type { UserGroup } from '@/shared/contracts/auth-user'
 
 export const GroupMembershipPicker = ({
@@ -26,6 +27,7 @@ export const GroupMembershipPicker = ({
   'aria-describedby'?: string
   'aria-invalid'?: boolean
 }) => {
+  const t = useT()
   const options: MultiSelectComboboxOption[] = groups.map(group => ({
     value: group.id,
     label: group.name,
@@ -42,7 +44,7 @@ export const GroupMembershipPicker = ({
         disabled={disabled || loading}
         value={selectedGroupIds}
         options={options}
-        placeholder='Search and add groups'
+        placeholder={t('Search and add groups')}
         emptyLabel='No groups match your search.'
         onValueChange={onChange}
       />

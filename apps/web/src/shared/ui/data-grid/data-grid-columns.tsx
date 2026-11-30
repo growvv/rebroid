@@ -1,7 +1,10 @@
+'use client'
+
 import { type MouseEvent, type ReactNode, type RefObject } from 'react'
 import { IconDotsVertical } from '@tabler/icons-react'
 import { Checkbox } from '@/components/ui/checkbox'
 import { RowActions, RowActionButton } from '@/components/ui/row-actions'
+import { useT } from '@/shared/model/i18n/locale-context'
 import type { DataGridSelectionState } from './data-grid'
 import type { CellContext, ColumnDef, HeaderContext, Row, RowData } from '@tanstack/react-table'
 
@@ -27,6 +30,7 @@ const openContextMenuFromButton = (event: MouseEvent<HTMLButtonElement>) => {
 
 const SelectionHeader = <TData,>({ table }: HeaderContext<TData, unknown>) => {
   'use no memo'
+  const t = useT()
 
   const selection = table.options.meta?.gridSelection?.selection
   if (!selection) return null
@@ -42,7 +46,7 @@ const SelectionHeader = <TData,>({ table }: HeaderContext<TData, unknown>) => {
         checked={allSelected}
         indeterminate={!allSelected && ids.some(id => selection.selectedIds.has(id))}
         disabled={selection.disabled || ids.length === 0}
-        aria-label='Select current page'
+        aria-label={t('Select current page')}
         onCheckedChange={checked => {
           if (selection.disabled) return
           const next = new Set(selection.selectedIds)
@@ -59,6 +63,7 @@ const SelectionHeader = <TData,>({ table }: HeaderContext<TData, unknown>) => {
 
 const SelectionCell = <TData,>({ row, table }: CellContext<TData, unknown>) => {
   'use no memo'
+  const t = useT()
 
   const selectionMeta = table.options.meta?.gridSelection
   if (!selectionMeta) return null
@@ -71,7 +76,7 @@ const SelectionCell = <TData,>({ row, table }: CellContext<TData, unknown>) => {
         className='relative touch:after:absolute touch:after:-inset-3.5'
         checked={selection.selectedIds.has(id)}
         disabled={selection.disabled}
-        aria-label='Select row'
+        aria-label={t('Select row')}
         onClick={event => {
           if (selection.disabled) return
           const next = new Set(selection.selectedIds)
@@ -133,6 +138,7 @@ export const spacerColumn = <TData,>(): ColumnDef<TData> => ({
 })
 
 const RowMenuCell = <TData,>({ row, column }: CellContext<TData, unknown>) => {
+  const t = useT()
   const quickAction = column.columnDef.meta?.rowQuickAction
   const contextual = Boolean(quickAction)
   return (
@@ -147,7 +153,7 @@ const RowMenuCell = <TData,>({ row, column }: CellContext<TData, unknown>) => {
           </span>
         ) : null}
         <RowActionButton
-          label='Open row actions'
+          label={t('Open row actions')}
           onClick={openContextMenuFromButton}
         >
           <IconDotsVertical className='size-4' />

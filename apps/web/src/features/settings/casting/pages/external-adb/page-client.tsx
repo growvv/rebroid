@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { Notice } from '@/components/ui/notice'
 import { Section } from '@/components/ui/section'
 import { readExternalBrokerAvailabilityAction } from '@/server/orchestrator/external-devices/broker-actions'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { PlatformPageRefreshButton } from '@/shared/ui/actions/platform-page-refresh-button'
 import { DetailFields } from '@/shared/ui/detail-fields'
 import { ServiceDetailLayout } from '@/shared/ui/platform/service-detail-layout'
@@ -63,6 +64,7 @@ export const ExternalAdbPageClient = ({
   sessions: DisplaySidecarSession[] | null
   loading?: boolean
 }) => {
+  const t = useT()
   const router = useRouter()
   const [refreshKey, setRefreshKey] = useState(0)
   const [refreshingPage, startRefresh] = useTransition()
@@ -84,7 +86,7 @@ export const ExternalAdbPageClient = ({
 
   return (
     <ServiceDetailLayout
-      title='External ADB'
+      title={t('External ADB')}
       navigation={{ section: { label: 'Administration' } }}
       health={controller.health}
       healthNotice={{
@@ -107,15 +109,15 @@ export const ExternalAdbPageClient = ({
     >
       <Section
         surface='panel'
-        title='External device broker'
-        description='Handles device verification and viewer sessions for phones and Android VMs.'
+        title={t('External device broker')}
+        description={t('Handles device verification and viewer sessions for phones and Android VMs.')}
         actions={
           !loading && controller.health.ok ? (
             <ResourceLink
               href='/devices'
               className='text-xs'
             >
-              Devices
+              {t('Devices')}
             </ResourceLink>
           ) : undefined
         }
@@ -135,8 +137,8 @@ export const ExternalAdbPageClient = ({
       {!loading && sessions === null && !controller.sessions.length ? (
         <Notice
           tone='warning'
-          title='Viewer sessions unavailable'
-          description='Refresh to retry reading sessions from the broker.'
+          title={t('Viewer sessions unavailable')}
+          description={t('Refresh to retry reading sessions from the broker.')}
         />
       ) : null}
       {loading || controller.health.ok || controller.sessions.length ? (

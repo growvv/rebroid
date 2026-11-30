@@ -1,5 +1,8 @@
+'use client'
+
 import { StatusBadge } from '@/components/ui/status-badge'
 import { externalDeviceHref } from '@/shared/model/applications/external-device-links'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { ResourceLink } from '@/shared/ui/resource-link'
 import { formatTimestamp, sessionOwnerId } from './casting-sidecar-utils'
 import type { CastingApplication } from './casting-sidecar-utils'
@@ -76,6 +79,7 @@ const CastingSessionIdentity = ({
   ownerNames: Map<string, string>
   className?: string
 }) => {
+  const t = useT()
   const app = session.applicationId ? appsById.get(session.applicationId) : undefined
   const ownerId = sessionOwnerId(session, app)
 
@@ -93,7 +97,7 @@ const CastingSessionIdentity = ({
           {session.deviceName ?? app?.name ?? session.applicationId}
         </ResourceLink>
       ) : (
-        <span>Unassigned device</span>
+        <span>{t('Unassigned device')}</span>
       )}
       {ownerId ? (
         <ResourceLink
@@ -103,7 +107,7 @@ const CastingSessionIdentity = ({
           {ownerNames.get(ownerId) ?? ownerId}
         </ResourceLink>
       ) : (
-        <span className='text-xs text-foreground-muted'>Unknown user</span>
+        <span className='text-xs text-foreground-muted'>{t('Unknown user')}</span>
       )}
     </div>
   )

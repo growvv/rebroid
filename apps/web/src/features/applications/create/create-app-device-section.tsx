@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useId, useRef } from 'react'
 import {
   applyRedroidDisplayContainerArgs,
@@ -14,6 +16,7 @@ import { AppDisplayPreview } from '@/features/applications/components/app-displa
 import { verticalSettingClassName } from '@/features/applications/components/app-form-utils'
 import { formatRuntimeArguments } from '@/features/applications/domain/format-runtime-arguments'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { CodeViewer } from '@/shared/ui/code-viewer'
 import { RuntimeImagePicker } from '@/shared/ui/runtime-image/runtime-image-picker'
 import { CreateAppDisplaySection } from './create-app-display-section'
@@ -46,6 +49,7 @@ export const CreateAppDeviceSection = ({
   imageError,
   argumentsError
 }: CreateAppDeviceSectionProps) => {
+  const t = useT()
   const argumentsSection = useRef<HTMLDetailsElement>(null)
   const googlePlayHintId = useId()
   useEffect(() => {
@@ -87,9 +91,9 @@ export const CreateAppDeviceSection = ({
             <Visible when={canChangeBaseImage}>
               <div className='grid min-w-0 gap-1.5'>
                 <FormField
-                  label='Runtime image'
+                  label={t('Runtime image')}
                   error={imageError}
-                  description='Container image used to boot Android.'
+                  description={t('Container image used to boot Android.')}
                   layout='vertical'
                   className={verticalSettingClassName}
                 >
@@ -105,7 +109,7 @@ export const CreateAppDeviceSection = ({
                     id={googlePlayHintId}
                     className='text-xs leading-relaxed text-foreground-muted touch:text-sm/5'
                   >
-                    Google Play services included
+                    {t('Google Play services included')}
                   </p>
                 ) : null}
               </div>
@@ -131,7 +135,7 @@ export const CreateAppDeviceSection = ({
               direction='right'
               className='size-4'
             />
-            Runtime arguments
+            {t('Runtime arguments')}
           </DisclosureSummary>
           <EditorFormContext.Provider value={false}>
             <div
@@ -170,7 +174,7 @@ export const CreateAppDeviceSection = ({
                 </FormField>
                 {isRedroidRuntime ? (
                   <p className='text-xs leading-relaxed text-foreground-muted'>
-                    Managed ADB uses TCP port 5555. Configure Android GPU rendering in Administration → General.
+                    {t('Managed ADB uses TCP port 5555. Configure Android GPU rendering in Administration → General.')}
                   </p>
                 ) : null}
               </div>
@@ -180,10 +184,10 @@ export const CreateAppDeviceSection = ({
                   className='min-w-0 bg-surface-panel p-4'
                 >
                   <CodeViewer
-                    title='Effective arguments'
+                    title={t('Effective arguments')}
                     headingLevel={3}
                     formatLabel='Shell'
-                    description='Includes your overrides. Platform rendering settings apply at startup.'
+                    description={t('Includes your overrides. Platform rendering settings apply at startup.')}
                     output={formatRuntimeArguments(redroidArgs)}
                   />
                 </Surface>

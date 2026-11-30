@@ -15,6 +15,7 @@ import {
   externalDeviceStatusLabel,
   externalDeviceViewerHref
 } from '@/shared/model/applications/external-device-links'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DateTimeValue } from '@/shared/ui/date-time-value'
 import type { ExternalDevice, ExternalVerificationInstructions } from '@/shared/contracts/external-device'
 import type { ExternalDeviceVerificationProof } from '@rebroid/android-application-core/android-device'
@@ -53,6 +54,7 @@ export function ExternalDeviceConnection({
   onChange: (device: ExternalDevice) => void
   onForget: () => void
 }) {
+  const t = useT()
   const [pending, setPending] = useState('')
   const [error, setError] = useState('')
   const [forgetting, setForgetting] = useState(false)
@@ -122,7 +124,7 @@ export function ExternalDeviceConnection({
       {state === 'offline' && failure ? <p className='text-sm'>{failureMessage[failure]}</p> : null}
       {observedAt ? (
         <p className='text-xs text-foreground-muted'>
-          Last checked{' '}
+          {t('Last checked')}{' '}
           <DateTimeValue
             value={observedAt}
             compact
@@ -133,17 +135,17 @@ export function ExternalDeviceConnection({
         <div className='flex flex-col gap-2'>
           {verification?.fingerprint ? (
             <p className='break-all text-sm'>
-              ADB host fingerprint <code>{verification.fingerprint}</code>
+              {t('ADB host fingerprint')} <code>{verification.fingerprint}</code>
             </p>
           ) : null}
           {verification?.challenge && state === 'awaiting_verification' ? (
             <p className='break-words text-sm'>
-              From the VM console, write <code>{verification.challenge}</code> to{' '}
+              {t('From the VM console, write')} <code>{verification.challenge}</code> to{' '}
               <code>{externalDeviceChallengePath}</code>.
             </p>
           ) : null}
           {device.transport === 'usb' && state === 'awaiting_verification' ? (
-            <p className='text-sm'>Confirm the phone you just connected or approved on Android.</p>
+            <p className='text-sm'>{t('Confirm the phone you just connected or approved on Android.')}</p>
           ) : null}
         </div>
       ) : null}
@@ -154,7 +156,7 @@ export function ExternalDeviceConnection({
               prefetch={false}
               href={externalDeviceViewerHref(device.id, attachmentId)}
             >
-              Open viewer
+              {t('Open viewer')}
             </Link>
           </Button>
         ) : null}
@@ -197,17 +199,17 @@ export function ExternalDeviceConnection({
             setForgetting(true)
           }}
         >
-          Forget device…
+          {t('Forget device…')}
         </Button>
       </div>
       <ConfirmMutationDialog
-        title='Forget device'
+        title={t('Forget device')}
         description={`Remove ${device.name} from Rebroid and end its connection.`}
-        confirmLabel='Forget device'
+        confirmLabel={t('Forget device')}
         open={forgetting}
         onOpenChange={setForgetting}
         pending={pending === 'forget'}
-        pendingLabel='Forgetting…'
+        pendingLabel={t('Forgetting…')}
         error={error}
         onConfirm={() => void run('forget')}
       />

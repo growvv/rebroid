@@ -5,9 +5,11 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { MutationButton } from '@/components/ui/mutation-button'
 import { useRuntimePowerActionContext } from '@/features/applications/viewer/actions/app-viewer-power-action/runtime-power-action-context'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { ApplicationProfileSelect } from '@/shared/ui/application-profile/application-profile-select'
 
 export const StartProfileDialog = () => {
+  const t = useT()
   const {
     app,
     canDeleteProfiles,
@@ -36,7 +38,7 @@ export const StartProfileDialog = () => {
         showCloseButton={!isRunningAction}
       >
         <DialogHeader>
-          <DialogTitle>Start app</DialogTitle>
+          <DialogTitle>{t('Start app')}</DialogTitle>
         </DialogHeader>
         <ApplicationProfileSelect
           mode={profileMode}
@@ -55,16 +57,16 @@ export const StartProfileDialog = () => {
             disabled={isRunningAction}
             onClick={() => onOpenChange(false)}
           >
-            Cancel
+            {t('Cancel')}
           </Button>
           <MutationButton
             disabled={!app}
             pending={isRunningAction}
-            pendingLabel='Starting…'
+            pendingLabel={t('Starting…')}
             onClick={onStart}
           >
             <IconPlayerPlayFilled className='size-4' />
-            Start app
+            {t('Start app')}
           </MutationButton>
         </DialogFooter>
       </DialogContent>

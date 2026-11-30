@@ -15,6 +15,7 @@ import { draftWorkflowFromAdHocRunAction } from '@/server/orchestrator/automatio
 import { suggestAdHocAiPromptsAction } from '@/server/orchestrator/automations/automation-run-actions'
 import { externalDeviceBffPath } from '@/shared/contracts/external-device'
 import { externalDeviceHref } from '@/shared/model/applications/external-device-links'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { LogsConsole } from '@/shared/ui/logs/logs-console'
 import { PageHeader } from '@/shared/ui/page/page-header'
 import { PageContent, StandardPage } from '@/shared/ui/page/page-layout'
@@ -44,6 +45,7 @@ type ViewerData = {
 }
 
 export function ExternalViewerPage({ data, loading = false }: { data?: ViewerData; loading?: boolean }) {
+  const t = useT()
   const router = useRouter()
   const [refreshing, startRefresh] = useTransition()
   const [expired, setExpired] = useState(false)
@@ -104,7 +106,7 @@ export function ExternalViewerPage({ data, loading = false }: { data?: ViewerDat
                 setAudio(current => !current)
               }}
             >
-              Device audio
+              {t('Device audio')}
             </Button>
           ) : undefined
         }
@@ -116,8 +118,8 @@ export function ExternalViewerPage({ data, loading = false }: { data?: ViewerDat
             kind='unavailable'
             scope='page'
             headingLevel={2}
-            title='Viewer unavailable'
-            description='Check the device connection and open the viewer again from External devices.'
+            title={t('Viewer unavailable')}
+            description={t('Check the device connection and open the viewer again from External devices.')}
           />
         ) : (
           <div className='grid gap-4'>
@@ -126,11 +128,11 @@ export function ExternalViewerPage({ data, loading = false }: { data?: ViewerDat
               {expired ? (
                 <Notice>
                   <div className='flex flex-wrap items-center gap-3'>
-                    <span>The viewer session ended.</span>
+                    <span>{t('The viewer session ended.')}</span>
                     <MutationButton
                       variant='outline'
                       pending={refreshing}
-                      pendingLabel='Reconnecting…'
+                      pendingLabel={t('Reconnecting…')}
                       onClick={() => {
                         if (!data) return
                         const query = new URLSearchParams({
@@ -140,14 +142,14 @@ export function ExternalViewerPage({ data, loading = false }: { data?: ViewerDat
                         startRefresh(() => router.replace(`/viewer/devices/external/${data.deviceId}?${query}`))
                       }}
                     >
-                      Reconnect viewer
+                      {t('Reconnect viewer')}
                     </MutationButton>
                     <Button
                       variant='outline'
                       asChild
                     >
                       <Link href={data ? externalDeviceHref(data.deviceId, 'connection') : '/devices'}>
-                        Check device connection
+                        {t('Check device connection')}
                       </Link>
                     </Button>
                   </div>
@@ -193,29 +195,29 @@ export function ExternalViewerPage({ data, loading = false }: { data?: ViewerDat
                   <MutationButton
                     variant='outline'
                     pending={pending === 'screenshot'}
-                    pendingLabel='Capturing…'
+                    pendingLabel={t('Capturing…')}
                     disabled={Boolean(pending)}
                     onClick={() => void run('screenshot')}
                   >
-                    Capture screenshot
+                    {t('Capture screenshot')}
                   </MutationButton>
                 ) : null}
                 {data.canViewLogs ? (
                   <MutationButton
                     variant='outline'
                     pending={pending === 'logcat'}
-                    pendingLabel='Reading…'
+                    pendingLabel={t('Reading…')}
                     disabled={Boolean(pending)}
                     onClick={() => void run('logcat')}
                   >
-                    Read Android logs
+                    {t('Read Android logs')}
                   </MutationButton>
                 ) : null}
               </div>
             ) : null}
             {logs ? (
               <Section
-                title='Android logs'
+                title={t('Android logs')}
                 surface='panel'
               >
                 <LogsConsole
@@ -236,10 +238,10 @@ export function ExternalViewerPage({ data, loading = false }: { data?: ViewerDat
             ) : null}
             {data && !expired && data.canUseAi ? (
               <Section
-                title='AI device agent'
+                title={t('AI device agent')}
                 surface='panel'
               >
-                <Notice>Screen images and recognized text may be sent to the selected AI providers.</Notice>
+                <Notice>{t('Screen images and recognized text may be sent to the selected AI providers.')}</Notice>
                 <AiAgentToolsSection
                   key={data.attachmentId}
                   app={{ id: data.deviceId, name: data.name, running: true, attachmentId: data.attachmentId }}

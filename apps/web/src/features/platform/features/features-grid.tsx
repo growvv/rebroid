@@ -5,6 +5,7 @@ import { IconInfoCircle } from '@tabler/icons-react'
 import { MutationSwitch } from '@/components/ui/mutation-switch'
 import { Skeleton, SkeletonMask } from '@/components/ui/skeleton'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DataGrid } from '@/shared/ui/data-grid/data-grid'
 import { DataGridEmptyState } from '@/shared/ui/data-grid/data-grid-empty-state'
 import { DataGridWorkspace } from '@/shared/ui/data-grid/data-grid-workspace'
@@ -53,6 +54,7 @@ export const FeaturesGrid = ({
   onUpdate: (key: FeatureFlagKey, enabled: boolean) => Promise<void>
   loading?: boolean
 }) => {
+  const t = useT()
   const [searchDraft, setSearchDraft] = useState('')
   const [search, setSearch] = useState('')
   const features = useMemo(() => orderFeaturesForDisplay(manifestFeatures), [manifestFeatures])
@@ -108,7 +110,7 @@ export const FeaturesGrid = ({
         size: 512,
         header: () => (
           <span className='inline-flex items-center gap-1.5'>
-            Availability
+            {t('Availability')}
             <Tooltip>
               <TooltipTrigger aria-label='About feature availability'>
                 <IconInfoCircle className='size-4 text-foreground-muted' />
@@ -163,7 +165,7 @@ export const FeaturesGrid = ({
         cell: ({ row: { original: feature } }) => <FeatureManageLink feature={feature} />
       }
     ],
-    [features]
+    [features, t]
   )
   const visible = useMemo(() => {
     const query = search.trim().toLowerCase()
@@ -203,8 +205,8 @@ export const FeaturesGrid = ({
             <DataGridEmptyState
               artwork='models'
               artworkSize='page'
-              title='No features available'
-              description='Platform capabilities will appear here when they are available.'
+              title={t('No features available')}
+              description={t('Platform capabilities will appear here when they are available.')}
             />
           }
         />

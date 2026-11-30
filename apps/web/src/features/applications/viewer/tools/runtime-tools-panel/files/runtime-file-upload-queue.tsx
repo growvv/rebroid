@@ -7,6 +7,7 @@ import { OperationProgress } from '@/components/ui/operation-progress'
 import { Section } from '@/components/ui/section'
 import { StateTransition } from '@/components/ui/state-transition'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import type { RuntimeFileUploadItem } from './use-runtime-file-uploads'
 
 const uploadStatusLabel = (item: RuntimeFileUploadItem) => {
@@ -31,6 +32,7 @@ export const RuntimeFileUploadQueue = ({
   onDismiss: (id: string) => void
   onRetry: (id: string, overwrite?: boolean) => void
 }) => {
+  const t = useT()
   const [expanded, setExpanded] = useState(true)
 
   useEffect(() => {
@@ -42,7 +44,7 @@ export const RuntimeFileUploadQueue = ({
   return (
     <Section
       surface='panel'
-      title='Upload queue'
+      title={t('Upload queue')}
       summary={activeCount > 0 ? `${activeCount} upload${activeCount === 1 ? '' : 's'} in progress` : undefined}
       headingLevel={3}
       headingSpacing='compact'
@@ -103,7 +105,7 @@ export const RuntimeFileUploadQueue = ({
                   onClick={() => onRetry(item.id)}
                 >
                   <IconRotate className='size-4' />
-                  Retry
+                  {t('Retry')}
                 </Button>
               ) : null}
               {item.status === 'conflict' ? (
@@ -121,7 +123,7 @@ export const RuntimeFileUploadQueue = ({
                     size='sm'
                     onClick={() => onRetry(item.id, true)}
                   >
-                    Replace
+                    {t('Replace')}
                   </Button>
                 </div>
               ) : null}

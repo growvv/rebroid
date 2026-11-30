@@ -5,6 +5,7 @@ import { ContainerDetailProvider } from '@/features/platform/details/runtime-con
 import { ContainerLogsSection } from '@/features/platform/details/runtime-container-detail/container-logs-section'
 import { ContainerOverviewContent } from '@/features/platform/details/runtime-container-detail/container-overview-section'
 import { LiveResourcesSection } from '@/features/platform/details/runtime-container-detail/live-resources-section'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { JsonViewer } from '@/shared/ui/json-viewer'
 import { PlatformLabelsSection } from '@/shared/ui/platform/platform-labels-section'
 import { ContainerDetailLayout } from './container-detail-layout'
@@ -24,6 +25,7 @@ type RuntimeContainerDetailProps =
   | { view: 'terminal'; summary: PlatformContainerSummary }
 
 export const RuntimeContainerDetail = (props: RuntimeContainerDetailProps) => {
+  const t = useT()
   const { view } = props
   const container = view === 'overview' ? props.details.container : props.summary.container
 
@@ -51,7 +53,7 @@ export const RuntimeContainerDetail = (props: RuntimeContainerDetailProps) => {
 
             <PlatformLabelsSection labels={props.details.container.labels} />
             <JsonViewer
-              title='Raw inspect'
+              title={t('Raw inspect')}
               value={props.details.inspect}
             />
           </>

@@ -9,6 +9,7 @@ import { Section } from '@/components/ui/section'
 import { TabsList, TabsPanel, TabsRoot, TabsTrigger } from '@/components/ui/tabs'
 import { getBff } from '@/lib/http/bff'
 import { ActionResultError } from '@/shared/actions/action-result'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { workflowRunStepLabel } from '@/shared/model/workflow-action-presentation'
 import { workflowAuthorizationFailure, workflowRunFailureMessage } from '@/shared/model/workflow-run-failure'
 import { workflowTraceHref } from '@/shared/model/workflow-trace-href'
@@ -33,6 +34,7 @@ export function AppWorkflowRunDetails({
   runId: string
   canViewFullTrace: boolean
 }) {
+  const t = useT()
   const [tab, setTab] = useState('summary')
   const query = useQuery({
     queryKey: ['application-workflow-run', endpoint, runId],
@@ -77,10 +79,10 @@ export function AppWorkflowRunDetails({
           {run.automationName && canViewFullTrace ? (
             <ResourceLink
               href={workflowTraceHref(run.automationId, run.id)}
-              aria-label='Open full trace'
+              aria-label={t('Open full trace')}
               className='touch-control inline-flex items-center gap-1 py-1.5 text-sm font-medium'
             >
-              Full trace
+              {t('Full trace')}
               <IconArrowUpRight
                 className='size-3.5'
                 aria-hidden
@@ -93,11 +95,11 @@ export function AppWorkflowRunDetails({
               variant='secondary'
               size='sm'
               pending={stopping}
-              pendingLabel='Stopping…'
+              pendingLabel={t('Stopping…')}
               onClick={() => void stop()}
             >
               <IconPlayerStop />
-              Stop run
+              {t('Stop run')}
             </MutationButton>
           ) : null}
         </div>
@@ -105,13 +107,13 @@ export function AppWorkflowRunDetails({
     >
       {query.error ? (
         <Notice
-          title='Could not refresh workflow run'
+          title={t('Could not refresh workflow run')}
           tone='warning'
         />
       ) : null}
       {stopError ? (
         <Notice
-          title='Could not stop workflow run'
+          title={t('Could not stop workflow run')}
           description={stopError.message}
           tone='danger'
         />
@@ -130,13 +132,13 @@ export function AppWorkflowRunDetails({
             value='summary'
             icon={<IconFileText className='size-4' />}
           >
-            Summary
+            {t('Summary')}
           </TabsTrigger>
           <TabsTrigger
             value='events'
             icon={<IconListDetails className='size-4' />}
           >
-            Events
+            {t('Events')}
           </TabsTrigger>
         </TabsList>
         <TabsPanel
@@ -168,6 +170,7 @@ export function AppWorkflowRunDetails({
 }
 
 const AppWorkflowRunSummary = ({ run }: { run: ApplicationWorkflowRun }) => {
+  const t = useT()
   const failureIndex = run.stepResults.findIndex(step => step.status === 'failed')
   const failedStep = run.stepResults[failureIndex]
   const authorizationFailure = workflowAuthorizationFailure(run.failureCode)
@@ -185,7 +188,7 @@ const AppWorkflowRunSummary = ({ run }: { run: ApplicationWorkflowRun }) => {
         >
           {failedStep ? (
             <p>
-              Failed step {failureIndex + 1} · {workflowRunStepLabel(failedStep.uses)}
+              {t('Failed step')} {failureIndex + 1} · {workflowRunStepLabel(failedStep.uses)}
             </p>
           ) : null}
         </Notice>

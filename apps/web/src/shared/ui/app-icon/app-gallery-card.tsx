@@ -17,6 +17,7 @@ import { focusRingClassName, panelSurfaceClassName } from '@/components/ui/surfa
 import { useOpenAppAsMe } from '@/hooks/use-open-app-as-me'
 import { cn } from '@/lib/utils'
 import { appResourceHref } from '@/shared/model/applications/app-resource-links'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { AppGalleryTile, type AppGalleryCardData } from './app-gallery-tile'
 import { AppSnapshotPreview } from './app-snapshot-preview'
 
@@ -81,6 +82,7 @@ const AppGalleryLink = ({
   disabled: boolean
   actions?: ReactNode
 }) => {
+  const t = useT()
   const [contextOpen, setContextOpen] = useState(false)
   const [actionsOpen, setActionsOpen] = useState(false)
   const { isCloning, openAppAsMe } = useOpenAppAsMe()
@@ -93,7 +95,7 @@ const AppGalleryLink = ({
             className='gap-2'
             onClick={onSelect}
           >
-            <IconListCheck className='size-4' /> Select app
+            <IconListCheck className='size-4' /> {t('Select app')}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
         </>
@@ -104,7 +106,7 @@ const AppGalleryLink = ({
           disabled={isCloning}
           onSelect={() => void openAppAsMe(app.id)}
         >
-          <IconCopy className='size-4' /> Copy to my apps
+          <IconCopy className='size-4' /> {t('Copy to my apps')}
         </DropdownMenuItem>
       ) : null}
       <DropdownMenuItem

@@ -6,6 +6,7 @@ import { FormField } from '@/components/ui/form-field'
 import { MutationButton } from '@/components/ui/mutation-button'
 import { Notice } from '@/components/ui/notice'
 import { NumericUnitInput } from '@/components/ui/numeric-unit-input'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { dockerOperationLimitFields } from './docker-operation-limit-fields'
 import type { DockerOperationLimits } from '@/shared/contracts/docker-operation-limits'
 
@@ -27,78 +28,81 @@ export const DockerOperationLimitsDialog = ({
   onChange: (key: keyof DockerOperationLimits, value: string) => void
   onSave: () => void
   onCancel: () => void
-}) => (
-  <DialogContent
-    data-editor-dialog=''
-    className='sm:max-w-lg'
-  >
-    <DialogHeader>
-      <DialogTitle>Edit operation limits</DialogTitle>
-      <DialogDescription>
-        Changes take effect after saving. Running operations keep their current deadlines.
-      </DialogDescription>
-    </DialogHeader>
-    <form
-      onSubmit={event => {
-        event.preventDefault()
-        onSave()
-      }}
-      className='grid gap-6'
+}) => {
+  const t = useT()
+  return (
+    <DialogContent
+      data-editor-dialog=''
+      className='sm:max-w-lg'
     >
-      <div className='grid gap-6'>
-        {dockerOperationLimitFields.map(field => (
-          <FormField
-            key={field.key}
-            controlId={`docker-limit-${field.key}`}
-            layout='vertical'
-            label={field.label}
-            field={field.key}
-            description={field.description}
+      <DialogHeader>
+        <DialogTitle>Edit operation limits</DialogTitle>
+        <DialogDescription>
+          Changes take effect after saving. Running operations keep their current deadlines.
+        </DialogDescription>
+      </DialogHeader>
+      <form
+        onSubmit={event => {
+          event.preventDefault()
+          onSave()
+        }}
+        className='grid gap-6'
+      >
+        <div className='grid gap-6'>
+          {dockerOperationLimitFields.map(field => (
+            <FormField
+              key={field.key}
+              controlId={`docker-limit-${field.key}`}
+              layout='vertical'
+              label={field.label}
+              field={field.key}
+              description={field.description}
+            >
+              <NumericUnitInput
+                type='number'
+                unit={field.unit}
+                className='w-[calc(100%-6rem)]'
+                min={field.min}
+                max={field.max}
+                step={1}
+                required
+                disabled={pending}
+                value={draft[field.key]}
+                onChange={event => onChange(field.key, event.target.value)}
+              />
+            </FormField>
+          ))}
+        </div>
+        <p className='text-sm text-foreground-muted'>
+          {t('Docker mutations run one at a time, independently of these limits.')}
+        </p>
+        {error ? (
+          <Notice
+            tone='danger'
+            title='Could not save Docker limits'
+            description={error}
+          />
+        ) : null}
+        <DialogFooter>
+          <Button
+            type='button'
+            variant='secondary'
+            disabled={pending}
+            onClick={onCancel}
           >
-            <NumericUnitInput
-              type='number'
-              unit={field.unit}
-              className='w-[calc(100%-6rem)]'
-              min={field.min}
-              max={field.max}
-              step={1}
-              required
-              disabled={pending}
-              value={draft[field.key]}
-              onChange={event => onChange(field.key, event.target.value)}
-            />
-          </FormField>
-        ))}
-      </div>
-      <p className='text-sm text-foreground-muted'>
-        Docker mutations run one at a time, independently of these limits.
-      </p>
-      {error ? (
-        <Notice
-          tone='danger'
-          title='Could not save Docker limits'
-          description={error}
-        />
-      ) : null}
-      <DialogFooter>
-        <Button
-          type='button'
-          variant='secondary'
-          disabled={pending}
-          onClick={onCancel}
-        >
-          Cancel
-        </Button>
-        <MutationButton
-          type='submit'
-          pending={pending}
-          animate
-          pendingLabel='Saving…'
-          disabled={!canSave}
-        >
-          Save limits
-        </MutationButton>
-      </DialogFooter>
-    </form>
-  </DialogContent>
-)
+            {t('Cancel')}
+          </Button>
+          <MutationButton
+            type='submit'
+            pending={pending}
+            animate
+            pendingLabel='Saving…'
+            disabled={!canSave}
+          >
+            {t('Save limits')}
+          </MutationButton>
+        </DialogFooter>
+      </form>
+    </DialogContent>
+  )
+}

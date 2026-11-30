@@ -1,8 +1,11 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { IconCheck, IconHelpCircle } from '@tabler/icons-react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Notice } from '@/components/ui/notice'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { imageDisplayName } from '@/shared/model/runtime-image/image-display-name'
 import { recommendGooglePlayImage } from './google-play-image-recommendation'
 import type { UploadedApk } from '@/shared/contracts/application'
@@ -45,6 +48,7 @@ export const CreateAppGooglePlayGuidance = ({
   canBuildImages: boolean
   onUseImage: (image: string) => void
 }) => {
+  const t = useT()
   const analysis = uploadedApk.googlePlayServices
   const copy = verdictCopy[analysis.verdict]
   const needsGapps = analysis.verdict === 'required' || analysis.verdict === 'likely'
@@ -59,7 +63,7 @@ export const CreateAppGooglePlayGuidance = ({
         type='button'
         onClick={() => onUseImage(imageDisplayName(recommendation))}
       >
-        Use recommended image
+        {t('Use recommended image')}
       </Button>
     )
   } else if (needsGapps && !recommendation && canBuildImages) {
@@ -70,7 +74,7 @@ export const CreateAppGooglePlayGuidance = ({
         asChild
       >
         <Link href={`/runtime/images/build?${new URLSearchParams({ apk: uploadedApk.id }).toString()}`}>
-          Build Google Play image
+          {t('Build Google Play image')}
         </Link>
       </Button>
     )

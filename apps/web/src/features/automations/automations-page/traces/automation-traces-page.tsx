@@ -7,6 +7,7 @@ import { ActionResultError } from '@/shared/actions/action-result'
 import { activeWorkflowRunsHref } from '@/shared/model/active-workflow-runs-href'
 import { appResourceHref } from '@/shared/model/applications/app-resource-links'
 import { externalDeviceHref } from '@/shared/model/applications/external-device-links'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { workflowTraceHref } from '@/shared/model/workflow-trace-href'
 import { AutomationRunStatusBadge } from '@/shared/ui/automation/automation-run-status-badge'
 import { WorkflowRunSummaryPanel } from '@/shared/ui/automation/workflow-run-summary-panel'
@@ -34,6 +35,7 @@ export function AutomationTracesPage({
   initialRun?: AutomationRun
   selectedRunId?: string
 }) {
+  const t = useT()
   const detail = useQuery({
     queryKey: ['workflow-trace-run', initialRun?.automationId, selectedRunId],
     queryFn: ({ signal }) => {
@@ -122,8 +124,8 @@ export function AutomationTracesPage({
           {!loading && !selectedRun ? (
             <StateView
               kind='not-found'
-              title='Workflow run unavailable'
-              description='This run could not be found in this workflow.'
+              title={t('Workflow run unavailable')}
+              description={t('This run could not be found in this workflow.')}
               actions={[{ label: 'Run history', href: historyHref }]}
             />
           ) : null}

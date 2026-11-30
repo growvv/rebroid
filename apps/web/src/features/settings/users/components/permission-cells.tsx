@@ -1,7 +1,10 @@
+'use client'
+
 import { createContext, useContext, useId } from 'react'
 import { IconCheck, IconMinus } from '@tabler/icons-react'
 import { DraftFieldLabel } from '@/components/ui/modified-indicator'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { setPermissionDecision } from '../model/permission-access'
 import type { EffectiveAccess, EffectivePermissionDecision } from '@/shared/permissions/effective-access'
 import type { permissionDefinitions, PermissionMap } from '@/shared/permissions/permissions'
@@ -20,6 +23,7 @@ const PermissionSetting = ({
   disabled: boolean
   onChange: (permissions: PermissionMap) => void
 }) => {
+  const t = useT()
   const labelId = useId()
   const overridden = permissions[permission.id] !== undefined
   let setting = 'unset'
@@ -46,9 +50,9 @@ const PermissionSetting = ({
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value='unset'>Not set</SelectItem>
-          <SelectItem value='allow'>Grant</SelectItem>
-          <SelectItem value='deny'>Deny</SelectItem>
+          <SelectItem value='unset'>{t('Not set')}</SelectItem>
+          <SelectItem value='allow'>{t('Grant')}</SelectItem>
+          <SelectItem value='deny'>{t('Deny')}</SelectItem>
         </SelectContent>
       </Select>
     </div>

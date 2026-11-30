@@ -1,7 +1,10 @@
+'use client'
+
 import { IconAdjustments, IconArrowRight } from '@tabler/icons-react'
 import { Skeleton, SkeletonMask } from '@/components/ui/skeleton'
 import { StatusBadge } from '@/components/ui/status-badge'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { ResourceLink } from '@/shared/ui/resource-link'
 import { featureDestination, featureLabel } from './feature-presentation'
 import { getEffectiveFeatureStatus } from './feature-status'
@@ -54,6 +57,7 @@ export const FeatureAvailability = ({
   feature?: FeatureFlagState
   loading?: boolean
 }) => {
+  const t = useT()
   if (!feature)
     return (
       <div className='grid gap-1'>
@@ -75,7 +79,7 @@ export const FeatureAvailability = ({
           {status.label}
         </StatusBadge>
       </SkeletonMask>
-      {!feature.mutable ? <span className='text-xs text-foreground-muted'>Deployment managed</span> : null}
+      {!feature.mutable ? <span className='text-xs text-foreground-muted'>{t('Deployment managed')}</span> : null}
       <div className={cn((status.kind === 'active' || status.kind === 'off') && styles.settingsWideOnly)}>
         <SkeletonMask
           visible={loading}

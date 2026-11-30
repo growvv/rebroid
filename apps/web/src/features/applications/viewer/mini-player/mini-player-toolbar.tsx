@@ -9,6 +9,7 @@ import {
 } from '@/features/applications/viewer/display/viewer-control-bar/commands/command-groups'
 import { useViewerControlSender } from '@/features/applications/viewer/display/viewer-control-bar/commands/use-viewer-control-sender'
 import { AndroidPanelsMenu } from '@/features/applications/viewer/display/viewer-control-bar/controls/control-buttons'
+import { useT } from '@/shared/model/i18n/locale-context'
 
 export const MiniPlayerToolbar = ({
   appId,
@@ -21,6 +22,7 @@ export const MiniPlayerToolbar = ({
   disabled: boolean
   frameKey: string
 }) => {
+  const t = useT()
   const { commandDisabled, isCommandPending, sendControl } = useViewerControlSender({
     appId,
     surfaceId,
@@ -32,7 +34,7 @@ export const MiniPlayerToolbar = ({
   return (
     <div
       role='group'
-      aria-label='Viewer toolbar'
+      aria-label={t('Viewer toolbar')}
       className='flex flex-col items-center gap-1'
     >
       <IconCommandGroup

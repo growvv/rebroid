@@ -13,6 +13,7 @@ import {
   reconcileNetworkPoliciesAction
 } from '@/server/orchestrator/applications/actions/configuration/network-policy-actions'
 import { unwrapActionResult } from '@/shared/actions/action-result'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { approvedDestinationsLabel, unrestrictedAccessLabel } from '@/shared/model/network/outbound-policy'
 import { retainVisibleSelectedIds } from '@/shared/model/visible-selection'
 import { DataGrid } from '@/shared/ui/data-grid/data-grid'
@@ -43,6 +44,7 @@ export const FirewallSettings = ({
   initialApplications: FirewallPolicyApplication[]
   loading?: boolean
 }) => {
+  const t = useT()
   const router = useRouter()
   const [refreshing, startRefresh] = useTransition()
   const mutationPending = useRef(false)
@@ -181,8 +183,8 @@ export const FirewallSettings = ({
   return (
     <Section
       surface='plain'
-      title='Network policies'
-      description='Monitor outbound access and firewall enforcement. Open an app to edit its policy.'
+      title={t('Network policies')}
+      description={t('Monitor outbound access and firewall enforcement. Open an app to edit its policy.')}
       headingSpacing='compact'
       contentClassName='gap-4'
     >
@@ -195,7 +197,7 @@ export const FirewallSettings = ({
         filters={
           <>
             <FormField
-              label='Outbound access'
+              label={t('Outbound access')}
               layout='vertical'
             >
               <Select
@@ -206,14 +208,14 @@ export const FirewallSettings = ({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value='all'>Any access mode</SelectItem>
+                  <SelectItem value='all'>{t('Any access mode')}</SelectItem>
                   <SelectItem value='restricted'>{approvedDestinationsLabel}</SelectItem>
                   <SelectItem value='unrestricted'>{unrestrictedAccessLabel}</SelectItem>
                 </SelectContent>
               </Select>
             </FormField>
             <FormField
-              label='Runtime'
+              label={t('Runtime')}
               layout='vertical'
             >
               <Select
@@ -224,7 +226,7 @@ export const FirewallSettings = ({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value='all'>Any runtime state</SelectItem>
+                  <SelectItem value='all'>{t('Any runtime state')}</SelectItem>
                   {Array.from(new Set(applications.map(application => application.status.currentStatus))).map(value => (
                     <SelectItem
                       key={value}
@@ -237,7 +239,7 @@ export const FirewallSettings = ({
               </Select>
             </FormField>
             <FormField
-              label='Firewall enforcement'
+              label={t('Firewall enforcement')}
               layout='vertical'
             >
               <Select
@@ -248,7 +250,7 @@ export const FirewallSettings = ({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value='all'>Any enforcement state</SelectItem>
+                  <SelectItem value='all'>{t('Any enforcement state')}</SelectItem>
                   {Array.from(
                     new Set(applications.map(application => firewallPolicyEnforcement(application).label))
                   ).map(value => (
@@ -301,7 +303,7 @@ export const FirewallSettings = ({
             variant='ghost'
             disabled={loading || reconcileAction.disabled}
             pending={reconcileAction.busy}
-            pendingLabel='Syncing…'
+            pendingLabel={t('Syncing…')}
             onClick={() => void reconcileSelected()}
           >
             <IconShieldCheck className='size-4' />
@@ -314,7 +316,7 @@ export const FirewallSettings = ({
             variant='ghost'
             disabled={reconcileAction.disabled}
             pending={reconcileAction.busy}
-            pendingLabel='Syncing…'
+            pendingLabel={t('Syncing…')}
             onClick={() => void reconcileSelected()}
           >
             <IconShieldCheck className='size-4' />
@@ -344,8 +346,8 @@ export const FirewallSettings = ({
           emptyState={
             <DataGridEmptyState
               artwork='network'
-              title='No app policies'
-              description='Network policies will appear here when application containers are configured.'
+              title={t('No app policies')}
+              description={t('Network policies will appear here when application containers are configured.')}
             />
           }
         />

@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react'
 import { Notice } from '@/components/ui/notice'
 import { getDisplayErrorMessage } from '@/lib/error-utils'
 import { formatDateLocale } from '@/lib/format'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { managedContainerStats } from '@/shared/model/platform/managed-container-stats'
 import { useSystemResources } from '@/shared/model/platform/use-system-resources'
 import { QuickGlanceCard } from '@/shared/ui/settings/quick-glance-card'
@@ -47,11 +48,12 @@ export const PlatformCapacityContent = ({
   error?: string | null
   loading?: boolean
 }) => {
+  const t = useT()
   if (error && !resources) {
     return (
       <Notice
         tone='warning'
-        title='Capacity unavailable'
+        title={t('Capacity unavailable')}
         description={error}
       />
     )
@@ -64,30 +66,30 @@ export const PlatformCapacityContent = ({
       {error ? (
         <Notice
           tone='warning'
-          title='Capacity could not be refreshed'
+          title={t('Capacity could not be refreshed')}
           description={error}
         >
-          <p>Showing the last collected values. Refresh Overview to try again.</p>
+          <p>{t('Showing the last collected values. Refresh Overview to try again.')}</p>
         </Notice>
       ) : null}
       <div className='grid grid-cols-3 gap-3 max-xl:grid-cols-2 max-sm:grid-cols-1'>
         <QuickGlanceCard
           loading={loading}
-          label='Managed container CPU'
+          label={t('Managed container CPU')}
           value={stats.cpu}
           hint={stats.cpuHint}
           tone='primary'
         />
         <QuickGlanceCard
           loading={loading}
-          label='Managed container memory'
+          label={t('Managed container memory')}
           value={stats.memory}
           hint={stats.memoryHint}
           tone='primary'
         />
         <QuickGlanceCard
           loading={loading}
-          label='Containers'
+          label={t('Containers')}
           value={resources ? `${resources.containersRunning}/${resources.containersTotal}` : 'Loading...'}
           hint='Running / Total'
           tone='primary'

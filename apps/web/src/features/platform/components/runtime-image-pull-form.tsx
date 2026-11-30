@@ -10,12 +10,14 @@ import { Section } from '@/components/ui/section'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useSaveFeedback } from '@/hooks/use-save-feedback'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { RuntimeImagePullNotice, RuntimeImagePullStatus } from './runtime-image-pull-notice'
 import { useRuntimeImagePull } from './use-runtime-image-pull'
 
 type Registry = 'docker-hub' | 'custom'
 
 export const RuntimeImagePullForm = ({ loading = false, onPulled }: { loading?: boolean; onPulled?: () => void }) => {
+  const t = useT()
   const [registry, setRegistry] = useState<Registry>('docker-hub')
   const [image, setImage] = useState('')
   const pullFeedback = useSaveFeedback(`${registry}:${image}`)
@@ -36,7 +38,7 @@ export const RuntimeImagePullForm = ({ loading = false, onPulled }: { loading?: 
 
   const form = (
     <form
-      aria-label='Pull image'
+      aria-label={t('Pull image')}
       className='grid gap-4'
       onSubmit={event => {
         event.preventDefault()
@@ -46,7 +48,7 @@ export const RuntimeImagePullForm = ({ loading = false, onPulled }: { loading?: 
       {failure && !imageError ? <RuntimeImagePullNotice failure={failure} /> : null}
       <div className='grid gap-x-form-column gap-y-4 md:grid-cols-[minmax(13rem,1fr)_minmax(0,3fr)]'>
         <FormField
-          label='Registry'
+          label={t('Registry')}
           layout='vertical'
         >
           <Select
@@ -61,13 +63,13 @@ export const RuntimeImagePullForm = ({ loading = false, onPulled }: { loading?: 
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value='docker-hub'>Docker Hub (anonymous)</SelectItem>
-              <SelectItem value='custom'>Other registry (anonymous)</SelectItem>
+              <SelectItem value='docker-hub'>{t('Docker Hub (anonymous)')}</SelectItem>
+              <SelectItem value='custom'>{t('Other registry (anonymous)')}</SelectItem>
             </SelectContent>
           </Select>
         </FormField>
         <FormField
-          label='Image'
+          label={t('Image')}
           layout='vertical'
           error={imageError}
           required
@@ -99,7 +101,7 @@ export const RuntimeImagePullForm = ({ loading = false, onPulled }: { loading?: 
           successLabel='Image pulled'
         >
           <IconDownload className='size-4' />
-          Pull image
+          {t('Pull image')}
         </MutationButton>
         {loading ? <Skeleton className='absolute inset-0' /> : null}
       </div>
@@ -114,8 +116,8 @@ export const RuntimeImagePullForm = ({ loading = false, onPulled }: { loading?: 
   return (
     <Section
       surface='panel'
-      title='Pull image'
-      description='Image names without a tag or digest use latest.'
+      title={t('Pull image')}
+      description={t('Image names without a tag or digest use latest.')}
     >
       {loading ? <FormLoadingBoundary>{form}</FormLoadingBoundary> : form}
     </Section>

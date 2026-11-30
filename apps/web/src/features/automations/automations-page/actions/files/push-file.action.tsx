@@ -1,7 +1,10 @@
+'use client'
+
 import { useEffect, useRef, useState } from 'react'
 import { actionInputBinding } from '@rebroid/automation-core/command-registry'
 import { FormField } from '@/components/ui/form-field'
 import { Input } from '@/components/ui/input'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { TextField } from '../shared/action-fields'
 import { AdvancedActionFields } from '../shared/advanced-action-fields'
 import { normalizeStringInput, stringInputValue } from '../shared/input-values'
@@ -21,6 +24,7 @@ export const pushFileAction: AutomationActionDefinition = {
 }
 
 function PushFileFields({ input, patchInput }: Parameters<AutomationActionDefinition['renderEditor']>[0]) {
+  const t = useT()
   const [file, setFile] = useState<{ name: string; size: number; content: string }>()
   const [error, setError] = useState<string>()
   const activeReader = useRef<FileReader | null>(null)
@@ -35,7 +39,7 @@ function PushFileFields({ input, patchInput }: Parameters<AutomationActionDefini
     <div className='grid gap-3'>
       <TextField
         field='path'
-        label='Destination path'
+        label={t('Destination path')}
         placeholder='/sdcard/Download/example.txt…'
         error={
           typeof input.path === 'string' && input.path && !input.path.startsWith('/')
@@ -46,8 +50,8 @@ function PushFileFields({ input, patchInput }: Parameters<AutomationActionDefini
         onChange={value => patchInput({ path: value })}
       />
       <FormField
-        label='Choose local file'
-        description='The file contents are embedded in the workflow.'
+        label={t('Choose local file')}
+        description={t('The file contents are embedded in the workflow.')}
         error={error}
         layout='vertical'
       >
@@ -82,15 +86,15 @@ function PushFileFields({ input, patchInput }: Parameters<AutomationActionDefini
         </p>
       ) : null}
       <AdvancedActionFields
-        label='Base64 and step outputs'
+        label={t('Base64 and step outputs')}
         open={Boolean(linked)}
         summary={linked ? 'Uses step output' : contents ? 'Embedded content' : undefined}
       >
         <TextField
           multiline
           field='contentBase64'
-          label='File contents (base64)'
-          description='Paste encoded content or use the File content output of an earlier step.'
+          label={t('File contents (base64)')}
+          description={t('Paste encoded content or use the File content output of an earlier step.')}
           className='font-mono'
           value={contents}
           onChange={value => patchInput({ contentBase64: value })}

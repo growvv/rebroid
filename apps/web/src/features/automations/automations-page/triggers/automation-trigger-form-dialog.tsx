@@ -17,6 +17,7 @@ import { MutationButton } from '@/components/ui/mutation-button'
 import { SingleSelectCombobox } from '@/components/ui/single-select-combobox'
 import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { ApplicationProfileSelect } from '@/shared/ui/application-profile/application-profile-select'
 import { ScheduleEditor } from '@/shared/ui/schedule/schedule-editor'
 import { triggerApplicationOption, triggerWorkflowOption } from './automation-trigger-resource-options'
@@ -58,6 +59,7 @@ export function AutomationTriggerFormDialog({
   onUpdateWorkflow: (automationId: string) => void
   onUpdateTargetApplication: (targetDeviceId: string) => void
 }) {
+  const t = useT()
   const selectedWorkflow = automations.find(automation => automation.id === form?.automationId)
   const validTarget = Boolean(selectedApplication && selectedWorkflow)
   return (
@@ -79,7 +81,7 @@ export function AutomationTriggerFormDialog({
         >
           <DialogHeader className='shrink-0 pr-6'>
             <DialogTitle>{form?.id ? 'Edit trigger' : 'New trigger'}</DialogTitle>
-            <DialogDescription>Choose a workflow, target device, and schedule.</DialogDescription>
+            <DialogDescription>{t('Choose a workflow, target device, and schedule.')}</DialogDescription>
           </DialogHeader>
           {form ? (
             <form
@@ -95,11 +97,11 @@ export function AutomationTriggerFormDialog({
                   className='grid min-w-0 items-start gap-x-form-column gap-y-6 lg:grid-cols-2 xl:grid-cols-3'
                 >
                   <fieldset className='grid min-w-0 gap-4'>
-                    <legend className='mb-4 text-sm font-medium'>Trigger details</legend>
+                    <legend className='mb-4 text-sm font-medium'>{t('Trigger details')}</legend>
                     <FormField
-                      label='Name'
+                      label={t('Name')}
                       field='name'
-                      description='A recognizable name for this scheduled run.'
+                      description={t('A recognizable name for this scheduled run.')}
                       layout='vertical'
                       required
                     >
@@ -112,9 +114,9 @@ export function AutomationTriggerFormDialog({
                       />
                     </FormField>
                     <FormField
-                      label='Description'
+                      label={t('Description')}
                       field='description'
-                      description='Explain what this trigger runs and when to use it.'
+                      description={t('Explain what this trigger runs and when to use it.')}
                       layout='vertical'
                     >
                       <Textarea
@@ -132,9 +134,9 @@ export function AutomationTriggerFormDialog({
                     />
                   </fieldset>
                   <fieldset className='grid min-w-0 gap-4'>
-                    <legend className='mb-4 text-sm font-medium'>Workflow and target</legend>
+                    <legend className='mb-4 text-sm font-medium'>{t('Workflow and target')}</legend>
                     <FormField
-                      label='Workflow'
+                      label={t('Workflow')}
                       field='automationId'
                       className='wrap-anywhere'
                       description={
@@ -154,12 +156,12 @@ export function AutomationTriggerFormDialog({
                         options={automations.map(triggerWorkflowOption)}
                         value={form.automationId}
                         disabled={saving}
-                        placeholder='Search workflows'
+                        placeholder={t('Search workflows')}
                         onValueChange={onUpdateWorkflow}
                       />
                     </FormField>
                     <FormField
-                      label='Target device'
+                      label={t('Target device')}
                       field='targetDeviceId'
                       className='wrap-anywhere'
                       description={
@@ -179,13 +181,13 @@ export function AutomationTriggerFormDialog({
                         options={applications.map(triggerApplicationOption)}
                         value={form.targetDeviceId}
                         disabled={saving}
-                        placeholder='Search devices'
+                        placeholder={t('Search devices')}
                         onValueChange={onUpdateTargetApplication}
                       />
                     </FormField>
                     {form.external ? (
                       <p className='text-sm text-foreground-muted'>
-                        The device must have a verified connection when the schedule runs.
+                        {t('The device must have a verified connection when the schedule runs.')}
                       </p>
                     ) : (
                       <>
@@ -208,9 +210,11 @@ export function AutomationTriggerFormDialog({
                           onNameChange={profileName => onUpdateForm(current => ({ ...current, profileName }))}
                         />
                         <FormField
-                          label='Start app if needed'
+                          label={t('Start app if needed')}
                           field='startPolicy'
-                          description='Start a stopped app before running the workflow. Otherwise, the app must already be running.'
+                          description={t(
+                            'Start a stopped app before running the workflow. Otherwise, the app must already be running.'
+                          )}
                           layout='horizontal'
                         >
                           <Switch
@@ -234,9 +238,9 @@ export function AutomationTriggerFormDialog({
                       }
                     />
                     <FormField
-                      label='Enabled'
+                      label={t('Enabled')}
                       field='enabled'
-                      description='Run automatically on this schedule.'
+                      description={t('Run automatically on this schedule.')}
                       layout='horizontal'
                     >
                       <Switch
@@ -255,7 +259,7 @@ export function AutomationTriggerFormDialog({
                   disabled={saving}
                   onClick={() => onOpenChange(false)}
                 >
-                  Cancel
+                  {t('Cancel')}
                 </Button>
                 <MutationButton
                   type='submit'

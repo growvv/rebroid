@@ -7,6 +7,7 @@ import { MutationButton } from '@/components/ui/mutation-button'
 import { Notice } from '@/components/ui/notice'
 import { Section } from '@/components/ui/section'
 import { Textarea } from '@/components/ui/textarea'
+import { useT } from '@/shared/model/i18n/locale-context'
 
 const androidControls = [
   { command: 'back', label: 'Back' },
@@ -29,6 +30,7 @@ export function ExternalViewerControls({
   onClipboardChange: (text: string) => void
   onReadClipboard: () => void
 }) {
+  const t = useT()
   const [pending, setPending] = useState('')
   const [error, setError] = useState('')
   const request = async (operation: string, path: 'actions' | 'clipboard', body: Record<string, string>) => {
@@ -59,7 +61,7 @@ export function ExternalViewerControls({
         <div
           className='flex flex-wrap gap-2'
           role='group'
-          aria-label='Android navigation'
+          aria-label={t('Android navigation')}
         >
           {androidControls.map(({ command, label }) => (
             <MutationButton
@@ -77,11 +79,11 @@ export function ExternalViewerControls({
       ) : null}
       {canClipboard ? (
         <Section
-          title='Clipboard'
+          title={t('Clipboard')}
           surface='panel'
         >
           <FormField
-            label='Clipboard text'
+            label={t('Clipboard text')}
             layout='vertical'
           >
             <Textarea
@@ -95,23 +97,23 @@ export function ExternalViewerControls({
             <MutationButton
               variant='outline'
               pending={pending === 'read'}
-              pendingLabel='Reading…'
+              pendingLabel={t('Reading…')}
               disabled={Boolean(pending)}
               onClick={() => void request('read', 'clipboard', { action: 'read' })}
             >
-              Read device clipboard
+              {t('Read device clipboard')}
             </MutationButton>
             <MutationButton
               variant='outline'
               pending={pending === 'write'}
-              pendingLabel='Sending…'
+              pendingLabel={t('Sending…')}
               disabled={Boolean(pending) || !clipboard}
               onClick={() => void request('write', 'clipboard', { action: 'write', text: clipboard })}
             >
-              Send to device
+              {t('Send to device')}
             </MutationButton>
             <CopyButton
-              aria-label='Copy clipboard text'
+              aria-label={t('Copy clipboard text')}
               value={clipboard}
               disabled={!clipboard}
             />

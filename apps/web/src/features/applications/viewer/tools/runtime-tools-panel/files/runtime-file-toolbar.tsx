@@ -1,3 +1,5 @@
+'use client'
+
 import type { Ref } from 'react'
 import {
   IconChevronDown,
@@ -9,6 +11,7 @@ import {
 } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { useT } from '@/shared/model/i18n/locale-context'
 import {
   runtimeDownloadsPath,
   runtimeFileLocations,
@@ -37,6 +40,7 @@ export const RuntimeFileToolbar = ({
   onPathChange: (path: string) => void
   onUpload: () => void
 }) => {
+  const t = useT()
   const pathParts = runtimePathParts(currentPath)
   const breadcrumbs = pathParts.flatMap((part, index) => {
     const path = runtimePathForPartIndex(pathParts, index)
@@ -49,7 +53,7 @@ export const RuntimeFileToolbar = ({
   return (
     <div className='grid min-w-0 gap-4'>
       <nav
-        aria-label='File locations'
+        aria-label={t('File locations')}
         className='flex min-w-0 flex-wrap items-center gap-1'
       >
         {quickLocations.map(({ label, path }) => {
@@ -78,7 +82,7 @@ export const RuntimeFileToolbar = ({
               variant='ghost'
               disabled={disabled}
             >
-              More folders
+              {t('More folders')}
               <IconChevronDown className='size-3.5' />
             </Button>
           </DropdownMenuTrigger>
@@ -97,7 +101,7 @@ export const RuntimeFileToolbar = ({
       </nav>
       <div className='flex min-w-0 flex-wrap items-center justify-between gap-3'>
         <nav
-          aria-label='Current folder'
+          aria-label={t('Current folder')}
           className='min-w-0'
         >
           <ol className='flex min-w-0 flex-wrap items-center gap-x-1 text-sm'>
@@ -147,7 +151,7 @@ export const RuntimeFileToolbar = ({
               onClick={onCreateFolder}
             >
               <IconFolderPlus className='size-4' />
-              New folder
+              {t('New folder')}
             </Button>
           ) : null}
           <Button
@@ -157,7 +161,7 @@ export const RuntimeFileToolbar = ({
             onClick={onUpload}
           >
             <IconUpload className='size-4' />
-            Upload files
+            {t('Upload files')}
           </Button>
         </div>
       </div>

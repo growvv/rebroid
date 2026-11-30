@@ -7,6 +7,7 @@ import { usePathname, useSearchParams } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { AppAutomationRunAction } from '@/features/applications/viewer/actions/app-automation-run-action'
 import { afterClosingBackEntry } from '@/lib/navigation/back-layers'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { AppWorkflowRunDetails } from './app-workflow-run-details'
 import { AppWorkflowRunHistory } from './app-workflow-run-history'
 import type { ApplicationWorkflowRun } from '@/shared/contracts/application-workflow-history'
@@ -20,6 +21,7 @@ export function AppWorkflowsSection({
   canViewFullTrace: boolean
   launch?: ReactNode
 }) {
+  const t = useT()
   const pathname = usePathname()
   const search = useSearchParams()
   const runId = search.get('run')
@@ -103,7 +105,7 @@ export function AppWorkflowsSection({
             onClick={returnToHistory}
           >
             <IconArrowLeft />
-            Run history
+            {t('Run history')}
           </Button>
           <AppWorkflowRunDetails
             key={runId}

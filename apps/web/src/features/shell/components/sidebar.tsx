@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { focusRingClassName } from '@/components/ui/surface'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { RebroidIcon } from '@/shared/ui/branding/rebroid-icon'
 import { NavigationControls } from './navigation-controls/navigation-controls'
 import { NavigationHint } from './navigation-hint'
@@ -26,12 +27,13 @@ export default function Sidebar({
   onToggle: () => void
   recentAppsQuery: RecentAppsQuery
 }) {
+  const t = useT()
   const toggleLabel = collapsed ? 'Expand sidebar' : 'Collapse sidebar'
   const ToggleIcon = collapsed ? IconChevronRight : IconLayoutSidebarLeftCollapse
   const home = (
     <Link
       href='/'
-      aria-label='Rebroid'
+      aria-label={t('Rebroid')}
       className={cn(
         'touch-control inline-flex h-9 min-w-0 items-center rounded-control px-1.5',
         focusRingClassName,
@@ -47,7 +49,7 @@ export default function Sidebar({
           collapsed ? 'max-w-0 opacity-0' : 'ml-2 max-w-32 opacity-100'
         )}
       >
-        Rebroid
+        {t('Rebroid')}
       </span>
     </Link>
   )
@@ -55,14 +57,14 @@ export default function Sidebar({
   return (
     <aside
       id={sidebarId}
-      aria-label='Primary navigation'
+      aria-label={t('Primary navigation')}
       className='group/sidebar fixed inset-y-[var(--shell-sidebar-inset)] left-[var(--shell-sidebar-inset)] z-40 hidden w-(--shell-sidebar-width) flex-col rounded-panel bg-surface-navigation transition-[width] duration-[var(--shell-sidebar-duration)] ease-out lg:flex motion-reduce:transition-none'
     >
       <div className='relative h-12 shrink-0'>
         <div className={cn('absolute top-1.5 flex items-center', collapsed ? 'left-3.5 touch:left-2' : 'left-[13px]')}>
           {collapsed ? (
             <NavigationHint
-              label='Rebroid'
+              label={t('Rebroid')}
               side='bottom'
             >
               {home}

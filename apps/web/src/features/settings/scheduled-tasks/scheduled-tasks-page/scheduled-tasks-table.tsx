@@ -12,6 +12,7 @@ import { useScheduledTasksControllerContext } from '@/features/settings/schedule
 import { sortTasks } from '@/features/settings/scheduled-tasks/scheduled-tasks-page/scheduled-tasks-table-utils'
 import { toast } from '@/hooks/use-toast'
 import { successfulBulkIds, summarizeBulkResults } from '@/shared/actions/bulk-action-results'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { retainVisibleSelectedIds } from '@/shared/model/visible-selection'
 import { DataGrid } from '@/shared/ui/data-grid/data-grid'
 import { DataGridEmptyState } from '@/shared/ui/data-grid/data-grid-empty-state'
@@ -21,6 +22,7 @@ import type { ScheduledTask } from '@/shared/contracts/scheduled-task'
 import type { SortingState } from '@tanstack/react-table'
 
 export const ScheduledTasksTable = ({ loading = false }: { loading?: boolean }) => {
+  const t = useT()
   const { actionByType, busyTaskId, deleteTask, openEditForm, runNow, tasks, toggleEnabled } =
     useScheduledTasksControllerContext()
   const [sorting, setSorting] = useState<SortingState>([{ id: 'name', desc: false }])
@@ -142,7 +144,7 @@ export const ScheduledTasksTable = ({ loading = false }: { loading?: boolean }) 
           filters={
             <>
               <FormField
-                label='Kind'
+                label={t('Kind')}
                 layout='vertical'
               >
                 <Select
@@ -153,14 +155,14 @@ export const ScheduledTasksTable = ({ loading = false }: { loading?: boolean }) 
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value='all'>Any kind</SelectItem>
-                    <SelectItem value='predefined'>Built-in</SelectItem>
-                    <SelectItem value='custom'>Custom</SelectItem>
+                    <SelectItem value='all'>{t('Any kind')}</SelectItem>
+                    <SelectItem value='predefined'>{t('Built-in')}</SelectItem>
+                    <SelectItem value='custom'>{t('Custom')}</SelectItem>
                   </SelectContent>
                 </Select>
               </FormField>
               <FormField
-                label='State'
+                label={t('State')}
                 layout='vertical'
               >
                 <Select
@@ -171,14 +173,14 @@ export const ScheduledTasksTable = ({ loading = false }: { loading?: boolean }) 
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value='all'>Any state</SelectItem>
-                    <SelectItem value='enabled'>Enabled</SelectItem>
-                    <SelectItem value='paused'>Paused</SelectItem>
+                    <SelectItem value='all'>{t('Any state')}</SelectItem>
+                    <SelectItem value='enabled'>{t('Enabled')}</SelectItem>
+                    <SelectItem value='paused'>{t('Paused')}</SelectItem>
                   </SelectContent>
                 </Select>
               </FormField>
               <FormField
-                label='Last result'
+                label={t('Last result')}
                 layout='vertical'
               >
                 <Select
@@ -189,10 +191,10 @@ export const ScheduledTasksTable = ({ loading = false }: { loading?: boolean }) 
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value='all'>Any result</SelectItem>
-                    <SelectItem value='never_run'>Never run</SelectItem>
-                    <SelectItem value='success'>Success</SelectItem>
-                    <SelectItem value='failed'>Failed</SelectItem>
+                    <SelectItem value='all'>{t('Any result')}</SelectItem>
+                    <SelectItem value='never_run'>{t('Never run')}</SelectItem>
+                    <SelectItem value='success'>{t('Success')}</SelectItem>
+                    <SelectItem value='failed'>{t('Failed')}</SelectItem>
                   </SelectContent>
                 </Select>
               </FormField>
@@ -249,7 +251,7 @@ export const ScheduledTasksTable = ({ loading = false }: { loading?: boolean }) 
                 }
                 onClick={() => void runSelected()}
               >
-                Run
+                {t('Run')}
               </MutationButton>
               <span
                 role='status'
@@ -266,7 +268,7 @@ export const ScheduledTasksTable = ({ loading = false }: { loading?: boolean }) 
                 disabled={bulkPending || busyTaskId !== null}
                 onClick={() => void updateSelectedEnabled(true)}
               >
-                Enable
+                {t('Enable')}
               </Button>
               <Button
                 size='sm'
@@ -274,7 +276,7 @@ export const ScheduledTasksTable = ({ loading = false }: { loading?: boolean }) 
                 disabled={bulkPending || busyTaskId !== null}
                 onClick={() => void updateSelectedEnabled(false)}
               >
-                Disable
+                {t('Disable')}
               </Button>
               <Button
                 size='sm'
@@ -283,7 +285,7 @@ export const ScheduledTasksTable = ({ loading = false }: { loading?: boolean }) 
                 onClick={() => setPendingDelete(selectedTasks)}
               >
                 <IconTrash className='size-4' />
-                Delete
+                {t('Delete')}
               </Button>
             </>
           }
@@ -309,8 +311,8 @@ export const ScheduledTasksTable = ({ loading = false }: { loading?: boolean }) 
               <DataGridEmptyState
                 artwork='workflow'
                 artworkSize='page'
-                title='No scheduled tasks yet'
-                description='Create a task to run maintenance on a schedule.'
+                title={t('No scheduled tasks yet')}
+                description={t('Create a task to run maintenance on a schedule.')}
               />
             }
             rowContextMenu={row => {
@@ -324,19 +326,22 @@ export const ScheduledTasksTable = ({ loading = false }: { loading?: boolean }) 
                         onSelect={() => void runSelected()}
                       >
                         <IconPlayerPlayFilled className='size-4' />
-                        Run selected ({selectedTasks.length})
+                        {t('Run selected (')}
+                        {selectedTasks.length})
                       </ContextMenuItem>
                       <ContextMenuItem
                         disabled={bulkPending || busyTaskId !== null}
                         onSelect={() => void updateSelectedEnabled(true)}
                       >
-                        Enable selected ({selectedTasks.length})
+                        {t('Enable selected (')}
+                        {selectedTasks.length})
                       </ContextMenuItem>
                       <ContextMenuItem
                         disabled={bulkPending || busyTaskId !== null}
                         onSelect={() => void updateSelectedEnabled(false)}
                       >
-                        Disable selected ({selectedTasks.length})
+                        {t('Disable selected (')}
+                        {selectedTasks.length})
                       </ContextMenuItem>
                       <ContextMenuItem
                         className='text-danger focus:text-danger'
@@ -344,20 +349,21 @@ export const ScheduledTasksTable = ({ loading = false }: { loading?: boolean }) 
                         onSelect={() => setPendingDelete(selectedTasks)}
                       >
                         <IconTrash className='size-4' />
-                        Delete selected ({selectedTasks.length})
+                        {t('Delete selected (')}
+                        {selectedTasks.length})
                       </ContextMenuItem>
                     </>
                   ) : null}
                   <ContextMenuItem onSelect={() => openEditForm(row.original)}>
                     <IconEdit className='size-4' />
-                    Edit
+                    {t('Edit')}
                   </ContextMenuItem>
                   <ContextMenuItem
                     disabled={bulkPending || busyTaskId !== null}
                     onSelect={() => void runNow(row.original)}
                   >
                     <IconPlayerPlayFilled className='size-4' />
-                    Run now
+                    {t('Run now')}
                   </ContextMenuItem>
                   {row.original.kind === 'custom' ? (
                     <ContextMenuItem
@@ -366,7 +372,7 @@ export const ScheduledTasksTable = ({ loading = false }: { loading?: boolean }) 
                       onSelect={() => setPendingDelete([row.original])}
                     >
                       <IconTrash className='size-4' />
-                      Delete
+                      {t('Delete')}
                     </ContextMenuItem>
                   ) : null}
                 </>
@@ -382,9 +388,9 @@ export const ScheduledTasksTable = ({ loading = false }: { loading?: boolean }) 
             ? `Delete “${pendingDelete[0]?.name}”?`
             : `Delete ${pendingDelete.length} scheduled tasks?`
         }
-        description='Rebroid deletes the schedule and task settings and keeps past runs.'
+        description={t('Rebroid deletes the schedule and task settings and keeps past runs.')}
         confirmLabel={pendingDelete.length === 1 ? 'Delete task' : 'Delete tasks'}
-        pendingLabel='Deleting…'
+        pendingLabel={t('Deleting…')}
         pending={bulkPending || busyTaskId !== null}
         onOpenChange={open => {
           if (!open) setPendingDelete([])

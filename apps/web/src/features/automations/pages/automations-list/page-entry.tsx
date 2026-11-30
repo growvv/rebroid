@@ -1,4 +1,5 @@
 import { Suspense } from 'react'
+import { getServerT } from '@/shared/model/i18n/server'
 import { AutomationsListPage } from '../../automations-page/list/automations-list-page'
 import { AutomationPageUnavailable } from '../../automations-page/shared/automation-page-unavailable'
 import { loadAutomationsListPageData } from './page-data.server'
@@ -6,11 +7,12 @@ import { AutomationsListPageLoading } from './page-loading'
 import type { WorkflowGridSearchParams } from '../workflow-grid-query'
 
 const AutomationsListPageContent = async ({ searchParams }: { searchParams?: Promise<WorkflowGridSearchParams> }) => {
+  const t = await getServerT()
   const result = await loadAutomationsListPageData((await searchParams) ?? {})
   if (!result.ok)
     return (
       <AutomationPageUnavailable
-        title='Workflows'
+        title={t('Workflows')}
         requestId={result.requestId}
       />
     )

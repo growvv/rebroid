@@ -9,6 +9,7 @@ import {
   useScheduledTasksControllerContext
 } from '@/features/settings/scheduled-tasks/scheduled-tasks-page/scheduled-tasks-context'
 import { ScheduledTasksTable } from '@/features/settings/scheduled-tasks/scheduled-tasks-page/scheduled-tasks-table'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { CompactPageHeader } from '@/shared/ui/page/page-header'
 import { PageContent, StandardPage } from '@/shared/ui/page/page-layout'
 import { QuickGlanceCard } from '@/shared/ui/settings/quick-glance-card'
@@ -23,6 +24,7 @@ export function ScheduledTasksPage({ loading = false, ...props }: ScheduledTasks
 }
 
 const ScheduledTasksPageContent = ({ loading }: { loading: boolean }) => {
+  const t = useT()
   const controller = useScheduledTasksControllerContext()
 
   return (
@@ -32,15 +34,15 @@ const ScheduledTasksPageContent = ({ loading }: { loading: boolean }) => {
     >
       <CompactPageHeader
         section={{ label: 'System' }}
-        title='Maintenance tasks'
-        description='Monitor scheduled jobs, run maintenance tasks, and review failures.'
+        title={t('Maintenance tasks')}
+        description={t('Monitor scheduled jobs, run maintenance tasks, and review failures.')}
         actions={
           <Button
             disabled={loading}
             onClick={controller.openCreateForm}
           >
             <IconPlus className='size-4' />
-            New task
+            {t('New task')}
           </Button>
         }
       />
@@ -69,6 +71,7 @@ const SchedulerSummary = ({
   totalCount: number
   loading: boolean
 }) => {
+  const t = useT()
   const items = [
     { label: 'Total tasks', value: totalCount, hint: 'Built-in and custom schedules' },
     { label: 'Enabled', value: enabledCount, hint: 'Scheduled to run automatically' },
@@ -80,7 +83,7 @@ const SchedulerSummary = ({
     <div
       className='grid grid-cols-2 gap-3 xl:grid-cols-4'
       data-testid={loading ? 'scheduler-summary-skeleton' : undefined}
-      aria-label='Maintenance tasks summary'
+      aria-label={t('Maintenance tasks summary')}
       aria-busy={loading}
     >
       {items.map(item => (

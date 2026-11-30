@@ -1,3 +1,5 @@
+'use client'
+
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -11,9 +13,11 @@ import {
 import { FormField } from '@/components/ui/form-field'
 import { MutationButton } from '@/components/ui/mutation-button'
 import { NumericUnitInput } from '@/components/ui/numeric-unit-input'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { useActivityController, useActivityData } from '../activity-context'
 
 export const ActivityRetentionDialog = () => {
+  const t = useT()
   const controller = useActivityController()
   const { auditRetentionDays } = useActivityData()
   return (
@@ -28,8 +32,8 @@ export const ActivityRetentionDialog = () => {
         showCloseButton={!controller.isSavingRetention}
       >
         <DialogHeader>
-          <DialogTitle>Activity retention</DialogTitle>
-          <DialogDescription>Choose how long audit events are kept before automatic deletion.</DialogDescription>
+          <DialogTitle>{t('Activity retention')}</DialogTitle>
+          <DialogDescription>{t('Choose how long audit events are kept before automatic deletion.')}</DialogDescription>
         </DialogHeader>
         <form
           className='grid gap-6'
@@ -40,8 +44,8 @@ export const ActivityRetentionDialog = () => {
         >
           <FormField
             modified={Number(controller.retentionDays) !== auditRetentionDays}
-            label='Retention days'
-            description='Keep events for 1–3,650 days. The default is 30 days.'
+            label={t('Retention days')}
+            description={t('Keep events for 1–3,650 days. The default is 30 days.')}
             layout='vertical'
           >
             <NumericUnitInput
@@ -63,16 +67,16 @@ export const ActivityRetentionDialog = () => {
                 variant='secondary'
                 disabled={controller.isSavingRetention}
               >
-                Cancel
+                {t('Cancel')}
               </Button>
             </DialogClose>
             <MutationButton
               type='submit'
               pending={controller.isSavingRetention}
               animate
-              pendingLabel='Saving…'
+              pendingLabel={t('Saving…')}
             >
-              Save retention
+              {t('Save retention')}
             </MutationButton>
           </DialogFooter>
         </form>

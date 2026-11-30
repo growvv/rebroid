@@ -1,3 +1,5 @@
+'use client'
+
 import { type ChangeEvent } from 'react'
 import { IconApps } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
@@ -5,6 +7,7 @@ import { EditorFormContext } from '@/components/ui/editor-form-context'
 import { FileUploadField } from '@/components/ui/file-upload-field'
 import { FormField } from '@/components/ui/form-field'
 import { Switch } from '@/components/ui/switch'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { AppIcon } from '@/shared/ui/app-icon/app-icon'
 
 type AppIconFieldProps = {
@@ -40,6 +43,7 @@ export const AppIconField = ({
   onIconChange,
   onClearIcon
 }: AppIconFieldProps) => {
+  const t = useT()
   let status = 'Default icon'
   if (iconPreview && autoExtractIcon === undefined) status = 'Current icon'
   if (iconPreview && autoExtractIcon !== undefined) status = autoExtractIcon ? 'Icon from APK' : 'Custom icon'
@@ -47,7 +51,7 @@ export const AppIconField = ({
   return (
     <div className='grid min-w-0 gap-2'>
       <FormField
-        label='Icon'
+        label={t('Icon')}
         description={description}
         modified={modified}
         resetAction={onResetIcon ? { label: 'Undo icon change', onReset: onResetIcon } : undefined}
@@ -55,10 +59,10 @@ export const AppIconField = ({
         layout='vertical'
       >
         <FileUploadField
-          aria-label='App icon'
+          aria-label={t('App icon')}
           accept='image/*'
           pending={pending}
-          pendingLabel='Preparing icon…'
+          pendingLabel={t('Preparing icon…')}
           disabled={disabled}
           onChange={onIconChange}
           buttonLabel={iconPreview ? 'Replace icon' : 'Upload icon'}
@@ -82,7 +86,7 @@ export const AppIconField = ({
       {onAutoExtractIconChange ? (
         <EditorFormContext.Provider value={false}>
           <FormField
-            label='Use icon from APK'
+            label={t('Use icon from APK')}
             layout='horizontal'
             className='relative min-h-11 px-2'
           >
@@ -104,7 +108,7 @@ export const AppIconField = ({
           disabled={disabled || pending}
           onClick={onClearIcon}
         >
-          Remove icon
+          {t('Remove icon')}
         </Button>
       ) : null}
     </div>

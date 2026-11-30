@@ -4,6 +4,7 @@ import { useId, type ReactNode } from 'react'
 import { IconCheck, IconListCheck, IconPlayerStopFilled, IconTrash } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
 import { RadioGroup, RadioOption } from '@/components/ui/radio-group'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DataGridWorkspace } from '@/shared/ui/data-grid/data-grid-workspace'
 import { AppsGallerySortMenu } from './apps-gallery-sort-menu'
 import { useAppsListContext } from './apps-list-context'
@@ -110,6 +111,7 @@ export const AppsGalleryToolbar = ({
   children: ReactNode
   loading?: boolean
 }) => {
+  const t = useT()
   const context = useAppsListContext()
   const {
     allSelected,
@@ -145,12 +147,12 @@ export const AppsGalleryToolbar = ({
           variant='ghost'
           size='sm'
           className='max-sm:size-8 max-sm:px-0'
-          title='Stop'
+          title={t('Stop')}
           onClick={() => openBulkAction('stop')}
           disabled={!stoppableSelectedCount || isBulkWorking}
         >
           <IconPlayerStopFilled className='size-4' />
-          <span className='max-sm:sr-only'>Stop</span>
+          <span className='max-sm:sr-only'>{t('Stop')}</span>
         </Button>
       ) : null}
       {canDelete ? (
@@ -158,12 +160,12 @@ export const AppsGalleryToolbar = ({
           variant='danger-ghost'
           size='sm'
           className='max-sm:size-8 max-sm:px-0'
-          title='Delete'
+          title={t('Delete')}
           onClick={() => openBulkAction('delete')}
           disabled={!deletableSelectedCount || isBulkWorking}
         >
           <IconTrash className='size-4' />
-          <span className='max-sm:sr-only'>Delete</span>
+          <span className='max-sm:sr-only'>{t('Delete')}</span>
         </Button>
       ) : null}
     </>

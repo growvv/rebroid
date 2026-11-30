@@ -6,6 +6,7 @@ import { ConfirmMutationDialog } from '@/components/ui/confirm-mutation-dialog'
 import { Notice, type NoticeTone } from '@/components/ui/notice'
 import { Section } from '@/components/ui/section'
 import { getDisplayErrorMessage } from '@/lib/error-utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { ResourceLink } from '@/shared/ui/resource-link'
 import { runtimeMaintenanceOperations, type RuntimeMaintenanceOperation } from './runtime-maintenance-operations'
 
@@ -20,6 +21,7 @@ export const PlatformRuntimeMaintenanceSection = ({
   loading?: boolean
   disabled?: boolean
 }) => {
+  const t = useT()
   const [selected, setSelected] = useState<RuntimeMaintenanceOperation | null>(null)
   const [pending, setPending] = useState(false)
   const [feedback, setFeedback] = useState<{ title: string; description: string; tone: NoticeTone } | null>(null)
@@ -47,15 +49,15 @@ export const PlatformRuntimeMaintenanceSection = ({
     <>
       <Section
         surface='plain'
-        title='Maintenance'
-        description='Run cleanup independently of settings changes.'
+        title={t('Maintenance')}
+        description={t('Run cleanup independently of settings changes.')}
         actions={
           <ResourceLink
             href='/platform/scheduler'
-            aria-label='Manage cleanup schedules'
+            aria-label={t('Manage cleanup schedules')}
             className='text-sm whitespace-nowrap'
           >
-            Schedules
+            {t('Schedules')}
           </ResourceLink>
         }
         contentClassName='gap-4'
@@ -91,9 +93,9 @@ export const PlatformRuntimeMaintenanceSection = ({
         </ul>
         <div className='flex min-w-0 flex-wrap items-center justify-between gap-4 pt-4'>
           <div className='grid gap-1'>
-            <h3 className='text-sm font-medium'>Restore default settings</h3>
+            <h3 className='text-sm font-medium'>{t('Restore default settings')}</h3>
             <p className='text-sm text-foreground-muted'>
-              Reset runtime defaults and optional service connections. Changes are saved immediately.
+              {t('Reset runtime defaults and optional service connections. Changes are saved immediately.')}
             </p>
           </div>
           <Button
@@ -102,7 +104,7 @@ export const PlatformRuntimeMaintenanceSection = ({
             disabled={loading || disabled || pending}
             onClick={onRestore}
           >
-            Restore defaults…
+            {t('Restore defaults…')}
           </Button>
         </div>
       </Section>
@@ -110,10 +112,10 @@ export const PlatformRuntimeMaintenanceSection = ({
         open={selected !== null}
         title={selected ? `${selected.actionLabel}?` : 'Clean up resources?'}
         description={selected?.confirmation}
-        confirmLabel='Clean up'
+        confirmLabel={t('Clean up')}
         confirmDisabled={disabled || loading}
         pending={pending}
-        pendingLabel='Cleaning up…'
+        pendingLabel={t('Cleaning up…')}
         onConfirm={() => void runSelected()}
         onOpenChange={open => {
           if (!open) setSelected(null)

@@ -1,3 +1,5 @@
+'use client'
+
 import type { ChangeEvent, RefObject } from 'react'
 import { IconFiles, IconFolderOpen, IconTrash, IconUpload } from '@tabler/icons-react'
 import { Badge } from '@/components/ui/badge'
@@ -9,6 +11,7 @@ import { MultiSelectCombobox } from '@/components/ui/multi-select-combobox'
 import { MutationButton } from '@/components/ui/mutation-button'
 import { Section } from '@/components/ui/section'
 import { Skeleton } from '@/components/ui/skeleton'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { PlatformResourceSection } from '@/shared/ui/platform/platform-resource-section'
 import { detectedContextStatusVariant, directoryInputProps } from '../model/context-selection'
 import type { LocalBuildContextFile, ResolvedContextReference } from '../model/dockerfile-context-types'
@@ -73,13 +76,14 @@ export const ContextSection = ({
   loading = false,
   removingContextFileId = null
 }: ContextSectionProps) => {
+  const t = useT()
   const busy = disabled || loading || isUploading || isUploadingDetectedContext
   const selectedFiles = availableContextFiles.filter(file => selectedContextFileIds.has(file.id))
   return (
     <PlatformResourceSection
       surface='plain'
-      title='Build context'
-      description='Files available to Dockerfile COPY and ADD instructions.'
+      title={t('Build context')}
+      description={t('Files available to Dockerfile COPY and ADD instructions.')}
       contentClassName='gap-6'
     >
       <input
@@ -104,12 +108,12 @@ export const ContextSection = ({
           type='button'
           variant='secondary'
           pending={isConnectingContext}
-          pendingLabel='Opening folder…'
+          pendingLabel={t('Opening folder…')}
           disabled={busy}
           onClick={onConnectFolder}
         >
           <IconFolderOpen className='size-4' />
-          Choose folder
+          {t('Choose folder')}
         </MutationButton>
         <Button
           type='button'
@@ -118,7 +122,7 @@ export const ContextSection = ({
           onClick={() => fileInputRef.current?.click()}
         >
           <IconFiles className='size-4' />
-          Choose files
+          {t('Choose files')}
         </Button>
       </div>
       <p className='min-w-0 break-words text-xs leading-5 text-foreground-muted'>
@@ -127,7 +131,7 @@ export const ContextSection = ({
       </p>
       {resolvedContextReferences.length > 0 ? (
         <ul
-          aria-label='Dockerfile context sources'
+          aria-label={t('Dockerfile context sources')}
           className='grid max-h-72 gap-4 overflow-y-auto transform-gpu'
         >
           {resolvedContextReferences.map(reference => {
@@ -165,7 +169,7 @@ export const ContextSection = ({
           })}
         </ul>
       ) : (
-        <p className='text-sm text-foreground-muted'>No local COPY or ADD sources detected.</p>
+        <p className='text-sm text-foreground-muted'>{t('No local COPY or ADD sources detected.')}</p>
       )}
       {detectedUploadableCount > 0 ? (
         <MutationButton
@@ -173,7 +177,7 @@ export const ContextSection = ({
           variant='secondary'
           disabled={disabled || loading || isUploading}
           pending={isUploadingDetectedContext}
-          pendingLabel='Uploading matching files…'
+          pendingLabel={t('Uploading matching files…')}
           onClick={onUploadDetectedContext}
         >
           <IconUpload className='size-4' />
@@ -184,8 +188,8 @@ export const ContextSection = ({
         <>
           <FormField
             controlId='builder-uploaded-context'
-            label='Uploaded files'
-            description='Select files already uploaded to the build context.'
+            label={t('Uploaded files')}
+            description={t('Select files already uploaded to the build context.')}
             layout='vertical'
           >
             <MultiSelectCombobox
@@ -196,7 +200,7 @@ export const ContextSection = ({
                 description: file.originalName
               }))}
               value={[...selectedContextFileIds]}
-              placeholder='Search uploaded files'
+              placeholder={t('Search uploaded files')}
               onValueChange={ids => {
                 const next = new Set(ids)
                 availableContextFiles.forEach(file => {
@@ -234,15 +238,15 @@ export const ContextSection = ({
       ) : null}
       <Section
         surface='plain'
-        title='Upload a single file'
-        description='Use a specific path instead of matching a local folder.'
+        title={t('Upload a single file')}
+        description={t('Use a specific path instead of matching a local folder.')}
         collapsible
       >
         <div className='grid gap-4'>
           <FormField
             controlId='builder-upload-path'
-            label='Path in build context'
-            description='Relative path used by COPY or ADD, for example apks/GmsCore.apk.'
+            label={t('Path in build context')}
+            description={t('Relative path used by COPY or ADD, for example apks/GmsCore.apk.')}
             layout='vertical'
           >
             <Input
@@ -253,11 +257,11 @@ export const ContextSection = ({
           </FormField>
           <FormField
             controlId='builder-upload-file'
-            label='File'
+            label={t('File')}
             layout='vertical'
           >
             <FileUploadField
-              aria-label='Build context file'
+              aria-label={t('Build context file')}
               disabled={busy}
               pending={isUploading}
               filenameLabel={uploadFile?.name ?? 'No file selected'}
@@ -276,7 +280,7 @@ export const ContextSection = ({
             onClick={onUpload}
           >
             <IconUpload className='size-4' />
-            Upload file
+            {t('Upload file')}
           </MutationButton>
         </div>
       </Section>

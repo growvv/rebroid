@@ -8,6 +8,7 @@ import { Surface } from '@/components/ui/surface'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { ViewerActionBar } from '@/features/applications/viewer/components/viewer-action-bar'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { fitMiniPlayer, miniPlayerToolbarSpace, miniPlayerToolbarWidth } from './mini-player-geometry'
 import { useMiniPlayerPosition } from './use-mini-player-position'
 import { useMiniPlayerResize } from './use-mini-player-resize'
@@ -50,6 +51,7 @@ export const DesktopMiniPlayer = ({
   onClose,
   children
 }: DesktopMiniPlayerProps) => {
+  const t = useT()
   const playerRef = useRef<HTMLDivElement>(null)
   const ratio = Number.isFinite(aspectRatio) && aspectRatio > 0 ? aspectRatio : 9 / 16
   const viewport = useMiniPlayerViewport(!inlineStyle)
@@ -135,7 +137,7 @@ export const DesktopMiniPlayer = ({
       </div>
       <ViewerActionBar
         role='group'
-        aria-label='Mini-player controls'
+        aria-label={t('Mini-player controls')}
         hidden={Boolean(inlineStyle)}
         className={cn(
           'gap-0.5 px-0.5 transition-opacity duration-150 motion-reduce:transition-none',
@@ -154,7 +156,7 @@ export const DesktopMiniPlayer = ({
               type='button'
               variant='ghost'
               size='icon-sm'
-              aria-label='Move mini-player'
+              aria-label={t('Move mini-player')}
               aria-describedby={instructionsId}
               aria-keyshortcuts='ArrowLeft ArrowRight ArrowUp ArrowDown'
               className={cn(headerButtonClassName, 'touch-none cursor-grab', dragging && 'cursor-grabbing')}
@@ -162,13 +164,13 @@ export const DesktopMiniPlayer = ({
               <IconGripVertical aria-hidden='true' />
             </Button>
           </TooltipTrigger>
-          <TooltipContent>Move mini-player</TooltipContent>
+          <TooltipContent>{t('Move mini-player')}</TooltipContent>
         </Tooltip>
         <span
           id={instructionsId}
           className='sr-only'
         >
-          Use the arrow keys to move the mini-player.
+          {t('Use the arrow keys to move the mini-player.')}
         </span>
         <div
           {...dragSurface}
@@ -190,8 +192,8 @@ export const DesktopMiniPlayer = ({
             type='button'
             variant='ghost'
             size='icon-sm'
-            aria-label='Collapse mini-player'
-            title='Collapse mini-player'
+            aria-label={t('Collapse mini-player')}
+            title={t('Collapse mini-player')}
             onClick={() => onExpandedChange(false)}
             className={headerButtonClassName}
           >
@@ -238,13 +240,13 @@ export const DesktopMiniPlayer = ({
               variant='ghost'
               size='icon-sm'
               className={headerButtonClassName}
-              aria-label='Close mini-player'
+              aria-label={t('Close mini-player')}
               onClick={onClose}
             >
               <IconX aria-hidden='true' />
             </Button>
           </TooltipTrigger>
-          <TooltipContent>Close mini-player</TooltipContent>
+          <TooltipContent>{t('Close mini-player')}</TooltipContent>
         </Tooltip>
       </ViewerActionBar>
       {!inlineStyle && expanded && (
@@ -253,12 +255,12 @@ export const DesktopMiniPlayer = ({
             id={resizeInstructionsId}
             className='sr-only'
           >
-            Drag to resize. Use arrow keys to grow or shrink the player.
+            {t('Drag to resize. Use arrow keys to grow or shrink the player.')}
           </span>
           <button
             {...resize.handle}
             type='button'
-            aria-label='Resize mini-player'
+            aria-label={t('Resize mini-player')}
             aria-describedby={resizeInstructionsId}
             onPointerDown={event => resize.start(event, resizeRight, resizeBottom)}
             style={{ clipPath: 'polygon(0 0, 100% 0, 100% 20%, 20% 20%, 20% 100%, 0 100%)' }}

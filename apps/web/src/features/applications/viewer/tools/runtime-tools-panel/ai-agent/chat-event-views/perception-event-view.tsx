@@ -1,6 +1,9 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { IconEye } from '@tabler/icons-react'
 import { Disclosure, DisclosureSummary, DisclosureChevron } from '@/components/ui/disclosure'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { AiAssistantText, AiToolDetails } from '@/shared/ui/ai/ai-message'
 import { ObservationEventDetails } from './observation-event-details'
 import { observationValues } from './observation-values'
@@ -81,6 +84,7 @@ export const PerceptionDisclosure = ({
   data: Record<string, unknown>
   includeObservationValues?: boolean
 }) => {
+  const t = useT()
   const summary = perceptionSummary(data)
   return (
     <Disclosure
@@ -92,7 +96,7 @@ export const PerceptionDisclosure = ({
           <IconEye className='size-4' />
         </span>
         <span className='grid min-w-0 flex-1 text-left'>
-          <span className='font-medium text-foreground'>Inspected screen</span>
+          <span className='font-medium text-foreground'>{t('Inspected screen')}</span>
           {summary ? <span className='truncate text-xs'>{summary}</span> : null}
         </span>
         <DisclosureChevron
@@ -118,6 +122,7 @@ export const PerceptionDisclosure = ({
 }
 
 export const PerceptionEventView = ({ item, id }: { item: PerceptionTimelineItem; id?: string }) => {
+  const t = useT()
   const data = {
     ...item.observed.data,
     ...item.summary?.data
@@ -134,7 +139,7 @@ export const PerceptionEventView = ({ item, id }: { item: PerceptionTimelineItem
             <IconEye className='size-4' />
           </span>
           <span className='grid min-w-0 flex-1 text-left'>
-            <span className='font-medium text-foreground'>Inspected screen</span>
+            <span className='font-medium text-foreground'>{t('Inspected screen')}</span>
             {summary ? <span className='truncate text-xs'>{summary}</span> : null}
           </span>
           <DisclosureChevron

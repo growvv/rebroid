@@ -1,7 +1,10 @@
+'use client'
+
 import { getRedroidDisplayProfile, redroidDisplayProfiles } from '@rebroid/android-application-core/redroid-runtime'
 import { FormField } from '@/components/ui/form-field'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { customDisplayFields } from './create-app-form-model'
 import type { CreateAppFormValues } from './create-app-form.types'
 
@@ -12,13 +15,14 @@ type CreateAppDisplaySectionProps = {
 }
 
 export const CreateAppDisplaySection = ({ values, onChange, fieldErrors }: CreateAppDisplaySectionProps) => {
+  const t = useT()
   const isCustom = values.redroidDisplayProfileId === 'custom'
   const selectedProfile = getRedroidDisplayProfile(values.redroidDisplayProfileId)
 
   return (
     <div className='grid min-w-0 gap-4'>
       <FormField
-        label='Display size'
+        label={t('Display size')}
         layout='vertical'
       >
         <Select
@@ -48,7 +52,7 @@ export const CreateAppDisplaySection = ({ values, onChange, fieldErrors }: Creat
                 {profile.label} · {profile.description}
               </SelectItem>
             ))}
-            <SelectItem value='custom'>Custom dimensions</SelectItem>
+            <SelectItem value='custom'>{t('Custom dimensions')}</SelectItem>
           </SelectContent>
         </Select>
       </FormField>

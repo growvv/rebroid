@@ -7,12 +7,14 @@ import { Surface } from '@/components/ui/surface'
 import { FullscreenButton } from '@/features/applications/viewer/display/viewer-control-bar/controls/control-buttons'
 import { IconButtonTooltip } from '@/features/applications/viewer/display/viewer-control-bar/controls/icon-button-tooltip'
 import { useViewerControlContext } from '@/features/applications/viewer/display/viewer-control-bar/viewer-control-context'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { FloatingPrimaryControls } from './floating-primary-controls'
 import { useFloatingToolbarDrag } from './use-floating-toolbar-drag'
 
 const toolbarButtonClassName = 'size-(--viewer-chrome-height)'
 
 export const FloatingViewerControls = () => {
+  const t = useT()
   const { fullscreen, onToggleFullscreen } = useViewerControlContext()
   const [expanded, setExpanded] = useState(true)
   const { boundsRef, toolbarRef, position, dragHandle } = useFloatingToolbarDrag()
@@ -28,18 +30,18 @@ export const FloatingViewerControls = () => {
         ref={toolbarRef}
         level='floating'
         role='group'
-        aria-label='Fullscreen viewer controls'
+        aria-label={t('Fullscreen viewer controls')}
         className='pointer-events-auto absolute flex max-h-full flex-col rounded-panel bg-surface-floating-control shadow-floating-control'
         style={{ left: position.x, top: position.y }}
       >
         <div className='flex shrink-0 items-center gap-1 p-1'>
-          <IconButtonTooltip label='Move viewer toolbar'>
+          <IconButtonTooltip label={t('Move viewer toolbar')}>
             <Button
               {...dragHandle}
               type='button'
               size='icon-md'
               variant='ghost'
-              aria-label='Move viewer toolbar'
+              aria-label={t('Move viewer toolbar')}
               aria-keyshortcuts='ArrowLeft ArrowRight ArrowUp ArrowDown'
               className={`${toolbarButtonClassName} touch-none cursor-grab select-none active:cursor-grabbing`}
               onContextMenu={event => event.preventDefault()}

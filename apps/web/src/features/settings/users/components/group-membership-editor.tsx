@@ -14,6 +14,7 @@ import {
 import { fieldValuesEqual } from '@/components/ui/field-changes'
 import { FormField } from '@/components/ui/form-field'
 import { useReorderFeedback } from '@/hooks/use-reorder-feedback'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DataGridEmptyState } from '@/shared/ui/data-grid/data-grid-empty-state'
 import { DataGridPagination } from '@/shared/ui/data-grid/data-grid-pagination'
 import { DataGridWorkspace } from '@/shared/ui/data-grid/data-grid-workspace'
@@ -34,6 +35,7 @@ export const GroupMembershipEditor = ({
   disabled?: boolean
   loading?: boolean
 }) => {
+  const t = useT()
   const reorderRef = useRef<HTMLDivElement>(null)
   const { reportMove, announcement } = useReorderFeedback(reorderRef)
   const titleRef = useRef<HTMLHeadingElement>(null)
@@ -100,7 +102,7 @@ export const GroupMembershipEditor = ({
             }}
           >
             <IconPlus className='size-4' />
-            Edit membership
+            {t('Edit membership')}
           </Button>
         }
       >
@@ -118,8 +120,8 @@ export const GroupMembershipEditor = ({
           emptyState={
             <DataGridEmptyState
               artwork='accounts'
-              title='No groups assigned'
-              description='Use Edit membership to assign groups and grant access.'
+              title={t('No groups assigned')}
+              description={t('Use Edit membership to assign groups and grant access.')}
             />
           }
         />
@@ -152,17 +154,19 @@ export const GroupMembershipEditor = ({
               ref={titleRef}
               tabIndex={-1}
             >
-              Edit group membership
+              {t('Edit group membership')}
             </DialogTitle>
             <DialogDescription>
-              Search and select multiple groups. Adjust their priority in the membership table after applying.
+              {t('Search and select multiple groups. Adjust their priority in the membership table after applying.')}
             </DialogDescription>
           </DialogHeader>
           <FormField
             layout='vertical'
-            label='Groups'
+            label={t('Groups')}
             modified={!fieldValuesEqual(selection, selectedGroupIds)}
-            description='Removing every group restores the default group. This updates the draft; save the user to persist it.'
+            description={t(
+              'Removing every group restores the default group. This updates the draft; save the user to persist it.'
+            )}
           >
             <GroupMembershipPicker
               groups={groups}
@@ -177,7 +181,7 @@ export const GroupMembershipEditor = ({
               variant='ghost'
               onClick={() => setOpen(false)}
             >
-              Cancel
+              {t('Cancel')}
             </Button>
             <Button
               type='button'
@@ -187,7 +191,7 @@ export const GroupMembershipEditor = ({
                 setOpen(false)
               }}
             >
-              Apply membership
+              {t('Apply membership')}
             </Button>
           </DialogFooter>
         </DialogContent>

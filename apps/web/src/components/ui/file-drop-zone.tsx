@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { IconUpload } from '@tabler/icons-react'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { fieldFeedbackClassName } from './feedback-motion'
 
 export const FileDropZone = ({
@@ -18,6 +19,7 @@ export const FileDropZone = ({
   description?: ReactNode
   className?: string
 }) => {
+  const t = useT()
   const depth = useRef(0)
   const [dragging, setDragging] = useState(false)
   const reset = () => {
@@ -69,7 +71,7 @@ export const FileDropZone = ({
       <div
         data-slot='file-drop-feedback'
         role='status'
-        aria-label='File drop feedback'
+        aria-label={t('File drop feedback')}
         data-visible={active}
         aria-hidden={!active}
         className={cn(
@@ -82,7 +84,7 @@ export const FileDropZone = ({
             aria-hidden
             className='mx-auto size-6 text-primary'
           />
-          <div className='font-medium'>Drop files to upload</div>
+          <div className='font-medium'>{t('Drop files to upload')}</div>
           {description ? <div className='break-all text-sm text-foreground-muted'>{description}</div> : null}
         </div>
       </div>

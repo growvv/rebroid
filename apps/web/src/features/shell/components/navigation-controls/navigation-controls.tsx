@@ -1,4 +1,7 @@
+'use client'
+
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { NavigationAccount } from './account'
 import { navigationPopupPositions } from './popup-position'
 import type { ShellUser } from '../shell-user'
@@ -10,11 +13,12 @@ export const NavigationControls = ({
   user: ShellUser
   placement: keyof typeof navigationPopupPositions
 }) => {
+  const t = useT()
   const compact = placement === 'rail'
   return (
     <div
       role='group'
-      aria-label='Navigation controls'
+      aria-label={t('Navigation controls')}
       className={cn('flex shrink-0 items-center', compact ? 'w-16 justify-center py-3' : 'px-3 py-3')}
     >
       <NavigationAccount

@@ -4,6 +4,7 @@ import { useCallback, useMemo } from 'react'
 import { Button } from '@/components/ui/button'
 import { FormField } from '@/components/ui/form-field'
 import { MultiSelectCombobox } from '@/components/ui/multi-select-combobox'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { automationActionPresentation } from '@/shared/model/workflow-action-presentation'
 import { AiModelCatalogFields } from '@/shared/ui/ai/ai-model-catalog-fields'
 import { AiModelPickerHealthFooter } from '@/shared/ui/ai/ai-model-picker-parts'
@@ -34,6 +35,7 @@ export const aiRunAction: AutomationActionDefinition = {
 }
 
 const AiRunEditor = ({ commands, input, patchInput }: Parameters<AutomationActionDefinition['renderEditor']>[0]) => {
+  const t = useT()
   const providerId = stringValue(input, 'providerId')
   const modelId = stringValue(input, 'modelId')
   const visionProviderId = stringValue(input, 'visionProviderId')
@@ -79,8 +81,8 @@ const AiRunEditor = ({ commands, input, patchInput }: Parameters<AutomationActio
       <TextField
         multiline
         field='prompt'
-        label='Task for the device agent'
-        placeholder='Open Android Settings and verify that the main screen appears…'
+        label={t('Task for the device agent')}
+        placeholder={t('Open Android Settings and verify that the main screen appears…')}
         value={stringValue(input, 'prompt')}
         onChange={prompt => patchInput({ prompt })}
       />
@@ -89,15 +91,18 @@ const AiRunEditor = ({ commands, input, patchInput }: Parameters<AutomationActio
           className='text-sm text-foreground-muted'
           role='status'
         >
-          Unavailable in the model catalog {unavailableModels.map(({ id, label }) => `${label} “${id}”`).join(', ')}.
+          {t('Unavailable in the model catalog')}{' '}
+          {unavailableModels.map(({ id, label }) => `${label} “${id}”`).join(', ')}.
         </p>
       )}
       <p className='text-sm text-foreground-muted'>
-        Device control model: {modelSelection.selectedModel?.id ?? (modelId || 'Workflow default')}
+        {t('Device control model:')} {modelSelection.selectedModel?.id ?? (modelId || 'Workflow default')}
       </p>
       <FormField
-        label='Allowed capabilities'
-        description='Defaults follow your permissions. The agent receives up to five relevant routed capabilities per run.'
+        label={t('Allowed capabilities')}
+        description={t(
+          'Defaults follow your permissions. The agent receives up to five relevant routed capabilities per run.'
+        )}
         layout='vertical'
         resetAction={
           capabilities === undefined
@@ -113,10 +118,10 @@ const AiRunEditor = ({ commands, input, patchInput }: Parameters<AutomationActio
             type='button'
             variant='secondary'
             size='sm'
-            aria-label='Customize capabilities'
+            aria-label={t('Customize capabilities')}
             onClick={() => patchInput({ capabilities: selectedCapabilities })}
           >
-            Customize capabilities
+            {t('Customize capabilities')}
           </Button>
         ) : (
           <MultiSelectCombobox
@@ -138,13 +143,13 @@ const AiRunEditor = ({ commands, input, patchInput }: Parameters<AutomationActio
                     keywords: [uses]
                   }))
               )}
-            placeholder='Search capabilities'
+            placeholder={t('Search capabilities')}
             onValueChange={next => patchInput({ capabilities: next })}
           />
         )}
       </FormField>
       <AdvancedActionFields
-        label='Models and execution limits'
+        label={t('Models and execution limits')}
         summary={providerId || modelId || visionProviderId || visionModelId ? 'Model overrides' : undefined}
         open={unavailableModels.length > 0 && !modelSelection.isLoadingCatalog}
       >
@@ -174,7 +179,7 @@ const AiRunEditor = ({ commands, input, patchInput }: Parameters<AutomationActio
         />
         <div className='grid grid-cols-[repeat(auto-fit,minmax(min(14rem,100%),1fr))] gap-x-form-column gap-y-4'>
           <SelectField
-            label='Agent mode'
+            label={t('Agent mode')}
             value={stringValue(input, 'agentMode') || 'adaptive'}
             options={[
               { value: 'adaptive', label: 'Adaptive' },
@@ -185,7 +190,7 @@ const AiRunEditor = ({ commands, input, patchInput }: Parameters<AutomationActio
           />
           {(input.rawShellPolicy === 'allowlisted' || canAllowShell) && (
             <SelectField
-              label='Read-only shell escalation'
+              label={t('Read-only shell escalation')}
               value={stringValue(input, 'rawShellPolicy') || 'deny'}
               options={[
                 { value: 'deny', label: 'Deny' },
@@ -196,13 +201,13 @@ const AiRunEditor = ({ commands, input, patchInput }: Parameters<AutomationActio
           )}
           <NumberField
             field='maxActions'
-            label='Maximum actions'
+            label={t('Maximum actions')}
             value={numberValue(input, 'maxActions', 20)}
             onChange={maxActions => patchInput({ maxActions })}
           />
           <NumberField
             field='timeoutMs'
-            label='Timeout'
+            label={t('Timeout')}
             value={numberValue(input, 'timeoutMs', 120000)}
             suffix='ms'
             onChange={timeoutMs => patchInput({ timeoutMs })}

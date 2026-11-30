@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from 'react'
 import { Disclosure, DisclosureSummary } from '@/components/ui/disclosure'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { AiModelCatalogFields } from './ai-model-catalog-fields'
 import { AiModelMenu } from './ai-model-menu'
 import { AiModelPickerHealthFooter, AiModelPickerReadonlyChip, AiModelPickerTrigger } from './ai-model-picker-parts'
@@ -43,6 +44,7 @@ export const AiModelPicker = ({
   onVisionModelChange?: (modelId: string) => void
   onRecheckHealth?: () => void
 }) => {
+  const t = useT()
   const [open, setOpen] = useState(defaultOpen ?? false)
   const hasVisionPicker = Boolean(onVisionProviderChange && onVisionModelChange)
   const showReadOnlyPlannerChip =
@@ -83,7 +85,7 @@ export const AiModelPicker = ({
       <PopoverContent
         side='top'
         align='end'
-        aria-label='Choose AI model'
+        aria-label={t('Choose AI model')}
         className='max-h-[var(--available-height)] w-[min(calc(100vw-2rem),22rem)] overflow-y-auto transform-gpu overscroll-contain p-2'
       >
         <div className='grid gap-3'>
@@ -99,7 +101,7 @@ export const AiModelPicker = ({
           {advanced || (hasVisionPicker && visionCatalog.length > 0) ? (
             <Disclosure className='group px-2'>
               <DisclosureSummary className='cursor-pointer rounded-control py-2 text-xs text-foreground-muted outline-none focus-visible:ring-2 focus-visible:ring-ring'>
-                More options
+                {t('More options')}
               </DisclosureSummary>
               <div className='grid gap-4 pb-2 pt-3'>
                 {visionCatalog.length > 0 && onVisionProviderChange && onVisionModelChange ? (

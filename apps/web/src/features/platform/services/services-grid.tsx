@@ -5,6 +5,7 @@ import { IconArrowRight } from '@tabler/icons-react'
 import { Skeleton } from '@/components/ui/skeleton'
 import { StatusBadge } from '@/components/ui/status-badge'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { DataGrid } from '@/shared/ui/data-grid/data-grid'
 import { DataGridEmptyState } from '@/shared/ui/data-grid/data-grid-empty-state'
 import { DataGridWorkspace } from '@/shared/ui/data-grid/data-grid-workspace'
@@ -29,6 +30,7 @@ export const ServicesGrid = ({
   disabled?: boolean
   onActivate: (service: ServiceRow) => void
 }) => {
+  const t = useT()
   const loading = loadingRowCount !== undefined
   const [searchDraft, setSearchDraft] = useState('')
   const [search, setSearch] = useState('')
@@ -227,8 +229,8 @@ export const ServicesGrid = ({
           <DataGridEmptyState
             artwork='network'
             artworkSize='page'
-            title='No services available'
-            description='Services will appear here when they are available.'
+            title={t('No services available')}
+            description={t('Services will appear here when they are available.')}
           />
         }
       />

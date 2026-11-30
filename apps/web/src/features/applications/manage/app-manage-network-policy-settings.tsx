@@ -18,6 +18,7 @@ import {
   updateNetworkPolicyAction
 } from '@/server/orchestrator/applications/actions/configuration/network-policy-actions'
 import { ActionResultError, unwrapActionResult } from '@/shared/actions/action-result'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { outboundEnforcement } from '@/shared/model/network/outbound-policy'
 import { UnsavedChangesGuard } from '@/shared/ui/unsaved-changes-dialog'
 import type { AppDefinition } from '@/features/applications/domain/app-definition'
@@ -38,6 +39,7 @@ export const AppManageNetworkPolicySettings = ({
   onUpdated: (app: AppDefinition) => void
   canUseInternet: boolean
 }) => {
+  const t = useT()
   const [accessDraft, setAccessDraft] = useState<boolean>()
   const [destinationDraft, setDestinationDraft] = useState<string>()
   const [destinationsError, setDestinationsError] = useState<string>()
@@ -144,11 +146,11 @@ export const AppManageNetworkPolicySettings = ({
             type='button'
             variant='secondary'
             pending={pending === 'retry'}
-            pendingLabel='Retrying…'
+            pendingLabel={t('Retrying…')}
             disabled={Boolean(pending)}
             onClick={() => void submit()}
           >
-            Retry enforcement
+            {t('Retry enforcement')}
           </MutationButton>
         ) : undefined
       }
@@ -159,10 +161,14 @@ export const AppManageNetworkPolicySettings = ({
             title={failure.saved ? 'Settings saved. Check firewall enforcement.' : 'Could not update network access'}
             description={failure.message}
           >
-            {failure.requestId ? <p className='text-xs text-foreground-muted'>Request ID {failure.requestId}</p> : null}
+            {failure.requestId ? (
+              <p className='text-xs text-foreground-muted'>
+                {t('Request ID')} {failure.requestId}
+              </p>
+            ) : null}
             {failure.recovery ? (
               <p className='text-sm'>
-                Could not verify the saved policy.
+                {t('Could not verify the saved policy.')}
                 {failure.recovery.requestId ? ` Request ID ${failure.recovery.requestId}` : null}
               </p>
             ) : null}
@@ -187,18 +193,18 @@ export const AppManageNetworkPolicySettings = ({
           canUseInternet={canUseInternet}
         >
           {dirty && app.status === 'running' ? (
-            <p className='text-sm text-foreground-muted'>Saving updates the firewall for the running app.</p>
+            <p className='text-sm text-foreground-muted'>{t('Saving updates the firewall for the running app.')}</p>
           ) : null}
           <div className='flex flex-wrap gap-2'>
             <MutationButton
               type='submit'
               pending={pending === 'save'}
               animate
-              pendingLabel='Saving…'
+              pendingLabel={t('Saving…')}
               success={saveFeedback.saved}
               disabled={!dirty || Boolean(pending)}
             >
-              Save network access
+              {t('Save network access')}
             </MutationButton>
             {dirty ? (
               <Button
@@ -210,7 +216,7 @@ export const AppManageNetworkPolicySettings = ({
                   setFailure(undefined)
                 }}
               >
-                Discard changes
+                {t('Discard changes')}
               </Button>
             ) : null}
           </div>

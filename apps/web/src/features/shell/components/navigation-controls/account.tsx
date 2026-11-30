@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { focusRingClassName } from '@/components/ui/surface'
 import { cn } from '@/lib/utils'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { AccountAvatar, accountDestinations } from './account-details'
 import { AccountThemeSwatch, accountThemeOptions } from './account-theme'
 import type { NavigationPopupPosition } from './popup-position'
@@ -30,6 +31,7 @@ export const NavigationAccount = ({
   popupPosition: NavigationPopupPosition
   showName?: boolean
 }) => {
+  const t = useT()
   const { theme, setTheme } = useTheme()
   const selectedTheme = accountThemeOptions.find(option => option.value === (theme ?? 'dark'))
   const [showTheme, setShowTheme] = useState(false)
@@ -117,15 +119,15 @@ export const NavigationAccount = ({
         {showTheme ? (
           <>
             <DropdownMenuItem
-              aria-label='Back to account menu'
+              aria-label={t('Back to account menu')}
               className='min-h-8'
               closeOnClick={false}
               onClick={showAccountMenu}
             >
-              <IconArrowLeft className='size-3.5 text-foreground-muted' /> Theme
+              <IconArrowLeft className='size-3.5 text-foreground-muted' /> {t('Theme')}
             </DropdownMenuItem>
             <DropdownMenuRadioGroup
-              aria-label='Theme'
+              aria-label={t('Theme')}
               value={selectedTheme?.value}
               onValueChange={value => {
                 const pickedTheme = accountThemeOptions.find(option => option.value === value)
@@ -158,7 +160,7 @@ export const NavigationAccount = ({
             ))}
             <DropdownMenuItem
               ref={themeItem}
-              label='Theme'
+              label={t('Theme')}
               closeOnClick={false}
               onClick={() => setShowTheme(true)}
               onKeyDown={event => {
@@ -168,13 +170,13 @@ export const NavigationAccount = ({
                 }
               }}
             >
-              <IconSunMoon className='size-3.5 text-foreground-muted' /> Theme
+              <IconSunMoon className='size-3.5 text-foreground-muted' /> {t('Theme')}
               <span className='ml-auto text-foreground-muted'>{selectedTheme?.label}</span>
               <IconChevronRight className='size-3.5 text-foreground-muted' />
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={() => void signOut({ redirect: true })}>
-              <IconLogout className='size-3.5 text-foreground-muted' /> Log out
+              <IconLogout className='size-3.5 text-foreground-muted' /> {t('Log out')}
             </DropdownMenuItem>
           </>
         )}

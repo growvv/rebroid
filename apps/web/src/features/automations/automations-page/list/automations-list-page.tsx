@@ -3,6 +3,7 @@
 import { IconPlus } from '@tabler/icons-react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { SettingsActionButton } from '@/shared/ui/actions/settings-action-button'
 import { CompactPageHeader } from '@/shared/ui/page/page-header'
 import { PageContent, StandardPage } from '@/shared/ui/page/page-layout'
@@ -18,10 +19,11 @@ export function AutomationsListPage({
   canManageHistoryRetention = false,
   loading = false
 }: AutomationsListPageProps) {
+  const t = useT()
   const createLabel = (
     <>
       <IconPlus className='size-4' />
-      New workflow
+      {t('New workflow')}
     </>
   )
 
@@ -32,14 +34,14 @@ export function AutomationsListPage({
     >
       <CompactPageHeader
         section={{ label: 'Automations' }}
-        title='Workflows'
-        description='Create reusable workflows and review their latest execution.'
+        title={t('Workflows')}
+        description={t('Create reusable workflows and review their latest execution.')}
         actions={
           <>
             {workflowHistoryRetention ? <WorkflowHistoryRetentionControl initial={workflowHistoryRetention} /> : null}
             {loading && canManageHistoryRetention ? (
               <SettingsActionButton
-                label='Run history retention'
+                label={t('Run history retention')}
                 className='sm:hidden'
                 disabled
               />
