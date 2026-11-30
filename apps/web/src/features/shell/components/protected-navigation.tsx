@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Visible } from '@/components/ui/visible'
 import { useFeatureFlags } from '@/shared/model/features/feature-flags-context'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { navigationAppsLimit } from '@/shared/model/recent-apps/recent-apps'
 import { NavigationRail } from './navigation-rail-group'
 import {
@@ -49,6 +50,7 @@ export const ProtectedNavigation = ({
   onNavigate,
   onClose
 }: ProtectedNavigationProps) => {
+  const t = useT()
   const pathname = usePathname()
   const [expanded, setExpanded] = useState<Record<string, boolean>>({})
   const { data: recentApps = [], isLoading, mutate: refreshRecentApps } = recentAppsQuery
@@ -91,7 +93,7 @@ export const ProtectedNavigation = ({
             <NavLink
               key={href}
               href={href}
-              label={name}
+              label={t(name)}
               Icon={Icon}
               isActive={itemIsActive(href)}
               variant={variant}
@@ -101,7 +103,7 @@ export const ProtectedNavigation = ({
         </ul>
       ) : null}
       <SectionHeader
-        title='Apps'
+        title={t('Apps')}
         variant={variant}
         actionHref={initialUser.canCreateApp ? '/apps/new' : undefined}
         actionLabel='Create app'
@@ -110,7 +112,7 @@ export const ProtectedNavigation = ({
       <ul className={styles.list}>
         <NavLink
           href={appsNavigationItem.href}
-          label={appsNavigationItem.name}
+          label={t(appsNavigationItem.name)}
           Icon={appsNavigationItem.Icon}
           isActive={pathname === appsNavigationItem.href}
           variant={variant}
@@ -147,7 +149,7 @@ export const ProtectedNavigation = ({
       {canOpenExternalDevices ? (
         <>
           <SectionHeader
-            title='Devices'
+            title={t('Devices')}
             variant={variant}
             actionHref={initialUser.canEnrollExternalDevices && externalDevicesEnabled ? '/devices/new' : undefined}
             actionLabel='Register device'
@@ -156,7 +158,7 @@ export const ProtectedNavigation = ({
           <ul className={styles.list}>
             <NavLink
               href={externalDevicesNavigationItem.href}
-              label={externalDevicesNavigationItem.name}
+              label={t(externalDevicesNavigationItem.name)}
               Icon={externalDevicesNavigationItem.Icon}
               isActive={pathname === externalDevicesNavigationItem.href}
               variant={variant}
@@ -181,7 +183,7 @@ export const ProtectedNavigation = ({
 
       <Visible when={initialUser.canManageWorkflows === true && isFeatureEnabled('feature.workflows')}>
         <SectionHeader
-          title='Automations'
+          title={t('Automations')}
           variant={variant}
         />
         <ul className={styles.list}>
@@ -189,7 +191,7 @@ export const ProtectedNavigation = ({
             <NavLink
               key={name}
               href={href}
-              label={name}
+              label={t(name)}
               Icon={Icon}
               isActive={isActivePath(href, href === '/automations')}
               shortcut={shortcut}
@@ -202,7 +204,7 @@ export const ProtectedNavigation = ({
 
       <Visible when={visibleAdministration.length > 0}>
         <SectionHeader
-          title='Administration'
+          title={t('Administration')}
           variant={variant}
         />
         {variant === 'rail' ? (
@@ -218,7 +220,7 @@ export const ProtectedNavigation = ({
                   <NavLink
                     key={entry.href}
                     href={entry.href}
-                    label={entry.name}
+                    label={t(entry.name)}
                     healthId={entry.healthId}
                     Icon={entry.Icon}
                     isActive={itemIsActive(entry.href)}

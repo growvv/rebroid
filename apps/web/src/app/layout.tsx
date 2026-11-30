@@ -9,6 +9,8 @@ import { ThemeProvider } from 'next-themes'
 import NextTopLoader from 'nextjs-toploader'
 import { Toaster } from '@/components/ui/toaster'
 import { getServerAuthSession } from '@/server/auth/auth'
+import { defaultLocale, isLocale, localeCookie } from '@/shared/model/i18n/locale'
+import { LocaleProvider } from '@/shared/model/i18n/locale-context'
 import { isViewerPlacement, viewerPlacementCookie } from '@/shared/model/settings/viewer-placement'
 import { ViewerPlacementProvider } from '@/shared/model/settings/viewer-placement-context'
 import { defaultAccentColor, getAccentColorDataAttribute } from '@/shared/model/theme/accent-color'
@@ -64,10 +66,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const accentColor = user?.id ? (user.accentColor ?? defaultAccentColor) : null
   const nonce = requestHeaders.get('x-nonce') ?? undefined
   const viewerPlacement = requestCookies.get(viewerPlacementCookie)?.value
+  const localeCookieValue = requestCookies.get(localeCookie)?.value
+  const locale = isLocale(localeCookieValue) ? localeCookieValue : defaultLocale
 
   return (
     <html
-      lang='en'
+      lang={locale}
       dir='ltr'
       suppressHydrationWarning
       className={ubuntu.className}
@@ -98,13 +102,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               zIndex={9999}
             />
             <div id='modal-root' />
-            <Providers>
-              <ViewerPlacementProvider
-                initialPlacement={isViewerPlacement(viewerPlacement) ? viewerPlacement : undefined}
-              >
-                {children}
-              </ViewerPlacementProvider>
-            </Providers>
+            <LocaleProvider initialLocale={locale}>
+              <Providers>
+                <ViewerPlacementProvider
+                  initialPlacement={isViewerPlacement(viewerPlacement) ? viewerPlacement : undefined}
+                >
+                  {children}
+                </ViewerPlacementProvider>
+              </Providers>
+            </LocaleProvider>
             <Toaster />
           </ThemeProvider>
         </div>

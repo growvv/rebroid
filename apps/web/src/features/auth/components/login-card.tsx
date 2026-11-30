@@ -11,6 +11,7 @@ import { Notice } from '@/components/ui/notice'
 import { getDisplayErrorMessage } from '@/lib/error-utils'
 import { beginLoginAction } from '@/server/users/actions/begin-login-action'
 import { unwrapActionResult } from '@/shared/actions/action-result'
+import { useT } from '@/shared/model/i18n/locale-context'
 import { AuthPanel } from './auth-panel'
 
 const requiredPasswordChangePath = '/account/required-password-change'
@@ -39,7 +40,7 @@ export default function LoginCard({
 
     if (result?.error) {
       throw new Error(
-        step === 'mfa' ? 'The authentication code is incorrect.' : 'The username or password is incorrect.'
+        step === 'mfa' ? t('The authentication code is incorrect.') : t('The username or password is incorrect.')
       )
     }
 
@@ -48,7 +49,7 @@ export default function LoginCard({
 
   const submitCredentials = async () => {
     if (!username || !password) {
-      setError('Enter your username and password.')
+      setError(t('Enter your username and password.'))
       return
     }
 
@@ -64,7 +65,7 @@ export default function LoginCard({
       }
       await completeSignIn(undefined, destination)
     } catch (submitError) {
-      setError(getDisplayErrorMessage(submitError, 'Login failed. Refresh the page and try again.'))
+      setError(getDisplayErrorMessage(submitError, t('Login failed. Refresh the page and try again.')))
     } finally {
       setIsSubmitting(false)
     }
@@ -72,7 +73,7 @@ export default function LoginCard({
 
   const submitMfaCode = async () => {
     if (!mfaCode.trim()) {
-      setError('Enter your authentication or recovery code.')
+      setError(t('Enter your authentication or recovery code.'))
       return
     }
     setIsSubmitting(true)
@@ -80,12 +81,13 @@ export default function LoginCard({
     try {
       await completeSignIn(mfaCode, postLoginPath)
     } catch (submitError) {
-      setError(getDisplayErrorMessage(submitError, 'Could not verify the authentication code.'))
+      setError(getDisplayErrorMessage(submitError, t('Could not verify the authentication code.')))
     } finally {
       setIsSubmitting(false)
     }
   }
 
+  const t = useT()
   const returnToCredentials = () => {
     setStep('credentials')
     setPassword('')
@@ -95,9 +97,9 @@ export default function LoginCard({
 
   return (
     <AuthPanel
-      title={step === 'mfa' ? 'Verify your identity' : 'Sign in'}
+      title={step === 'mfa' ? t('Verify your identity') : t('Sign in')}
       description={
-        step === 'mfa' ? 'Use your authenticator app or a recovery code.' : 'Continue to your Rebroid workspace.'
+        step === 'mfa' ? t('Use your authenticator app or a recovery code.') : t('Continue to your Rebroid workspace.')
       }
     >
       <form
@@ -112,7 +114,7 @@ export default function LoginCard({
           <>
             <FormField
               layout='vertical'
-              label='Username'
+              label={t('Username')}
             >
               <Input
                 className='h-11'
@@ -130,7 +132,7 @@ export default function LoginCard({
             </FormField>
             <FormField
               layout='vertical'
-              label='Password'
+              label={t('Password')}
             >
               <Input
                 className='h-11'
@@ -147,7 +149,7 @@ export default function LoginCard({
         ) : (
           <FormField
             layout='vertical'
-            label='Authentication or recovery code'
+            label={t('Authentication or recovery code')}
           >
             <Input
               className='h-11'
@@ -172,10 +174,10 @@ export default function LoginCard({
             className='h-11'
             type='submit'
             pending={isSubmitting}
-            pendingLabel={step === 'mfa' ? 'Verifying…' : 'Signing in…'}
+            pendingLabel={step === 'mfa' ? t('Verifying…') : t('Signing in…')}
             size='lg'
           >
-            {step === 'mfa' ? 'Verify' : 'Sign in'}
+            {step === 'mfa' ? t('Verify') : t('Sign in')}
           </MutationButton>
           {step === 'mfa' ? (
             <Button
