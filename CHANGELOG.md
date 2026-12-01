@@ -14,6 +14,10 @@
 - `SECURITY-AUDIT.md`：防御性安全审计结论（未发现后门/隐藏外传）。
 
 ### 变更
+- 新增 `scripts/redroidctl.py`：通过 orchestrator API 管理受管 redroid 的命令行工具
+  （list/create/start/stop/recreate/remove/status/adb/images），创建的实例带
+  `com.rebroid.managed=true`，会出现在控制台 Apps 页。
+- 新增 `.claude/skills/redroid-manager/SKILL.md`：供 AI agent 按指示创建/管理 redroid 的 skill。
 - 新增 `examples/workflows/`：YAML 工作流测试脚本示例（冒烟、文字点击、repeat/shell）、
   `validate.sh`（校验 YAML）、`run.sh`（创建并运行并等待结果）、`README.md`（格式与命令说明）。
 - **全量 i18n**：将约 260 个界面组件（`apps/web/src` 下几乎所有 `.tsx`）的可见文案接入
