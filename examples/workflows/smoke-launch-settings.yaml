@@ -1,0 +1,25 @@
+apiVersion: rebroid.io/automation/v2
+kind: AndroidAutomation
+metadata:
+  name: 启动设置并截图
+  description: 最小冒烟测试：启动设置 → 等待稳定 → 读取 Android 版本 → 截图。
+    （只用 key/wait/adbShell/screenshot，不依赖 UI 文字层级，在 redroid 上最稳。）
+spec:
+  steps:
+    - id: launch
+      uses: android.launchPackage
+      with:
+        packageName: com.android.settings
+        requireSuccess: true
+    - id: settle
+      uses: android.wait
+      with:
+        durationMs: 2000
+    - id: props
+      uses: android.adbShell
+      with:
+        command: getprop ro.build.version.release
+        timeoutMs: 5000
+    - id: shot
+      uses: android.screenshot
+      with: {}

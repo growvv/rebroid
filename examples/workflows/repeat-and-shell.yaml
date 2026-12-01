@@ -1,0 +1,24 @@
+apiVersion: rebroid.io/automation/v2
+kind: AndroidAutomation
+metadata:
+  name: 返回键与 shell 测试
+  description: 只用 key/wait/adbShell/screenshot，不依赖 UI 文字层级
+spec:
+  steps:
+    - id: launch
+      uses: android.launchPackage
+      with:
+        packageName: com.android.settings
+        requireSuccess: true
+    - id: settle
+      uses: android.wait
+      with:
+        durationMs: 2000
+    - id: props
+      uses: android.adbShell
+      with:
+        command: getprop ro.build.version.release
+        timeoutMs: 5000
+    - id: shot
+      uses: android.screenshot
+      with: {}

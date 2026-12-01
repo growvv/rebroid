@@ -1,0 +1,32 @@
+apiVersion: rebroid.io/automation/v2
+kind: AndroidAutomation
+metadata:
+  name: 设置页按文字点击
+  description: 启动设置 → 等文字 "Settings" → 点击 "Search" → 截图。
+    依赖 a11y 层级（waitForText/tapText），在 redroid 上需要 app 完全在前台，偶尔会超时。
+spec:
+  steps:
+    - id: launch
+      uses: android.launchPackage
+      with:
+        packageName: com.android.settings
+        requireSuccess: true
+    - id: settle
+      uses: android.wait
+      with:
+        durationMs: 3000
+    - id: wait_settings
+      uses: android.waitForText
+      with:
+        text: Settings
+        match: contains
+        timeoutMs: 15000
+    - id: tap_search
+      uses: android.tapText
+      with:
+        text: Search
+        match: contains
+        timeoutMs: 5000
+    - id: shot
+      uses: android.screenshot
+      with: {}
